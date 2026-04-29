@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>粤西小小探险家·研学手册</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #FFF8E7; color: #3E2723;
+    line-height: 1.7;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+
+  /* ===== A4 Page Container ===== */
+  .page {
+    width: 210mm; min-height: 297mm; margin: 0 auto 20px auto;
+    background: #fff; position: relative; overflow: hidden;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.1); page-break-after: always;
+  }
+  .page:last-child { page-break-after: avoid; margin-bottom: 40px; }
+  .page-inner { padding: 18mm 16mm; height: 100%; position: relative; }
+
+  /* ========== COVER PAGE ========== */
+  .cover {
+    background: linear-gradient(160deg, #1565C0 0%, #0D47A1 35%, #1A237E 70%, #0d2b6e 100%);
+    color: white; display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; position: relative;
+  }
+  .cover::before {
+    content:''; position:absolute; top:-60px; right:-80px; width:280px; height:280px;
+    border-radius:50%; background:rgba(255,255,255,0.05);
+  }
+  .cover::after {
+    content:''; position:absolute; bottom:-40px; left:-60px; width:200px; height:200px;
+    border-radius:50%; background:rgba(255,214,0,0.08);
+  }
+  .cover-badge {
+    display:inline-block; background:#FFD600; color:#1A237E; font-size:13px;
+    padding:5px 18px; border-radius:20px; font-weight:800; letter-spacing:2px;
+    margin-bottom:16px; text-transform:uppercase;
+  }
+  .cover h1 { font-size:38px; font-weight:900; line-height:1.25; margin-bottom:6px;
+    text-shadow: 0 3px 12px rgba(0,0,0,.25); letter-spacing:2px; }
+  .cover h2 { font-size:17px; font-weight:400; opacity:.88; margin-bottom:28px; letter-spacing:1px; }
+  .cover-info {
+    display:flex; gap:24px; flex-wrap:wrap; justify-content:center; margin-top:10px;
+  }
+  .ci-item {
+    background:rgba(255,255,255,0.12); backdrop-filter:blur(8px);
+    border-radius:14px; padding:12px 22px; text-align:center; border:1px solid rgba(255,255,255,0.15);
+  }
+  .ci-val { font-size:22px; font-weight:800; color:#FFD600; }
+  .ci-lbl { font-size:11px; opacity:.78; margin-top:2px; }
+  .cover-footer { position:absolute; bottom:22mm; left:0; right:0; text-align:center; font-size:11px; opacity:.6; }
+
+  /* ===== 内页通用 ===== */
+  .page-header {
+    display:flex; justify-content:space-between; align-items:flex-end;
+    border-bottom:3px solid #FFD600; padding-bottom:8px; margin-bottom:14px;
+  }
+  .ph-left h3 { font-size:19px; font-weight:800; color:#1A237E; }
+  .ph-left p { font-size:11px; color:#888; margin-top:1px; }
+  .ph-right { text-align:right; }
+  .day-num {
+    display:inline-block; background:#1A237E; color:white; font-size:28px; font-weight:900;
+    width:50px; height:50px; border-radius:50%; line-height:50px; text-align:center;
+  }
+  .day-date { font-size:11px; color:#888; margin-top:2px; }
+
+  /* ===== 任务卡片 ===== */
+  .task-card {
+    background:#F5F9FF; border:2px dashed #90CAF9; border-radius:14px;
+    padding:14px 16px; margin-bottom:12px; position:relative;
+  }
+  .task-card::before {
+    content:'✦'; position:absolute; top:-10px; left:16px; background:#fff;
+    padding:0 6px; color:#1A237E; font-size:16px; font-weight:bold;
+  }
+  .tc-title { font-size:15px; font-weight:700; color:#1A237E; margin-bottom:6px; display:flex; align-items:center; gap:6px; }
+  .tc-desc { font-size:13px; color:#444; line-height:1.75; }
+  .tc-hint { font-size:11.5px; color:#666; background:#E3F2FD; border-radius:6px; padding:6px 10px; margin-top:8px; border-left:3px solid #1565C0; }
+
+  /* ===== 观察记录区（可书写）===== */
+  .observe-box {
+    background:#FFFEF5; border:2px solid #FFE082; border-radius:12px;
+    padding:12px; margin-bottom:12px;
+  }
+  .ob-title { font-size:14px; font-weight:700; color:#F57F17; margin-bottom:8px; }
+  .ob-lines { min-height:70px; border-bottom:1px dotted #CCC; background:
+    repeating-linear-gradient(transparent, transparent 27px, #E0E0E0 28px);
+    padding:4px 8px; font-family:"KaiTi","STKaiti","楷体",serif; font-size:15px; line-height:28px; }
+
+  /* ===== 画框 ===== */
+  .draw-box { border:2px solid #BDBDBD; border-radius:10px; min-height:100px; background:#FAFAFA; display:flex; align-items:center; justify-content:center; color:#BBB; font-size:13px; position:relative; }
+  .draw-label { position:absolute; top:6px; left:8px; font-size:11px; color:#999; font-weight:600; }
+
+  /* ===== 勋章/印章 ===== */
+  .badge-row { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin:12px 0; }
+  .badge {
+    width:56px; height:56px; border-radius:50%; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; font-size:20px; border:3px solid #E0E0E0;
+    background:#F5F5F5; position:relative;
+  }
+  .badge.earned { border-color:#FFD600; background:#FFFDE7; transform:scale(1.08); box-shadow:0 2px 10px rgba(255,214,0,0.3); }
+  .badge span { font-size:9px; font-weight:700; color:#666; margin-top:1px; }
+  .badge.earned span { color:#F57F17; }
+  .stamp-box {
+    width:70px; height:70px; border:3px dashed #E57373; border-radius:12px;
+    display:flex; align-items:center; justify-content:center; color:#E57373;
+    font-size:11px; font-weight:700; text-align:center; margin:0 auto;
+  }
+  .stamp-box.stamped { background:#FFEBEE; border-style:solid; }
+
+  /* ===== 地图区域 ===== */
+  .map-area { background:#E8F5E9; border:2px solid #A5D6A7; border-radius:12px; padding:14px; margin-bottom:12px; }
+  .map-title { font-size:14px; font-weight:700; color:#2E7D32; margin-bottom:8px; text-align:center; }
+  .map-route { display:flex; align-items:center; justify-content:center; gap:4px; flex-wrap:wrap; padding:10px 0; }
+  .mp-dot { display:flex; flex-direction:column; align-items:center; min-width:52px; }
+  .mp-circle { width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,#43A047,#2E7D32); color:#fff; display:flex;align-items:center;justify-content:center; font-size:14px;font-weight:700;}
+  .mp-name { font-size:10px; margin-top:4px; font-weight:600; color:#555; text-align:center; }
+  .mp-line { flex:1; min-width:24px; height:3px; background:linear-gradient(to right,#81C784,#A5D6A7,#81C784); margin-bottom:18px; border-radius:2px; }
+
+  /* ===== 选择题 ===== */
+  .choice-q { background:#FFF3E0; border-radius:10px; padding:12px 14px; margin-bottom:10px; }
+  .cq-text { font-size:14px; font-weight:600; color:#E65100; margin-bottom:8px; }
+  .cq-options { display:flex; flex-wrap:wrap; gap:8px; }
+  .cq-opt {
+    border:2px solid #FFCC80; border-radius:8px; padding:6px 14px; font-size:13px;
+    cursor:pointer; background:#fff; transition:all .15s;
+  }
+  .cq-opt:hover { border-color:#FF9800; background:#FFF3E0; }
+
+  /* ===== 知识卡片 ===== */
+  .fact-card { background:#EDE7F6; border-left:4px solid #7E57C2; border-radius:0 10px 10px 0; padding:10px 14px; margin-bottom:10px; }
+  .fact-card h5 { font-size:13px; color:#512DA8; margin-bottom:4px; }
+  .fact-card p { font-size:12.5px; color:#555; }
+
+  /* ===== 出发卡 ===== */
+  .id-card {
+    background: linear-gradient(135deg, #FFF8E1, #FFECB3); border:2px solid #FFD600;
+    border-radius:16px; padding:18px; text-align:center; max-width:320px; margin:0 auto 16px;
+  }
+  .id-avatar {
+    width:64px; height:64px; border-radius:50%; background:#FFD600;
+    margin:0 auto 10px; display:flex; align-items:center; justify-content:center;
+    font-size:30px; border:3px solid #fff; box-shadow:0 2px 8px rgba(0,0,0,.1);
+  }
+  .id-fields { text-align:left; }
+  .id-field { display:flex; border-bottom:1px dotted #CCC; padding:4px 0; }
+  .id-label { width:72px; font-size:12px; color:#888; font-weight:600; flex-shrink:0; }
+  .id-value { flex:1; font-size:14px; font-family:"KaiTi","楷体",serif; color:#333; }
+
+  /* ===== 家长提示页 ===== */
+  .parent-tip { background:#E3F2FD; border-radius:10px; padding:12px 14px; margin-bottom:10px; }
+  .pt-icon { font-size:18px; margin-right:6px; }
+  .pt-title { font-size:14px; font-weight:700; color:#1565C0; margin-bottom:4px; }
+  .pt-body { font-size:12px; color:#444; line-height:1.7; }
+
+  /* ===== 复盘页 ===== */
+  .review-section { margin-bottom:16px; }
+  .rs-title { font-size:16px; font-weight:800; color:#1A237E; margin-bottom:10px; padding-left:10px; border-left:4px solid #FFD600; }
+  .rs-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .rs-item { background:#F5F5F5; border-radius:10px; padding:12px; text-align:center; }
+  .rs-emoji { font-size:32px; margin-bottom:4px; }
+  .rs-label { font-size:12px; color:#666; font-weight:600; }
+
+  /* ===== 打印控制 ===== */
+  @media print {
+    body { background: #fff; }
+    .page { box-shadow:none; margin:0; page-break-after: always; }
+    .page:last-child { page-break-after: avoid; }
+  }
+
+  /* ===== 装饰元素 ===== */
+  .deco-wave { height:6px; background:repeating-linear-gradient(90deg, #1A237E 0, #1A237E 12px, transparent 12px, transparent 20px); opacity:.15; border-radius:3px; margin:8px 0; }
+  .section-tag { display:inline-block; background:#E8F5E9; color:#2E7D32; font-size:11px; padding:2px 10px; border-radius:10px; font-weight:600; margin-bottom:8px; }
+  .star-rating { color:#FFD600; font-size:18px; letter-spacing:2px; }
+
+/* ===== PDF 打印分页保护（自动注入） ===== */
+@media print, screen {
+  .layer, .artifact-card, .cold-fact, .parent-tip, .analogy,
+  .task-box, .onsite-list, .diagram, .ship-structure,
+  .img-grid figure, .comparison-table, .warning, .notice,
+  .image-placeholder, .timeline-item, .card, .intro,
+  figure {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  h1, h2, h3, h3.sub, h4, .layer-title, .layer-header {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+  table, tr, thead, tbody { page-break-inside: avoid !important; break-inside: avoid !important; }
+  img { page-break-inside: avoid !important; break-inside: avoid !important; max-width: 100% !important; }
+  .page {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+  .page:last-child { page-break-after: avoid !important; break-after: avoid !important; }
+}
+/* ===== /PDF 打印分页保护 ===== */
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- 封面 -->
+<!-- ============================================================ -->
+<div class="page cover">
+  <div class="cover-badge">🚗 五一自驾 · 研学任务册</div>
+  <h1>粤西小小探险家</h1>
+  <h2>深圳 → 湛江 → 阳江 · 五天四夜环线探险</h2>
+  <div style="width:220px;height:220px;border-radius:50%;border:4px solid rgba(255,255,255,0.3);margin:16px 0;box-shadow:0 8px 32px rgba(0,0,0,.25);background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;font-size:96px;">🧑‍🚀</div>
+  <div class="cover-info">
+    <div class="ci-item"><div class="ci-val">5</div><div class="ci-lbl">天探险</div></div>
+    <div class="ci-item"><div class="ci-val">8</div><div class="ci-lbl">个任务站</div></div>
+    <div class="ci-item"><div class="ci-val">∞</div><div class="ci-lbl">个新发现</div></div>
+  </div>
+  <p style="margin-top:24px; font-size:13px; opacity:.7;">____________ 小学 · _____ 年级 · 2026年五一假期</p>
+  <div class="cover-footer">🌿 拾风出品 · 可打印成册 · A4双面</div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- 第2页：出发卡 + 探险总览 -->
+<!-- ============================================================ -->
+<div class="page">
+  <div class="page-inner">
+    <!-- 探险家证件 -->
+    <div style="text-align:center; margin-bottom:16px;">
+      <span class="section-tag">📛 第一步：领取你的探险家证件</span>
+    </div>
+    <div class="id-card">
+      <div class="id-avatar">🧑‍🚀</div>
+      <h3 style="font-size:18px;color:#E65100;margin-bottom:10px;">粤西小小探险家 · 身份证</h3>
+      <div class="id-fields">
+        <div class="id-field"><span class="id-label">姓名</span><span class="id-value" style="border-bottom:1px dashed #999; min-width:120px; display:inline-block;">&nbsp;</span></div>
+        <div class="id-field"><span class="id-label">学校</span><span class="id-value" style="border-bottom:1px dashed #999; min-width:120px; display:inline-block;">&nbsp;</span>　<span class="id-label">年级</span><span class="id-value" style="border-bottom:1px dashed #999; min-width:60px; display:inline-block;">&nbsp;</span></div>
+        <div class="id-field"><span class="id-label">出发日期</span><span class="id-value" style="border-bottom:1px dashed #999; min-width:140px; display:inline-block;">&nbsp;</span></div>
+        <div class="id-field"><span class="id-label">探险座驾</span><span class="id-value" style="border-bottom:1px dashed #999; min-width:120px; display:inline-block;">&nbsp;</span></div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-bottom:12px;">
+      <span class="section-tag">🗺️ 第二步：看看我们要去哪里</span>
+    </div>
+
+    <!-- 地图总览 -->
+    <div class="map-area">
+      <div class="map-title">📍 我们的探险路线图</div>
+      <div class="map-route">
+        <div class="mp-dot"><div class="mp-circle" style="background:linear-gradient(135deg,#1565C0,#0D47A1)">S</div><div class="mp-name">深圳<br>出发！</div></div>
+        <div class="mp-line"></div>
+        <div class="mp-dot"><div class="mp-circle">①</div><div class="mp-name">湛江<br>老街骑楼</div></div>
+        <div class="mp-line"></div>
+        <div class="mp-dot"><div class="mp-circle">②</div><div class="mp-name">军博园<br>军舰装备</div></div>
+        <div class="mp-line"></div>
+        <div class="mp-dot"><div class="mp-circle">③</div><div class="mp-name">特呈岛<br>红树林</div></div>
+        <div class="mp-line"></div>
+        <div class="mp-dot"><div class="mp-circle">④</div><div class="mp-name">十里军港<br>坐船出海</div></div>
+        <div class="mp-line"></div>
+        <div class="mp-dot"><div class="mp-circle">⑤</div><div class="mp-name">湖光岩<br>火山湖</div></div>
+        <div class="mp-line"></div>
+        <div class="mp-dot"><div class="mp-circle">⑥</div><div class="mp-name">吉兆湾<br>踩水玩沙</div></div>
+        <div class="mp-line"></div>
+        <div class="mp-dot"><div class="mp-circle">⑦</div><div class="mp-name">海丝馆<br>南海一号</div></div>
+        <div class="mp-line"></div>
+        <div class="mp-dot"><div class="mp-circle" style="background:linear-gradient(135deg,#E65100,#BF360C)">🏠</div><div class="mp-name">深圳<br>回家！</div></div>
+      </div>
+    </div>
+
+    <!-- 勋章收集预览 -->
+    <div style="text-align:center; margin-bottom:8px;">
+      <span class="section-tag">🏅 完成每日任务收集勋章</span>
+    </div>
+    <div class="badge-row">
+      <div class="badge"><span>D1</span>🏛️</div>
+      <div class="badge"><span>D2</span>🎖️</div>
+      <div class="badge"><span>D2+</span>🚢</div>
+      <div class="badge"><span>D3</span>🌋</div>
+      <div class="badge"><span>D3+</span>🏖️</div>
+      <div class="badge"><span>D4</span>⚓</div>
+      <div class="badge"><span>D5</span>⭐</div>
+    </div>
+    <p style="text-align:center; font-size:12px; color:#999; margin-top:4px;">每完成一天的探险任务，让爸爸妈妈帮你涂上一枚勋章哦！</p>
+
+    <!-- 使用说明 -->
+    <div class="task-card" style="margin-top:14px;">
+      <div class="tc-title">📖 小探险家的使用手册</div>
+      <div class="tc-desc">
+        1️⃣ 每天出发前，先看看今天的任务是什么<br>
+        2️⃣ 到了景点，按任务卡的提示去<strong>找一找、看一看、画一画</strong><br>
+        3️⃣ 遇到不会写的字，可以请爸爸妈妈帮忙<br>
+        4️⃣ 每天结束，检查一下今天的勋章有没有点亮 ✨<br>
+        5️⃣ 回到学校后，这本手册就是你的<strong>探险成果展示</strong>！
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- 第3页：Day 1 · 赤坎老街 -->
+<!-- ============================================================ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="page-header">
+      <div class="ph-left">
+        <h3>Day 1 · 百年老街寻宝记 🏛️</h3>
+        <p>5月1日 · 湛江赤坎老街</p>
+      </div>
+      <div class="ph-right">
+        <div class="day-num">1</div>
+        <div class="day-date">周四</div>
+      </div>
+    </div>
+    <div class="deco-wave"></div>
+
+    <div style="text-align:center; margin-bottom:12px;">
+      <img src="images/赤坎老街/chikan_qilou_moon.jpg" style="width:100%;max-width:170mm;height:auto;border-radius:10px;border:2px solid #E0E0E0;" alt="赤坎老街骑楼">
+      <p style="font-size:11px;color:#999;margin-top:4px;">📷 湛江赤坎老街 · 百年骑楼建筑群</p>
+    </div>
+
+    <div class="fact-card">
+      <h5>💡 今日小知识</h5>
+        <p>赤坎老街有超过 <strong>100 年历史</strong>！这里的房子叫「<strong>骑楼</strong>」，意思是楼房像骑在马背上一样——一楼是走廊通道，二楼以上才是房间。下雨天走在下面都淋不湿呢！以前这里是法国租界的一部分。</p>
+      </div>
+
+      <!-- 知识树链接 -->
+      <div style="text-align:center; margin:12px 0;">
+        <a href="赤坎老街_知识树.html" target="_blank" style="display:inline-block; background:linear-gradient(135deg,#8D6E63,#6D4C41);color:white;padding:10px 20px;border-radius:50px;text-decoration:none;font-size:14px;font-weight:700;box-shadow:0 4px 12px rgba(141,110,99,0.3);">
+          📖 打开赤坎老街知识树（7层深度）
+        </a>
+        <p style="font-size:11px;color:#999;margin-top:6px;">参观前或参观后，深入了解骑楼建筑的历史与特色</p>
+      </div>
+
+    <!-- 任务1 -->
+    <div class="task-card">
+      <div class="tc-title">🔍 任务一：寻找三种不同的门</div>
+      <div class="tc-desc">赤坎老街上有很多不同样子的门。请你走一走、看一看，找到以下三种门，并在旁边打 ☑：</div>
+      <div style="margin-top:10px;">
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dotted #ddd;"><span style="font-size:22px;">🚪</span><span style="font-size:14px;">拱形的圆门（像隧道一样）</span><span style="margin-left:auto;font-size:18px;color:#ccc;">☐</span></div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dotted #ddd;"><span style="font-size:22px;">🚪</span><span style="font-size:14px;">有漂亮雕花的木门</span><span style="margin-left:auto;font-size:18px;color:#ccc;">☐</span></div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dotted #ddd;"><span style="font-size:22px;">🚪</span><span style="font-size:14px;">铁门或铁闸门</span><span style="margin-left:auto;font-size:18px;color:#ccc;">☐</span></div>
+      </div>
+      <div class="tc-hint">💡 多抬头看看，有些漂亮的门藏在小巷子里面哦！</div>
+    </div>
+
+    <!-- 任务2：数数任务 -->
+    <div class="task-card">
+      <div class="tc-title">🔢 任务二：数一数骑楼柱子</div>
+      <div class="tc-desc">选一段最长的骑楼长廊，从一头走到另一头。数数看这段路上有多少根<strong>圆形的大柱子</strong>支撑着上面的楼房？</div>
+      <div class="observe-box">
+        <div class="ob-title">✏️ 我的答案：</div>
+        <div class="ob-lines" style="min-height:45px;">我数的柱子数量是：________ 根</div>
+      </div>
+    </div>
+
+    <!-- 任务3：画画 -->
+    <div class="task-card">
+      <div class="tc-title">🎨 任务三：画出你最喜欢的建筑</div>
+      <div class="tc-desc">在老街上选一座你觉得最特别、最好看的建筑，把它画下来吧！可以画整栋房子，也可以只画一个特别的窗户或者招牌。</div>
+      <div class="draw-box" style="min-height:130px;">
+        <span class="draw-label">🎨 在这里画画（我的建筑写生）</span>
+      </div>
+    </div>
+
+    <!-- 今日感受 -->
+    <div class="choice-q">
+      <div class="cq-text">😊 今天走在百年老街上，你的感觉是？</div>
+      <div class="cq-options">
+        <div class="cq-option">好酷！像穿越到了古代</div>
+        <div class="cq-option">有点旧旧的，但很有味道</div>
+        <div class="cq-option">想在这里开一家店</div>
+        <div class="cq-option">我想知道更多关于它的故事</div>
+      </div>
+    </div>
+
+    <!-- 印章区 -->
+    <div style="text-align:center; margin-top:14px;">
+      <p style="font-size:13px; color:#666; margin-bottom:8px;">完成今日全部任务后，领取 D1 勋章 ▼</p>
+      <div class="stamp-box">D1<br>老街<br>勋章</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- ============================================================ -->
+<!-- 第4页：Day 2 上·潜艇知识（第一、二层）-->
+<!-- ============================================================ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="page-header">
+      <div class="ph-left">
+        <h3>Day 2（上）· 探秘"大洋黑洞" 🛡️</h3>
+        <p>5月2日上午 · 湛江军博园 · 365号潜艇</p>
+      </div>
+      <div class="ph-right">
+        <div class="day-num">2</div>
+        <div class="day-date">周五</div>
+      </div>
+    </div>
+    <div class="deco-wave"></div>
+
+    <!-- 第一层：展品身份卡 -->
+    <div style="background:linear-gradient(135deg,#E8F5E9,#C8E6C9);border-radius:12px;padding:14px;margin-bottom:12px;border:2px solid #A5D6A7;">
+      <div style="font-size:11px;color:#2E7D32;font-weight:700;margin-bottom:6px;">📍 第一层：我在看什么？（展品身份卡）</div>
+      <table style="width:100%;font-size:12.5px;color:#333;border-collapse:collapse;">
+        <tr><td style="width:72px;font-weight:600;color:#1B5E20;vertical-align:top;padding:3px 0;">名字</td><td style="padding:3px 0;"><strong>365号潜艇</strong>（远征65号）—— 国内<strong>唯一</strong>向公众开放的基洛级潜艇！</td></tr>
+        <tr><td style="font-weight:600;color:#1B5E20;vertical-align:top;padding:3px 0;">型号</td><td style="padding:3px 0;">877EKM型（北约叫"Kilo/基洛级"，苏联绰号"比目鱼"）</td></tr>
+        <tr><td style="font-weight:600;color:#1B5E20;vertical-align:top;padding:3px 0;">出身</td><td style="padding:3px 0;">苏联/俄罗斯制造，约1980年代出生，1995年来到中国服役</td></tr>
+        <tr><td style="font-weight:600;color:#1B5E20;vertical-align:top;padding:3px 0;">战功</td><td style="padding:3px 0;">在南海巡逻超过25年，保卫祖国海疆</td></tr>
+        <tr><td style="font-weight:600;color:#1B5E20;vertical-align:top;padding:3px 0;">现在</td><td style="padding:3px 0;">2023年退役，停靠湛江奥体中心附近，变成"老师"迎接小朋友</td></tr>
+      </table>
+    </div>
+
+    <!-- 第二层：核心原理 -->
+    <div class="fact-card" style="border-left-width:6px;margin-bottom:10px;">
+      <div style="font-size:11px;color:#512DA8;font-weight:700;margin-bottom:6px;">🔬 第二层：它是怎么工作的？（核心原理·适龄版）</div>
+      <div style="font-size:12.5px;line-height:2;">
+        <div style="display:flex;gap:8px;margin-bottom:6px;">
+          <span style="font-size:20px;flex-shrink:0;">🌊</span>
+          <div><strong>怎么潜下去？</strong>→ 压载水舱充水 = 变重下沉；排水 = 变轻上浮。<span style="color:#888;font-size:11px;">（类比：游泳时吸气浮起来、吐气沉下去）</span></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:6px;">
+          <span style="font-size:20px;flex-shrink:0;">🔊</span>
+          <div><strong>怎么"看"外面？</strong>→ 声呐 = 用耳朵"看"！发射声波，听回声判断距离和方位。<span style="color:#888;font-size:11px;">（类比：捂住眼睛，靠声音判断周围有什么）</span></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:6px;">
+          <span style="font-size:20px;flex-shrink:0;">🔋</span>
+          <div><strong>靠什么动力？</strong>→ 柴油发电机 + 电池（AIP = 不依赖空气推进）。水面用柴油机充电；水下用电池驱动电动机。</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <span style="font-size:20px;flex-shrink:0;">💨</span>
+          <div><strong>艇员怎么呼吸？</strong>→ 制氧机 + 吸收二氧化碳的设备，空气循环使用。<span style="color:#888;font-size:11px;">（类比：鱼缸的增氧泵，但人是靠机器循环空气）</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center; font-size:11px; color:#999; margin-top:6px;">【第4页 · 潜艇知识（上）：第一、二层】</div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- 第5页：Day 2 上·潜艇知识（第三、四层）-->
+<!-- ============================================================ -->
+<div class="page">
+  <div class="page-inner">
+    <!-- 第三层：发展故事 -->
+    <div style="background:#FFF9C4;border-radius:10px;padding:12px;margin-bottom:10px;border:2px solid #FFF176;">
+      <div style="font-size:11px;color:#F57F17;font-weight:700;margin-bottom:8px;">📜 第三层：潜艇的发展故事（时间线）</div>
+      <div style="font-size:12px;line-height:2;">
+        <div><span style="color:#1565C0;font-weight:700;">1776年</span> → 美国"海龟号"：世界上第一艘军用潜艇（美国独立战争，大卫·布什内尔发明）</div>
+        <div><span style="color:#1565C0;font-weight:700;">1900年</span> → 美国"霍兰"号：现代潜艇雏形（约翰·霍兰设计，被美国海军正式采用）</div>
+        <div><span style="color:#1565C0;font-weight:700;">二战</span> → 德国"狼群战术"：多艘U型艇编队攻击。基洛级的安静基因正是为了对付这种战术而进化！</div>
+        <div><span style="color:#1565C0;font-weight:700;">1954年</span> → 美国"鹦鹉螺"号：世界上第一艘核潜艇（可以潜航几个月不用上浮！）</div>
+        <div><span style="color:#1565C0;font-weight:700;">1974年</span> → 苏联启动877型（基洛级）研发（红宝石设计局），目标是造出世界上最安静的常规潜艇。</div>
+        <div><span style="color:#1565C0;font-weight:700;">1980年</span> → 首艘基洛级下水，被西方称为"大洋黑洞"——因为在声呐上几乎"消失"了。</div>
+        <div><span style="color:#1565C0;font-weight:700;">1995年</span> → 中国引进首批基洛级（365号就是其中之一！），大幅提升水下作战能力。</div>
+        <div><span style="color:#1565C0;font-weight:700;">今天</span> → AIP潜艇时代：更安静、潜航更久（德国212/214、日本苍龙、中国039C）</div>
+      </div>
+    </div>
+
+    <!-- 第四层：365号的特殊之处 -->
+    <div style="background:#E3F2FD;border-radius:12px;padding:14px;margin-bottom:12px;border:2px solid #90CAF9;">
+      <div style="font-size:11px;color:#1565C0;font-weight:700;margin-bottom:8px;">🔍 第四层：这艘365号有什么特别的？（展品深读）</div>
+      <div style="font-size:12.5px;line-height:1.9;">
+        <div style="margin-bottom:6px;"><strong>🌑 为什么叫"大洋黑洞"？</strong><br>噪音极低！基洛级优化后噪音约105分贝（接近海洋背景噪音）。秘密武器：消音瓦 + 减震基座 + 七叶大侧斜螺旋桨。西方声呐很难探测到它！</div>
+        <div style="margin-bottom:6px;"><strong>🚪 艇内长什么样？（6个舱段，双壳结构，预留浮力30%）</strong><br>
+          <table style="width:100%;font-size:11.5px;border-collapse:collapse;margin-top:4px;">
+            <tr style="background:#BBDEFB;"><th style="padding:4px 6px;border:1px solid #90CAF9;text-align:left;">舱号</th><th style="padding:4px 6px;border:1px solid #90CAF9;text-align:left;">名字</th><th style="padding:4px 6px;border:1px solid #90CAF9;text-align:left;">里面有什么？</th></tr>
+            <tr><td style="padding:4px 6px;border:1px solid #E3F2FD;">第1舱</td><td style="padding:4px 6px;border:1px solid #E3F2FD;">鱼雷舱</td><td style="padding:4px 6px;border:1px solid #E3F2FD;">6具533mm发射管，最多带18枚鱼雷/导弹</td></tr>
+            <tr><td style="padding:4px 6px;border:1px solid #E3F2FD;">第2舱</td><td style="padding:4px 6px;border:1px solid #E3F2FD;">指挥室+电瓶</td><td style="padding:4px 6px;border:1px solid #E3F2FD;">上层是指挥中心，下层是电瓶室</td></tr>
+            <tr><td style="padding:4px 6px;border:1px solid #E3F2FD;">第3舱</td><td style="padding:4px 6px;border:1px solid #E3F2FD;">寝室+厨房</td><td style="padding:4px 6px;border:1px solid #E3F2FD;">艇员睡觉吃饭的地方（床铺很窄！高个子要蜷着睡）</td></tr>
+            <tr><td style="padding:4px 6px;border:1px solid #E3F2FD;">第4舱</td><td style="padding:4px 6px;border:1px solid #E3F2FD;">柴油发电机舱</td><td style="padding:4px 6px;border:1px solid #E3F2FD;">水面航行时发电充电的"心脏"</td></tr>
+            <tr><td style="padding:4px 6px;border:1px solid #E3F2FD;">第5舱</td><td style="padding:4px 6px;border:1px solid #E3F2FD;">主电动机舱</td><td style="padding:4px 6px;border:1px solid #E3F2FD;">水下航行的动力来源，超级安静！</td></tr>
+            <tr><td style="padding:4px 6px;border:1px solid #E3F2FD;">第6舱</td><td style="padding:4px 6px;border:1px solid #E3F2FD;">备用电动机舱</td><td style="padding:4px 6px;border:1px solid #E3F2FD;">应急备用，确保不会"熄火"</td></tr>
+          </table>
+        </div>
+        <div style="margin-top:8px;background:#FFFDE7;padding:8px 10px;border-radius:8px;border:1px dashed #FDD835;">
+          <strong>👀 参观时特别要看的5个地方：</strong><br>
+          ① <strong>舱口</strong>：狭小的圆形舱门，成年人要弯腰钻过（小心碰头！）<br>
+          ② <strong>潜望镜</strong>：可以亲手转动！用它可以"偷看"水面上的景色<br>
+          ③ <strong>鱼雷发射管</strong>：巨大的金属管子，6具533mm，威力超强<br>
+          ④ <strong>舵轮</strong>：像开车一样操控潜艇上下左右，试试能不能转得动<br>
+          ⑤ <strong>艇员床铺</strong>：非常窄小，高个子要蜷着睡（感受一下艇员多辛苦！）
+        </div>
+      </div>
+    </div>
+
+      <!-- 知识树链接 -->
+      <div style="text-align:center; margin:12px 0;">
+        <a href="军事博览园_知识树内容.html" target="_blank" style="display:inline-block; background:linear-gradient(135deg,#5D4037,#3E2723);color:white;padding:10px 20px;border-radius:50px;text-decoration:none;font-size:14px;font-weight:700;box-shadow:0 4px 12px rgba(93,64,55,0.3);">
+          📖 打开军事博览园知识树（8层深度·装备详解）
+        </a>
+        <p style="font-size:11px;color:#999;margin-top:6px;">参观军博园前或后，深入了解飞机、坦克、火炮的知识</p>
+      </div>
+
+    <div style="text-align:center; font-size:11px; color:#999; margin-top:6px;">【第5页 · 潜艇知识（中）：第三、四层】</div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- 第6页：Day 2 上·潜艇知识（第五、六层 + 参观任务）-->
+<!-- ============================================================ -->
+<div class="page">
+  <div class="page-inner">
+    <!-- 第五层：世界各国现役主流 -->
+    <div style="background:#FCE4EC;border-radius:12px;padding:14px;margin-bottom:12px;border:2px solid #F48FB1;">
+      <div style="font-size:11px;color:#AD1457;font-weight:700;margin-bottom:8px;">🌍 第五层：世界各国现役主力潜艇（延伸知识）</div>
+      <div style="font-size:11.5px;line-height:1.8;">
+        <div style="margin-bottom:4px;"><strong>⚓ 常规动力 vs 核动力（简单对比）</strong></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
+          <div style="background:#E3F2FD;padding:6px 8px;border-radius:6px;"><strong>常规动力</strong><br>柴油+电池<br>潜航几天要上浮充电<br>噪音更小、价格更低</div>
+          <div style="background:#FFEBEE;padding:6px 8px;border-radius:6px;"><strong>核动力</strong><br>核反应堆供能<br>可以潜航几个月<br>不需要上浮，更隐蔽</div>
+        </div>
+        <div style="margin-bottom:3px;"><strong>🇨🇳 中国现役主力</strong>：039C型"元级"（常规AIP，世界先进）+ 093型（攻击核潜艇）+ 094型（战略核潜艇，带核导弹）+ 096型（研发中，无轴泵推技术）</div>
+        <div style="margin-bottom:3px;"><strong>🇺🇸 美国现役主力</strong>：弗吉尼亚级（攻击核潜艇，静音极强，最新批次装高超音速导弹）+ 俄亥俄级（战略核潜艇，带20枚三叉戟导弹）</div>
+        <div style="margin-bottom:3px;"><strong>🇷🇷 俄罗斯现役主力</strong>：拉达级（常规AIP）+ 北风之神级（战略核潜艇，最安静的核潜艇之一）+ 基洛级（出口主力，中国也有）</div>
+        <div style="margin-bottom:3px;"><strong>🇩🇪 德国现役主力</strong>：212A/214型（AIP燃料电池，世界最安静常规潜艇之一，出口希腊、韩国等）</div>
+        <div style="margin-bottom:3px;"><strong>🇯🇵 日本现役主力</strong>：苍龙级 + 大鲸级（AIP斯特林发动机，亚洲最强常规潜艇，吨位超大）</div>
+        <div style="margin-bottom:3px;"><strong>🇫🇷 法国现役主力</strong>：鲉鱼级（常规，出口很多国家）+ 凯旋级（战略核潜艇，M51导弹射程1万公里）</div>
+        <div><strong>🇸🇪 瑞典特色</strong>：哥特兰级（AIP斯特林发动机，世界上第一艘AIP潜艇，曾被美国租用来训练反潜）</div>
+      </div>
+    </div>
+
+    <!-- 第六层：研学任务 -->
+    <div class="task-card" style="border-color:#1565C0;">
+      <div class="tc-title">🔍 任务一：进舱前先想一想（激发好奇心）</div>
+      <div class="tc-desc">在钻进潜艇之前，先猜一猜：<br>① 潜艇在水下怎么知道自己在哪儿？（提示：不能用GPS哦！）<br>② 如果潜艇在水下没电了会怎样？<br>③ 潜艇兵在里面最长要待多少天不能上岸？</div>
+      <div class="observe-box">
+        <div class="ob-title">✏️ 我的猜想：</div>
+        <div class="ob-lines" style="min-height:60px;"></div>
+      </div>
+    </div>
+
+    <div class="task-card" style="border-color:#1565C0;">
+      <div class="tc-title">🔎 任务二：舱内探索打卡（找/数/比/想）</div>
+      <div class="tc-desc">钻进365号潜艇内部，完成以下打卡任务：</div>
+      <div style="font-size:12.5px;margin-top:8px;">
+        <div style="padding:5px 0;border-bottom:1px dotted #ddd;"><strong>找一找</strong>：鱼雷发射管在哪里？有几根？（提示：在艇头第一舱）<br>答案：______ 根发射管，能带 ______ 枚鱼雷/导弹</div>
+        <div style="padding:5px 0;border-bottom:1px dotted #ddd;"><strong>数一数</strong>：舱与舱之间有多少个圆形舱门？钻过去的时候要不要低头？<br>答案：约 ______ 个舱门，我 ______（要/不要）低头</div>
+        <div style="padding:5px 0;border-bottom:1px dotted #ddd;"><strong>比一比</strong>：艇员的床铺和你家的床比，哪个大？能睡得舒服吗？<br>答案：______________</div>
+        <div style="padding:5px 0;"><strong>转一转</strong>：亲手转动潜望镜！能看到外面的什么？<br>我看到了：______________</div>
+      </div>
+    </div>
+
+    <div class="task-card" style="border-color:#1565C0;">
+      <div class="tc-title">💬 任务三：参观后一句话表达</div>
+      <div class="tc-desc">参观完潜艇，用一句话告诉爸爸妈妈你最惊奇的发现：</div>
+      <div class="observe-box">
+        <div class="ob-title">🗣️ 我最惊奇的是……</div>
+        <div class="ob-lines" style="min-height:50px;"></div>
+      </div>
+      <div class="tc-hint">💡 家长提示：鼓励孩子用自己的话表达，不要代写。可以问："如果让你设计一艘未来的潜艇，你会加什么功能？"</div>
+    </div>
+
+    <div style="text-align:center; margin-top:12px;">
+      <p style="font-size:13px; color:#666; margin-bottom:8px;">完成潜艇探索任务后，领取 D2 勋章！</p>
+      <div class="stamp-box">D2<br>军博园<br>勋章</div>
+    </div>
+
+    <div style="text-align:center; font-size:11px; color:#999; margin-top:6px;">【第6页 · 潜艇知识（下）：第五、六层 + 参观任务】</div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- 第7页：Day 2 下·特呈岛红树林 -->
+<!-- ============================================================ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="page-header" style="border-bottom-color:#43A047;">
+      <div class="ph-left">
+        <h3 style="color:#2E7D32;">Day 2（下）· 特呈岛红树林 🌳</h3>
+        <p>5月2日下午 · 坐船去小岛探险</p>
+      </div>
+      <div class="ph-right">
+        <div class="day-num" style="background:#2E7D32;">🌴</div>
+        <div class="day-date">周五下午</div>
+      </div>
+    </div>
+    <div class="deco-wave"></div>
+
+    <div style="text-align:center; margin-bottom:12px;">
+      <img src="images/特呈岛/mangrove_forest_view.jpg" style="width:100%;max-width:170mm;height:auto;border-radius:10px;border:2px solid #E0E0E0;" alt="特呈岛红树林">
+      <p style="font-size:11px;color:#999;margin-top:4px;">📷 特呈岛 · 红树林生态保护区与白沙滩</p>
+    </div>
+
+    <div class="fact-card" style="border-left-color:#43A047;">
+      <h5 style="color:#2E7D32;">🌱 岛屿小知识</h5>
+        <p><strong>红树林</strong>不是红色的树哦！它们叫这个名字是因为<strong>树皮破损后会流出红色的汁液</strong>。红树林生长在海边，能保护海岸不被大风浪破坏，还是小鱼小虾的家。特呈岛上就有一大片红树林保护区！</p>
+      </div>
+
+      <!-- 知识树链接 -->
+      <div style="text-align:center; margin:12px 0;">
+        <a href="特呈岛_红树林生态_知识树.html" target="_blank" style="display:inline-block; background:linear-gradient(135deg,#2E7D32,#1B5E20);color:white;padding:10px 20px;border-radius:50px;text-decoration:none;font-size:14px;font-weight:700;box-shadow:0 4px 12px rgba(46,125,50,0.3);">
+          📖 打开特呈岛知识树（7层深度·红树林生态）
+        </a>
+        <p style="font-size:11px;color:#999;margin-top:6px;">参观前或参观后，深入了解红树林的生态与保护</p>
+      </div>
+
+    <div class="task-card">
+      <div class="tc-title">👃 任务一：红树林观察员</div>
+      <div class="tc-desc">走进红树林，用你的眼睛和鼻子来发现：</div>
+      <div style="margin-top:8px;font-size:12.5px;">
+        <div style="padding:5px 0; border-bottom:1px dotted #eee;">👃 根的气味是：☐ 咸咸的 &nbsp; ☐ 泥土味 &nbsp; ☐ 好像海的味道 &nbsp; ☐ 其他：______</div>
+        <div style="padding:5px 0; border-bottom:1px dotted #eee;">👀 根的样子是：☐ 像很多条腿 &nbsp; ☐ 像手指头 &nbsp; ☐ 像蜘蛛网 &nbsp; ☐ 我画的：</div>
+        <div class="draw-box" style="min-height:60px; margin-top:6px;"><span class="draw-label">✏️ 画一画红树林的根</span></div>
+        <div style="padding:5px 0; font-size:12px;margin-top:6px;">🔎 我在树上或泥滩上发现了：____________________</div>
+      </div>
+    </div>
+
+    <div class="task-card">
+      <div class="tc-title">🐚 任务二：海滩寻宝</div>
+      <div class="tc-desc">在特呈岛的沙滩上找一找，把发现写在下面（不会写的字用拼音）：</div>
+      <div class="observe-box">
+        <div class="ob-title">📝 我的发现清单</div>
+        <div class="ob-lines" style="min-height:65px;">1. ________________ &nbsp;&nbsp; 2. ________________ &nbsp;&nbsp; 3. ________________</div>
+      </div>
+      <div class="tc-hint">💡 注意安全：不要碰不认识的东西！螃蟹洞很有趣，但别把手伸进去哦。</div>
+    </div>
+
+    <div style="text-align:center; margin-top:12px;">
+      <p style="font-size:13px; color:#666; margin-bottom:8px;">完成特呈岛任务后，领取 D2+ 勋章！</p>
+      <div class="stamp-box">D2+<br>红树林<br>勋章</div>
+    </div>
+  </div>
+</div>
+<!-- 第5页：Day 2 下·游船+军港之夜 + Day 3 上·湖光岩 -->
+<!-- ============================================================ -->
+<div class="page">
+  <div class="page-inner">
+
+    <!-- 红嘴鸥游船 -->
+    <div class="page-header">
+      <div class="ph-left">
+        <h3>Day 2（晚）· 十里军港坐船记 🚢</h3>
+        <p>5月2日傍晚 · 红嘴鸥游船</p>
+      </div>
+      <div class="ph-right">
+        <div class="day-num" style="background:linear-gradient(135deg,#0277BD,#01579B);">⛵</div>
+      </div>
+    </div>
+    <div class="deco-wave"></div>
+
+    <div style="text-align:center; margin-bottom:12px;">
+      <img src="images/白海豚游船/white_dolphin_3_pink.jpg" style="width:100%;max-width:170mm;height:auto;border-radius:10px;border:2px solid #E0E0E0;" alt="红嘴鸥游船">
+      <p style="font-size:11px;color:#999;margin-top:4px;">📷 红嘴鸥游船 · 十里军港日落航</p>
+    </div>
+
+    <div class="fact-card">
+      <h5>🚢 游船小知识</h5>
+      <p>今天我们要坐真正的<strong>观光船出海啦！</strong>航行的地方叫<strong>"十里军港"</strong>——中国南海舰队的军舰们就停泊在这里。我们可以在船上看到真正的<strong>驱逐舰、护卫舰、补给舰</strong>……就像在看活的军事博物馆！</p>
+    </div>
+
+      <!-- 知识树链接 -->
+      <div style="text-align:center; margin:12px 0;">
+        <a href="白海豚游船_军舰识别_知识树.html" target="_blank" style="display:inline-block; background:linear-gradient(135deg,#0277BD,#01579B);color:white;padding:10px 20px;border-radius:50px;text-decoration:none;font-size:14px;font-weight:700;box-shadow:0 4px 12px rgba(2,119,189,0.3);">
+          📖 打开白海豚游船知识树（7层深度·海军科普）
+        </a>
+        <p style="font-size:11px;color:#999;margin-top:6px;">坐船前或后，深入了解军舰识别和白海豚知识</p>
+      </div>
+
+    <div class="task-card">
+      <div class="tc-title">🎯 任务一：军舰识别挑战</div>
+      <div class="tc-desc">在船上仔细看停泊在港口的军舰，你能找出几种不同类型的军舰？</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:10px;">
+        <div style="background:#E3F2FD; border:2px solid #90CAF9; border-radius:10px; padding:10px; text-align:center;">
+          <span style="font-size:24px;">🚢</span>
+          <div style="font-size:12px; font-weight:600; margin-top:4px;">灰色大军舰</div>
+          <div style="font-size:11px; color:#888;">（可能是驱逐舰/护卫舰）</div>
+          <div style="font-size:18px; color:#ddd; margin-top:4px;">看到 ☐ 共 ____ 艘</div>
+        </div>
+        <div style="background:#E3F2FD; border:2px solid #90CAF9; border-radius:10px; padding:10px; text-align:center;">
+          <span style="font-size:24px;">⛽</span>
+          <div style="font-size:12px; font-weight:600; margin-top:4px;">补给船</div>
+          <div style="font-size:11px; color:#888;">（给其他船送油送饭的）</div>
+          <div style="font-size:18px; color:#ddd; margin-top:4px;">看到 ☐ 共 ____ 艘</div>
+        </div>
+        <div style="background:#E3F2FD; border:2px solid #90CAF9; border-radius:10px; padding:10px; text-align:center;">
+          <span style="font-size:24px;">❓</span>
+          <div style="font-size:12px; font-weight:600; margin-top:4px;">我不认识的船</div>
+          <div style="font-size:11px; color:#888;">（问问大人是什么）</div>
+          <div style="font-size:18px; color:#ddd; margin-top:4px;">看到 ☐ 共 ____ 艘</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="task-card">
+      <div class="tc-title">🌅 任务二：海上日落画家</div>
+      <div class="tc-desc">如果我们的船刚好赶上日落时间（大约下午5-6点），太阳会把海面染成金色或橘红色。记住你看到的颜色，用下面的色块记录下来（可以用彩笔涂色）：</div>
+      <div style="display:flex; gap:8px; margin-top:10px; justify-content:center;">
+        <div style="text-align:center;"><div style="width:50px;height:50px;border:2px solid #ccc;border-radius:8px;background:#fff;"></div><div style="font-size:11px;color:#666;margin-top:4px;">天空的颜色</div></div>
+        <div style="text-align:center;"><div style="width:50px;height:50px;border:2px solid #ccc;border-radius:8px;background:#fff;"></div><div style="font-size:11px;color:#666;margin-top:4px;">海水的颜色</div></div>
+        <div style="text-align:center;"><div style="width:50px;height:50px;border:2px solid #ccc;border-radius:8px;background:#fff;"></div><div style="font-size:11px;color:#666;margin-top:4px;">太阳的形状</div></div>
+      </div>
+      <div class="draw-box" style="min-height:70px; margin-top:10px;"><span class="draw-label">🎨 或者直接在这里画一幅海上日落</span></div>
+    </div>
+
+    <div class="task-card">
+      <div class="tc-title">🎆 任务三：军港之夜光影秀打卡</div>
+      <div class="tc-desc">晚上看完《军港之夜》光影演出后，回答这些问题：<br>退役军舰被灯光照射后变成了什么样子？</div>
+
+      <div style="text-align:center; margin:10px 0;">
+        <img src="images/白海豚游船/navy_open_day_zhanjiang.jpeg" style="width:100%;max-width:160mm;height:auto;border-radius:8px;border:2px solid #E0E0E0;" alt="军港之夜光影秀">
+        <p style="font-size:11px;color:#999;margin-top:4px;">📷 《军港之夜》· 军舰3D Mapping光影演艺</p>
+      </div>
+
+      <div class="choice-q" style="margin-bottom:0;">
+        <div class="cq-options" style="justify-content:center;">
+          <div class="cq-option">像一条发光的巨龙 🐉</div>
+          <div class="cq-option">像一个巨大的电影屏幕 🎬</div>
+          <div class="cq-option">像活过来的战士 🫡</div>
+          <div class="cq-option">其他：______</div>
+        </div>
+      </div>
+      <div class="observe-box" style="margin-top:10px;">
+        <div class="ob-title">✏️ 光影秀里让我最震撼的一幕：</div>
+        <div class="ob-lines" style="min-height:50px;"></div>
+      </div>
+      <div style="text-align:center; margin-top:8px;">
+        <span class="star-rating">☆ ☆ ☆ ☆ ☆</span><br>
+        <span style="font-size:11px; color:#999;">给今天的海陆双重体验打个星吧！（涂满你给的星星数）</span>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:14px;">
+      <div class="stamp-box">D2+<br>坐船<br>勋章</div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- 第6页：Day 3 · 湖光岩火山湖 + 吉兆湾 -->
+<!-- ============================================================ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="page-header">
+      <div class="ph-left">
+        <h3>Day 3 · 火山口探秘 🌋</h3>
+        <p>5月3日 · 湖光岩 + 吉兆湾</p>
+      </div>
+      <div class="ph-right">
+        <div class="day-num" style="background:linear-gradient(135deg,#E65100,#BF360C);">3</div>
+        <div class="day-date">周六</div>
+      </div>
+    </div>
+    <div class="deco-wave"></div>
+
+    <div style="text-align:center; margin-bottom:12px;">
+      <img src="images/湖光岩/huguangyan_overview_2.jpg" style="width:100%;max-width:170mm;height:auto;border-radius:10px;border:2px solid #E0E0E0;" alt="湖光岩火山湖">
+      <p style="font-size:11px;color:#999;margin-top:4px;">📷 湖光岩 · 20万年前的玛珥火山口湖</p>
+    </div>
+
+    <div class="fact-card" style="border-left-color:#E65100;">
+      <h5 style="color:#BF360C;">🌋 火山小知识</h5>
+      <p>湖光岩是一个<strong>玛珥湖（maar lake）</strong>——这是火山的一种特殊形态！大约 <strong>20 万年前</strong>，地下的岩浆遇到地下水，产生了巨大的爆炸，炸出了一个圆圆的大坑。后来坑里积满了水，就变成了今天我们看到的湖泊。<strong>神奇的是：湖水终年不干也不溢！</strong></p>
+    </div>
+
+      <!-- 知识树链接 -->
+      <div style="text-align:center; margin:12px 0;">
+        <a href="湖光岩_玛珥湖_知识树.html" target="_blank" style="display:inline-block; background:linear-gradient(135deg,#E65100,#BF360C);color:white;padding:10px 20px;border-radius:50px;text-decoration:none;font-size:14px;font-weight:700;box-shadow:0 4px 12px rgba(230,81,0,0.3);">
+          📖 打开湖光岩知识树（7层深度·火山地质）
+        </a>
+        <p style="font-size:11px;color:#999;margin-top:6px;">参观前或参观后，深入了解玛珥湖的成因与奥秘</p>
+      </div>
+
+    <div class="task-card">
+      <div class="tc-title">🔬 任务一：火山湖侦探</div>
+      <div class="tc-desc">走到湖边，用你的感官来探索这座火山湖：</div>
+      <div style="margin-top:8px; font-size:13px;">
+        <div style="padding:6px 0; border-bottom:1px dashed #eee; display:flex; align-items:center; gap:8px;">
+          <span style="font-size:20px;">👁️</span> 湖水的颜色看起来是：☐ 深绿色 &nbsp; ☐ 蓝绿色 &nbsp; ☐ 像镜子一样 &nbsp; ☐ 其他颜色：______
+        </div>
+        <div style="padding:6px 0; border-bottom:1px dashed #eee; display:flex; align-items:center; gap:8px;">
+          <span style="font-size:20px;">💧</span> 用手摸摸（安全的地方）：水温感觉是 ☐ 凉凉的 &nbsp; ☐ 温温的
+        </div>
+        <div style="padding:6px 0; border-bottom:1px dashed #eee; display:flex; align-items:center; gap:8px;">
+          <span style="font-size:20px;">👂</span> 闭上眼睛听一听：我能听到 ☐ 鸟叫声 &nbsp; ☐ 风声 &nbsp; ☐ 水声 &nbsp; ☐ 人声
+        </div>
+        <div style="padding:6px 0; display:flex; align-items:center; gap:8px;">
+          <span style="font-size:20px;">🤔</span> 我觉得这个湖像什么形状？☐ 圆形 ⭕ &nbsp; ☐ 桃心 ❤️ &nbsp; ☐ 像地图上的一个国家 &nbsp; ☐ 像：______
+        </div>
+      </div>
+    </div>
+
+    <div class="task-card">
+      <div class="tc-title">📐 任务二：测量火山口</div>
+      <div class="tc-desc">湖光岩的火山口直径约 <strong>1.8 公里</strong>！你知道1.8公里有多长吗？</div>
+      <div class="choice-q" style="margin-bottom:0;">
+        <div class="cq-text">1.8 公里大约相当于： </div>
+        <div class="cq-options">
+          <div class="cq-option">绕着我们学校操场跑 __ 圈</div>
+          <div class="cq-option">从我家走到学校要走的距离</div>
+          <div class="cq-option">大概 __ 个足球场连起来那么长</div>
+        </div>
+      </div>
+      <div class="tc-hint">💡 提示：标准400米操场跑4.5圈≈1.8公里；一个足球场约100米长</div>
+    </div>
+
+    <div class="task-card">
+      <div class="tc-title">🖼️ 任务三：画出湖光岩</div>
+      <div class="tc-desc">找一个好看的角度，把湖光岩画下来。别忘了画湖水、远处的山、还有可能看到的寺庙或亭子！</div>
+      <div class="draw-box" style="min-height:120px;">
+        <span class="draw-label">🎨 湖光岩风景画</span>
+      </div>
+    </div>
+
+    <!-- 吉兆湾 -->
+    <div style="text-align:center; margin:10px 0;">
+      <span style="background:#E1F5FE; color:#0277BD; padding:4px 16px; border-radius:12px; font-size:12px; font-weight:600;">🏖️ 下午顺路：吉兆湾踩水</span>
+      <img src="images/吉兆湾/jizhaowan_beach.jpg" style="width:100%;max-width:170mm;height:auto;border-radius:10px;border:2px solid #E0E0E0;margin-top:8px;" alt="吉兆湾海滩">
+      <p style="font-size:11px;color:#999;margin-top:4px;">📷 吉兆湾 · 16公里海岸线天然海湾</p>
+    </div>
+
+    <div class="task-card">
+      <div class="tc-title">🏖️ 任务四：沙滩小实验</div>
+      <div class="tc-desc">在吉兆湾的沙滩上做一个小实验：</div>
+      <div style="margin-top:8px; font-size:13px;">
+        <div style="padding:5px 0; border-bottom:1px dotted #eee;">
+          🏗️ <strong>堆城堡挑战</strong>：我和家人一起堆了一个有 ______ 层高的沙堡！
+        </div>
+        <div style="padding:5px 0; border-bottom:1px dotted #eee;">
+          👣 <strong>脚印观察</strong>：脚踩进湿沙子后，留下的脚印形状像什么？☐ 月亮 &nbsp; ☐ 云朵 &nbsp; ☐ 土豆 &nbsp; ☐ 像：______
+        </div>
+        <div style="padding:5px 0;">
+          🌊 <strong>海浪计数</strong>：坐在岸边数一数，一分钟内有多少个浪花拍过来？我数了 ______ 个
+        </div>
+      </div>
+    </div>
+
+      <!-- 知识树链接 -->
+      <div style="text-align:center; margin:12px 0;">
+        <a href="吉兆湾_海浪侵蚀_知识树.html" target="_blank" style="display:inline-block; background:linear-gradient(135deg,#D84315,#BF360C);color:white;padding:10px 20px;border-radius:50px;text-decoration:none;font-size:14px;font-weight:700;box-shadow:0 4px 12px rgba(216,67,21,0.3);">
+          📖 打开吉兆湾知识树（7层深度·海浪侵蚀）
+        </a>
+        <p style="font-size:11px;color:#999;margin-top:6px;">参观前或参观后，深入了解海浪如何塑造海岸</p>
+      </div>
+
+    <div style="text-align:center; margin-top:14px;">
+      <p style="font-size:13px; color:#666; margin-bottom:8px;">完成湖光岩任务 ▼ &nbsp;&nbsp; 完成吉兆湾任务 ▼</p>
+      <div style="display:flex; justify-content:center; gap:20px;">
+        <div class="stamp-box">D3<br>火山<br>勋章</div>
+        <div class="stamp-box">D3+<br>沙滩<br>勋章</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- 第7页：Day 4 · 海丝馆（南海一号） -->
+<!-- ============================================================ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="page-header">
+      <div class="ph-left">
+        <h3>Day 4 · 海底沉船探秘 ⚓</h3>
+        <p>5月4日 · 广东海上丝绸之路博物馆</p>
+      </div>
+      <div class="ph-right">
+        <div class="day-num" style="background:linear-gradient(135deg,#00838F,#006064);">4</div>
+        <div class="day-date">周日</div>
+      </div>
+    </div>
+    <div class="deco-wave"></div>
+
+    <div style="text-align:center; margin-bottom:12px;">
+      <img src="images/南海一号/nanhai1_museum_exterior.jpg" style="width:100%;max-width:170mm;height:auto;border-radius:10px;border:2px solid #E0E0E0;" alt="南海一号海丝馆">
+      <p style="font-size:11px;color:#999;margin-top:4px;">📷 广东海上丝绸之路博物馆 · 南海一号</p>
+    </div>
+
+    <div class="fact-card" style="border-left-color:#00838F;">
+      <h5 style="color:#006064;">⚓ 沉船小知识</h5>
+      <p><strong>"南海一号"</strong>是一艘南宋时期的古沉船，它在海底沉睡了 <strong>800 多年</strong>！2007年，中国人用了一个超级厉害的方法——<strong>把整艘船连同周围的淤泥一起装进一个巨大的钢箱子里</strong>，整体打捞上岸！它是目前世界上发现的<strong>年代最久远、保存最完整、文物最多</strong>的海上丝绸之路沉船。博物馆的建筑外形像五片波浪 🌊，里面有一个"水晶宫"可以直接看到沉船本体！</p>
+    </div>
+
+      <!-- 知识树链接 -->
+      <div style="text-align:center; margin:12px 0;">
+        <a href="南海一号博物馆_知识树.html" target="_blank" style="display:inline-block; background:linear-gradient(135deg,#00838F,#006064);color:white;padding:10px 20px;border-radius:50px;text-decoration:none;font-size:14px;font-weight:700;box-shadow:0 4px 12px rgba(0,131,143,0.3);">
+          📖 打开南海一号知识树（7层深度·水下考古）
+        </a>
+        <p style="font-size:11px;color:#999;margin-top:6px;">参观前或参观后，深入了解沉船考古与文物保护</p>
+      </div>
+
+    <div class="task-card">
+      <div class="tc-title">🏺 任务一：文物大搜查</div>
+      <div class="tc-desc">在博物馆里寻找以下文物，找到了就在格子里记录：</div>
+      <div style="margin-top:10px; font-size:13px;">
+        <table style="width:100%; border-collapse:collapse;">
+          <tr style="background:#E3F2FD;">
+            <th style="padding:6px;text-align:left;font-size:13px;border:1px solid #BBDEFB;">文物名称</th>
+            <th style="padding:6px;text-align:center;font-size:13px;border:1px solid #BBDEFB;width:50px;">找到?</th>
+            <th style="padding:6px;text-align:left;font-size:13px;border:1px solid #BBDEFB;">它的特点（颜色/形状/用途）</th>
+          </tr>
+          <tr><td style="padding:6px;border:1px solid #EEE;font-size:13px;">🏺 青瓷 / 瓷器</td><td style="padding:6px;text-align:center;border:1px solid #EEE;">☐</td><td style="padding:6px;border:1px solid #EEE;"></td></tr>
+          <tr><td style="padding:6px;border:1px solid #EEE;font-size:13px;">💰 铜钱</td><td style="padding:6px;text-align:center;border:1px solid #EEE;">☐</td><td style="padding:6px;border:1px solid #EEE;"></td></tr>
+          <tr><td style="padding:6px;border:1px solid #EEE;font-size:13px;">🥢 金饰品 / 首饰</td><td style="padding:6px;text-align:center;border:1px solid #EEE;">☐</td><td style="padding:6px;border:1px solid #EEE;"></td></tr>
+          <tr><td style="padding:6px;border:1px solid #EEE;font-size:13px;">🪵 船木 / 船体残骸</td><td style="padding:6px;text-align:center;border:1px solid #EEE;">☐</td><td style="padding:6px;border:1px solid #EEE;"></td></tr>
+          <tr><td style="padding:6px;border:1px solid #EEE;font-size:13px;">❓ 最吸引我的一件文物</td><td style="padding:6px;text-align:center;border:1px solid #EEE;">☐</td><td style="padding:6px;border:1px solid #EEE;">名字：___________</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="task-card">
+      <div class="tc-title">🤔 任务二：假如你是南宋船长</div>
+      <div class="tc-desc">800年前，"南海一号"正从中国出发，驶向外国去卖东西（这叫"海上丝绸之路"）。如果你是船长：</div>
+      <div class="observe-box">
+        <div class="ob-title">📝 你的船上装着什么宝贝要去卖？</div>
+        <div class="ob-lines" style="min-height:45px;">我的船上有：_________________________________</div>
+      </div>
+      <div class="observe-box">
+        <div class="ob-title">🌏 你要把船开到哪个国家去？</div>
+        <div class="ob-lines" style="min-height:40px;">我要开到：_________________________________</div>
+      </div>
+      <div class="tc-hint">💡 南宋时期的中国船队最常去的地方包括：阿拉伯地区、印度、东南亚各国……船上主要装丝绸、茶叶、瓷器。</div>
+    </div>
+
+    <div class="task-card">
+      <div class="tc-title">🎨 任务三：设计你的宝船</div>
+      <div class="tc-desc">看了南海一号的结构后，发挥想象，设计一艘属于你的古代帆船吧！给它起个名字：</div>
+      <div class="observe-box" style="margin-bottom:10px;">
+        <div class="ob-title">✏️ 我的船名：____________ 号</div>
+      </div>
+      <div class="draw-box" style="min-height:130px;">
+        <span class="draw-label">🎨 在这里设计你的宝船（记得画船身、桅杆、帆、旗帜……）</span>
+      </div>
+    </div>
+
+    <div class="task-card">
+      <div class="tc-title">💬 任务四：一句话收获</div>
+      <div class="tc-desc">参观完南海一号，你最想说的一句话是：</div>
+      <div class="observe-box">
+        <div class="ob-lines" style="min-height:50px;"></div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:14px;">
+      <div class="stamp-box">D4<br>海丝馆<br>勋章</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- 第8页：Day 5 复盘总结 + 勋章墙 -->
+<!-- ============================================================ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="page-header">
+      <div class="ph-left">
+        <h3>🏆 终极复盘 · 我的探险报告</h3>
+        <p>Day 5 · 5月5日返程日 · 整理你的探险成果</p>
+      </div>
+      <div class="ph-right">
+        <div class="day-num" style="background:linear-gradient(135deg,#FFD600,#F9A825);color:#1A237E;">🏆</div>
+      </div>
+    </div>
+    <div class="deco-wave"></div>
+
+    <!-- 勋章墙 -->
+    <div style="text-align:center; margin-bottom:16px;">
+      <span class="section-tag">🏅 第一关：点亮你的勋章墙</span>
+    </div>
+    <p style="font-size:13px; color:#666; text-align:center; margin-bottom:10px;">回顾5天的探险，把完成的勋章涂上颜色或贴上贴纸！</p>
+    <div class="badge-row">
+      <div class="badge"><span>老街</span>🏛️</div>
+      <div class="badge"><span>军博</span>🎖️</div>
+      <div class="badge"><span>红树</span>🌳</div>
+      <div class="badge"><span>游船</span>🚢</div>
+      <div class="badge"><span>火山</span>🌋</div>
+      <div class="badge"><span>沙滩</span>🏖️</div>
+      <div class="badge"><span>海丝</span>⚓</div>
+    </div>
+    <div style="text-align:center; margin:4px 0 16px;">
+      <span style="font-size:22px; font-weight:800; color:#E65100;">
+        我一共获得了 <span style="border-bottom:2px solid #FFD600;display:inline-block;min-width:50px;text-align:center;">__</span> / 7 枚勋章！
+      </span>
+    </div>
+
+    <!-- 收获盘点 -->
+    <div class="review-section">
+      <div class="rs-title">📊 我的探险数据</div>
+      <div class="rs-grid">
+        <div class="rs-item">
+          <div class="rs-emoji">🚗</div>
+          <div class="rs-label">我们开了大约<br><strong style="font-size:18px;color:#1565C0;">1050</strong> 公里</div>
+        </div>
+        <div class="rs-item">
+          <div class="rs-emoji">🏙️</div>
+          <div class="rs-label">去了 <strong style="font-size:18px;color:#E65100;">3</strong> 座城市<br>湛江 · 吴川 · 阳江</div>
+        </div>
+        <div class="rs-item">
+          <div class="rs-emoji">🎫</div>
+          <div class="rs-label">参观了 <strong style="font-size:18px;color:#2E7D32;">7+</strong> 个景点</div>
+        </div>
+        <div class="rs-item">
+          <div class="rs-emoji">🌊</div>
+          <div class="rs-label">看了 <strong style="font-size:18px;color:#0277BD;">2</strong> 片大海<br>湛江港 + 海陵岛</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 最爱排行 -->
+    <div class="review-section">
+      <div class="rs-title">❤️ 我的最爱排行榜</div>
+      <div style="font-size:14px; color:#444;">
+        <div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed #eee;">
+          <span style="font-size:22px;background:#FFD700;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:13px;">1</span>
+          <span>我最喜欢的活动是：_____________________ 因为 _____________</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed #eee;">
+          <span style="font-size:22px;background:#C0C0C0;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:13px;">2</span>
+          <span>最好吃的东西是：___________________</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed #eee;">
+          <span style="font-size:22px;background:#CD7F32;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:13px;">3</span>
+          <span>最让我惊讶的事情是：_____________________</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 一分钟表达模板 -->
+    <div class="review-section">
+      <div class="rs-title">🎤 一分钟表达（回到学校分享用）</div>
+      <div class="task-card" style="margin-bottom:0;">
+        <div class="tc-desc">五一假期我去了一趟<strong>广东西部</strong>（叫"粤西"）探险！我最难忘的是在<strong>_______________</strong>看到了<strong>_______________</strong>。我还知道了<strong>_______________</strong>这个新知识。下次我还想去 _______________ ！</div>
+        <div class="observe-box" style="margin-top:10px;">
+          <div class="ob-title">✏️ 先在这里练习一遍：</div>
+          <div class="ob-lines" style="min-height:70px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 给自己的话 -->
+    <div class="review-section">
+      <div class="rs-title">🌟 写给自己的一句话</div>
+      <div class="observe-box">
+        <div class="ob-title">亲爱的自己，这次旅行中我觉得自己最棒的一件事是：</div>
+        <div class="ob-lines" style="min-height:55px;"></div>
+      </div>
+    </div>
+
+    <!-- 证书区 -->
+    <div style="text-align:center; margin-top:16px; background:#FFF8E1; border:2px solid #FFD600; border-radius:14px; padding:16px;">
+      <div style="font-size:22px; margin-bottom:4px;">🎓 粤西小小探险家 · 结业证书</div>
+      <div style="font-size:13px; color:#666;">兹证明</div>
+      <div style="font-size:18px; font-weight:700; color:#1A237E; margin:4px 0; border-bottom:1px solid #ccc; display:inline-block; min-width:120px; text-align:center;">_______________</div>
+      <div style="font-size:13px; color:#666;">同学完成了2026年五一粤西环线全部探险任务</div>
+      <div style="font-size:13px; color:#666; margin-top:4px;">授予称号：<strong style="color:#E65100;">超级小小探险家 ★★★</strong></div>
+      <div style="font-size:12px; color:#AAA; margin-top:10px;">2026年5月5日 · 深圳</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- 第9页：知识树索引 -->
+<!-- ============================================================ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="page-header">
+      <div class="ph-left">
+        <h3>📖 知识树索引 · 9大深度知识</h3>
+        <p>每个景点都有对应的深度知识树，适合参观前预习或参观后复习</p>
+      </div>
+      <div class="ph-right">
+        <div class="day-num" style="background:linear-gradient(135deg,#FFD600,#F9A825);color:#1A237E;">📖</div>
+      </div>
+    </div>
+    <div class="deco-wave"></div>
+
+    <p style="text-align:center; font-size:13px; color:#666; margin-bottom:16px;">知识树就像给每个景点配了一本"深度百科"，从表层到深层，一共有7-8层知识等着你探索！</p>
+
+    <!-- 知识树网格 -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;">
+      <!-- 1. 赤坎老街 -->
+      <div style="background:#FBE9E7; border-radius:12px; padding:12px; border:2px solid #FFCC80;">
+        <div style="font-size:18px; margin-bottom:4px;">🏛️ 赤坎老街</div>
+        <div style="font-size:11px; color:#666; margin-bottom:8px;">7层深度 · 骑楼建筑历史与特色</div>
+        <a href="赤坎老街_知识树.html" target="_blank" style="display:inline-block; background:#8D6E63;color:white;padding:4px 12px;border-radius:20px;text-decoration:none;font-size:12px;">打开知识树 →</a>
+      </div>
+
+      <!-- 2. 军事博览园 -->
+      <div style="background:#F3E5F5; border-radius:12px; padding:12px; border:2px solid #CE93D8;">
+        <div style="font-size:18px; margin-bottom:4px;">🛡️ 军事博览园</div>
+        <div style="font-size:11px; color:#666; margin-bottom:8px;">8层深度 · 飞机/坦克/火炮详解</div>
+        <a href="军事博览园_知识树内容.html" target="_blank" style="display:inline-block; background:#5D4037;color:white;padding:4px 12px;border-radius:20px;text-decoration:none;font-size:12px;">打开知识树 →</a>
+      </div>
+
+      <!-- 3. 白海豚游船 -->
+      <div style="background:#E3F2FD; border-radius:12px; padding:12px; border:2px solid #90CAF9;">
+        <div style="font-size:18px; margin-bottom:4px;">🐬 白海豚游船</div>
+        <div style="font-size:11px; color:#666; margin-bottom:8px;">7层深度 · 海军科普+军舰识别</div>
+        <a href="白海豚游船_军舰识别_知识树.html" target="_blank" style="display:inline-block; background:#0277BD;color:white;padding:4px 12px;border-radius:20px;text-decoration:none;font-size:12px;">打开知识树 →</a>
+      </div>
+
+      <!-- 4. 南海一号博物馆 -->
+      <div style="background:#E8F5E9; border-radius:12px; padding:12px; border:2px solid #A5D6A7;">
+        <div style="font-size:18px; margin-bottom:4px;">🏺 南海一号博物馆</div>
+        <div style="font-size:11px; color:#666; margin-bottom:8px;">7层深度 · 水下考古+文物保护</div>
+        <a href="南海一号博物馆_知识树.html" target="_blank" style="display:inline-block; background:#006064;color:white;padding:4px 12px;border-radius:20px;text-decoration:none;font-size:12px;">打开知识树 →</a>
+      </div>
+
+      <!-- 5. 特呈岛 -->
+      <div style="background:#E8F5E9; border-radius:12px; padding:12px; border:2px solid #A5D6A7;">
+        <div style="font-size:18px; margin-bottom:4px;">🌿 特呈岛</div>
+        <div style="font-size:11px; color:#666; margin-bottom:8px;">7层深度 · 红树林生态与保护</div>
+        <a href="特呈岛_红树林生态_知识树.html" target="_blank" style="display:inline-block; background:#2E7D32;color:white;padding:4px 12px;border-radius:20px;text-decoration:none;font-size:12px;">打开知识树 →</a>
+      </div>
+
+      <!-- 6. 湖光岩 -->
+      <div style="background:#F3E5F5; border-radius:12px; padding:12px; border:2px solid #CE93D8;">
+        <div style="font-size:18px; margin-bottom:4px;">🌋 湖光岩</div>
+        <div style="font-size:11px; color:#666; margin-bottom:8px;">7层深度 · 玛珥湖火山地质</div>
+        <a href="湖光岩_玛珥湖_知识树.html" target="_blank" style="display:inline-block; background:#E65100;color:white;padding:4px 12px;border-radius:20px;text-decoration:none;font-size:12px;">打开知识树 →</a>
+      </div>
+
+      <!-- 7. 吉兆湾 -->
+      <div style="background:#FBE9E7; border-radius:12px; padding:12px; border:2px solid #FFCC80;">
+        <div style="font-size:18px; margin-bottom:4px;">🌊 吉兆湾</div>
+        <div style="font-size:11px; color:#666; margin-bottom:8px;">7层深度 · 海浪侵蚀与海岸地貌</div>
+        <a href="吉兆湾_海浪侵蚀_知识树.html" target="_blank" style="display:inline-block; background:#D84315;color:white;padding:4px 12px;border-radius:20px;text-decoration:none;font-size:12px;">打开知识树 →</a>
+      </div>
+
+      <!-- 8. 金沙湾 -->
+      <div style="background:#E0F2F1; border-radius:12px; padding:12px; border:2px solid #80CBC4;">
+        <div style="font-size:18px; margin-bottom:4px;">🌉 金沙湾</div>
+        <div style="font-size:11px; color:#666; margin-bottom:8px;">7层深度 · 斜拉桥原理与工程</div>
+        <a href="金沙湾_斜拉桥原理_知识树.html" target="_blank" style="display:inline-block; background:#00796B;color:white;padding:4px 12px;border-radius:20px;text-decoration:none;font-size:12px;">打开知识树 →</a>
+      </div>
+
+      <!-- 9. 十里银滩 -->
+      <div style="background:#E0F2F1; border-radius:12px; padding:12px; border:2px solid #80CBC4;">
+        <div style="font-size:18px; margin-bottom:4px;">🏖️ 十里银滩</div>
+        <div style="font-size:11px; color:#666; margin-bottom:8px;">7层深度 · 海岛形成与沙滩</div>
+        <a href="十里银滩_海岛形成_知识树.html" target="_blank" style="display:inline-block; background:#00796B;color:white;padding:4px 12px;border-radius:20px;text-decoration:none;font-size:12px;">打开知识树 →</a>
+      </div>
+    </div>
+
+    <div style="text-align:center; font-size:11px; color:#999; margin-top:8px;">💡 每个知识树都是独立的HTML文件，点击蓝色链接会在新标签页打开</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 第10页：家长/老师执行提示页 -->
+<!-- ============================================================ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="page-header">
+      <div class="ph-left">
+        <h3>👨‍👩‍👧 家长/带队老师执行提示</h3>
+        <p>本页仅供成人参考 · 不需要给孩子看</p>
+      </div>
+      <div class="ph-right">
+        <div class="day-num" style="background:#757575; font-size:20px;">📋</div>
+      </div>
+    </div>
+    <div class="deco-wave"></div>
+
+    <!-- 使用指南 -->
+    <div class="parent-tip">
+      <div class="pt-title"><span class="pt-icon">📖</span> 手册使用建议</div>
+      <div class="pt-body">
+        • <strong>每天出发前</strong>花2分钟让孩子翻到当天页面，预告今天的任务<br>
+        • 不要求每个任务都完美完成，<strong>体验优先</strong>，书写能力因人而异<br>
+        • 孩子不会写的字可以代写或标注拼音，<strong>不要让写字成为负担</strong><br>
+        • 画画任务不限时间质量，鼓励表达即可<br>
+        • 每天回酒店后花5-10分钟一起回顾当天任务、点亮勋章<br>
+        • 勋章可用彩色笔涂色、盖家长自制印章、或贴纸代替
+      </div>
+    </div>
+
+    <!-- 各站点提示 -->
+    <div class="parent-tip">
+      <div class="pt-title"><span class="pt-icon">🏛️</span> Day 1 赤坎老街提示</div>
+      <div class="pt-body">
+        • 老街地面可能不平，<strong>注意老人小孩脚下</strong><br>
+        • 5/1预报有雨，骑楼廊下可避雨——正好完成任务1（找门）<br>
+        • 推荐"打卡点"：广州湾商会、许爱周故居、古码头旧址<br>
+        • 老街内有小吃摊（簸箕炊等），可结合任务顺便体验美食
+      </div>
+    </div>
+
+    <div class="parent-tip">
+      <div class="pt-title"><span class="pt-icon">🎖️</span> Day 2 军博园提示</div>
+      <div class="pt-body">
+        • 军博园户外为主，<strong>5/2紫外线强</strong>务必全员防晒<br>
+        • 可以让孩子带一个"望远镜"玩具增加代入感<br>
+        • 装备搜索任务适合分组竞赛模式（看谁先找到全部4种）<br>
+        • 坦克/飞机通常允许触摸和攀爬拍照，但注意安全提示
+      </div>
+    </div>
+
+    <div class="parent-tip">
+      <div class="pt-title"><span class="pt-icon">🌳</span> Day 2 特呈岛提示</div>
+      <div class="pt-body">
+        • <strong>留意末班船时间</strong>，别误了回程<br>
+        • 红树林泥滩路滑，给孩子穿防滑鞋<br>
+        • 海滩寻宝任务提醒孩子<strong>不要触碰不认识的海洋生物</strong><br>
+        • 岛上有温泉度假村，如需洗澡换衣可利用
+      </div>
+    </div>
+
+    <div class="parent-tip">
+      <div class="pt-title"><span class="pt-icon">🚢</span> Day 2 红嘴鸥游船提示</div>
+      <div class="pt-body">
+        • <strong>提前网购船票</strong>，五一现场可能排队<br>
+        • 选17:00左右航次最佳（日落+光线好+为晚上演出留足时间）<br>
+        • 甲板上风大，给孩子备薄外套<br>
+        • 带望远镜或手机变焦功能帮孩子看清远处军舰细节<br>
+        • 如果孩子晕船，选下层舱位并提前准备晕船贴
+      </div>
+    </div>
+
+    <div class="parent-tip">
+      <div class="pt-title"><span class="pt-icon">🎆</span> Day 2 军港之夜提示</div>
+      <div class="pt-body">
+        • <strong>务必提前购票！</strong>五一热门项目<br>
+        • 建议买第二场（约20:00），与游船衔接更从容<br>
+        • 海边风大且夜间降温，<strong>全家备外套</strong><br>
+        • 演出约45分钟，位置越早到选择越多<br>
+        • 从南海宾馆过去仅10分钟，不用太急赶路
+      </div>
+    </div>
+
+    <div class="parent-tip">
+      <div class="pt-title"><span class="pt-icon">🌋</span> Day 3 湖光岩提示</div>
+      <div class="pt-body">
+        • <strong>5/3最热的一天</strong>（32℃），多喝水防暑<br>
+        • 景区较大，老人可选乘观光车（节省体力走核心区即可）<br>
+        • 环湖步行道约2.5小时，带孩子的话建议走半圈返回<br>
+        • "测量火山口"任务可在景区介绍牌上找数据验证答案<br>
+        • 湖边有猴子！<strong>不要投喂食物、保管好零食和水</strong>
+      </div>
+    </div>
+
+    <div class="parent-tip">
+      <div class="pt-title"><span class="pt-icon">🏖️</span> Day 3 吉兆湾提示</div>
+      <div class="pt-body">
+        • 免费开放式海滩，<strong>控制停留时间45分钟左右</strong><br>
+        • 沙滩无救生员值守，下水需家长全程陪同<br>
+        • 带挖沙工具（小桶+铲子），孩子可以玩更久<br>
+        • 冲洗设施可能简陋，车上备毛巾和一套换洗衣物
+      </div>
+    </div>
+
+    <div class="parent-tip">
+      <div class="pt-title"><span class="pt-icon">⚓</span> Day 4 海丝馆提示</div>
+      <div class="pt-body">
+        • 内容丰富，<strong>预留2.5-3小时</strong>，不要赶<br>
+        • "水晶宫"可以看到真实沉船本体，是全馆亮点<br>
+        • 二年级孩子对瓷器/铜钱比较有感，金饰展区必看<br>
+        • "设计宝船"任务可结合馆内船模展品启发灵感<br>
+        • 馆内有空调，是休息调整的好地方
+      </div>
+    </div>
+
+    <div class="parent-tip">
+      <div class="pt-title"><span class="pt-icon">🏠</span> Day 5 返程提示</div>
+      <div class="pt-body">
+        • <strong>7:00AM前上高速</strong>是铁律，前一天晚上就把行李收好<br>
+        • 返程途中（服务区休息时）可让孩子完成复盘页<br>
+        • 复盘页中的"一分钟表达"模板对返校分享非常有帮助<br>
+        • 如果时间紧，复盘页也可以回家后再慢慢填
+      </div>
+    </div>
+
+    <!-- 安全提醒 -->
+    <div style="background:#FFEBEE; border:2px solid #EF9A9A; border-radius:12px; padding:14px; margin-top:12px;">
+      <h4 style="font-size:14px; color:#C62828; margin-bottom:8px;">⚠️ 全程安全重点提醒</h4>
+      <ul style="font-size:12px; color:#555; padding-left:18px; line-height:1.8;">
+        <li><strong>海边/船上：</strong>全程牵好小孩的手，不要让孩子单独靠近水边</li>
+        <li><strong>高温防晒：</strong>5/2-5/4 户外活动多，每2小时补涂一次防晒</li>
+        <li><strong>饮食卫生：</strong>海鲜虽好，控制分量避免小朋友肠胃不适</li>
+        <li><strong>行车安全：</strong>每1.5-2小时进服务区，确保司机不疲劳驾驶</li>
+        <li><strong>紧急联系：</strong>存好医院电话、保险公司电话、车辆救援电话</li>
+      </ul>
+    </div>
+
+    <div style="text-align:center; margin-top:16px; font-size:11px; color:#AAA;">
+      — 研学手册完 —<br>
+      🌿 拾风出品 · 2026年4月 · 基于《粤西五一自驾攻略》定制生成
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

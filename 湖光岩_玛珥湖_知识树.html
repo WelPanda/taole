@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>湖光岩玛珥湖 · 知识树 v2 - 粤西小小探险家</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #eaf4f0; color: #333; line-height: 1.7; }
+        .header { background: linear-gradient(135deg, #1e5631 0%, #4a8b5c 100%); color: white; padding: 36px 20px; text-align: center; }
+        .header h1 { font-size: 30px; margin-bottom: 10px; }
+        .header p { font-size: 16px; opacity: 0.95; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .intro { background: white; border-radius: 12px; padding: 25px; margin-bottom: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .intro h2 { color: #1e5631; margin-bottom: 15px; font-size: 22px; }
+        .intro p { margin-bottom: 10px; }
+        .layer { background: white; border-radius: 12px; padding: 28px; margin-bottom: 26px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .layer-header { display: flex; align-items: center; margin-bottom: 20px; }
+        .layer-num { background: #1e5631; color: white; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: bold; margin-right: 16px; flex-shrink: 0; }
+        .layer-title { font-size: 22px; color: #1e5631; font-weight: bold; }
+        .artifact-card { border: 2px solid #4a8b5c; border-radius: 10px; padding: 20px; margin: 16px 0; background: #f5faf7; }
+        .artifact-card h4 { color: #1e5631; margin-bottom: 10px; font-size: 18px; }
+        .artifact-card .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+        .artifact-card .feature { background: white; padding: 10px 12px; border-radius: 6px; font-size: 14px; line-height: 1.6; }
+        .timeline { position: relative; padding-left: 30px; margin: 20px 0; }
+        .timeline:before { content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: #4a8b5c; }
+        .timeline-item { position: relative; margin-bottom: 22px; }
+        .timeline-item:before { content: ''; position: absolute; left: -24px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: #4a8b5c; border: 2px solid white; }
+        .timeline-year { font-weight: bold; color: #1e5631; font-size: 16px; }
+        .analogy { background: #fff8d5; border: 1px solid #f0c040; border-radius: 8px; padding: 16px; margin: 16px 0; }
+        .analogy h4 { color: #856404; margin-bottom: 8px; }
+        .task-box { background: #d4edda; border: 2px solid #28a745; border-radius: 10px; padding: 20px; margin: 20px 0; }
+        .task-box h4 { color: #155724; margin-bottom: 10px; }
+        .task-list { list-style: none; }
+        .task-list li { padding: 8px 0; padding-left: 26px; position: relative; }
+        .task-list li:before { content: "✅"; position: absolute; left: 0; }
+        .img-responsive { max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); margin: 15px 0; }
+        .img-caption { font-size: 12px; color: #6c757d; margin-top: 6px; text-align: center; }
+        .img-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 18px 0; }
+        .img-grid figure { margin: 0; }
+        .img-grid img { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+        .img-grid figcaption { font-size: 12px; color: #6c757d; margin-top: 6px; text-align: center; }
+        .image-placeholder { background: #eaf5ef; border: 2px dashed #4a8b5c; border-radius: 8px; padding: 30px 15px; text-align: center; color: #1e5631; font-size: 14px; margin: 15px 0; }
+        .comparison-table { width: 100%; border-collapse: collapse; margin: 20px 0; background: white; }
+        .comparison-table th { background: #1e5631; color: white; padding: 12px; text-align: left; font-size: 14px; }
+        .comparison-table td { padding: 12px; border-bottom: 1px solid #eee; font-size: 14px; vertical-align: top; }
+        .comparison-table tr:nth-child(even) { background: #f5faf7; }
+        .highlight { background: #fff3cd; font-weight: bold; }
+        .cold-fact { background: linear-gradient(135deg, #fff8dc 0%, #f2e8d5 100%); border-left: 5px solid #4a8b5c; border-radius: 6px; padding: 14px 18px; margin: 14px 0; }
+        .cold-fact strong { color: #1e5631; }
+        .parent-tip { background: linear-gradient(135deg, #e7f3ff 0%, #d0e4ff 100%); border: 2px solid #4a90e2; border-radius: 8px; padding: 18px; margin: 18px 0; }
+        .parent-tip h4 { color: #2c5aa0; margin-bottom: 10px; }
+        .parent-tip .speech { background: white; border-radius: 6px; padding: 12px; margin: 10px 0; font-size: 14px; line-height: 1.8; color: #333; }
+        .parent-tip .speech::before { content: "💬 "; color: #4a90e2; }
+        .onsite-list { background: #fef3e0; border: 2px solid #f4a261; border-radius: 8px; padding: 16px 18px; margin: 16px 0; }
+        .onsite-list h4 { color: #b5651d; margin-bottom: 10px; }
+        .onsite-list ul { list-style: none; padding-left: 0; }
+        .onsite-list li { padding: 6px 0 6px 26px; position: relative; font-size: 14px; }
+        .onsite-list li:before { content: "🔍"; position: absolute; left: 0; }
+        .diagram { background: #f5faf7; border: 2px solid #4a8b5c; border-radius: 10px; padding: 20px; margin: 16px 0; text-align: center; }
+        .diagram svg { max-width: 100%; height: auto; }
+        .nav-links { display: flex; justify-content: space-between; margin: 30px 0; flex-wrap: wrap; gap: 10px; }
+        .nav-links a { background: #1e5631; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 14px; }
+        .nav-links a:hover { background: #143d22; }
+        h3.sub { color: #1e5631; margin: 22px 0 14px 0; font-size: 18px; border-bottom: 2px solid #cfe4d7; padding-bottom: 6px; }
+        @media (max-width: 768px) {
+            .header h1 { font-size: 24px; }
+            .layer-num { width: 44px; height: 44px; font-size: 18px; }
+            .layer-title { font-size: 18px; }
+        }
+    
+/* ===== PDF 打印分页保护（自动注入） ===== */
+@media print, screen {
+  .layer, .artifact-card, .cold-fact, .parent-tip, .analogy,
+  .task-box, .onsite-list, .diagram, .ship-structure,
+  .img-grid figure, .comparison-table, .warning, .notice,
+  .image-placeholder, .timeline-item, .card, .intro,
+  figure {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  h1, h2, h3, h3.sub, h4, .layer-title, .layer-header {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+  table, tr, thead, tbody { page-break-inside: avoid !important; break-inside: avoid !important; }
+  img { page-break-inside: avoid !important; break-inside: avoid !important; max-width: 100% !important; }
+  .page {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+  .page:last-child { page-break-after: avoid !important; break-after: avoid !important; }
+}
+/* ===== /PDF 打印分页保护 ===== */
+</style>
+</head>
+<body>
+    <div class="header">
+        <h1>🌋 湖光岩玛珥湖 · 知识树</h1>
+        <p>世界三大玛珥湖之一 · 14-16 万年前火山喷发的"地球眼睛" · v2 深度升级版</p>
+    </div>
+    
+    <div class="container">
+        <div class="intro">
+            <h2>🎯 这份知识树能帮你什么？</h2>
+            <p>✅ <strong>看懂成因</strong>：玛珥湖是什么？湖光岩是怎么从一个火山口变成湖的？</p>
+            <p>✅ <strong>看懂全球</strong>：世界上只有三个公认的玛珥湖，其他两个在哪？</p>
+            <p>✅ <strong>看懂科学</strong>：湖水为什么这么清？为什么水里没有青蛙蛇却有鱼？</p>
+            <p>✅ <strong>看懂人文</strong>：湖边的楞严寺、摩崖石刻是什么故事？</p>
+            <p>✅ <strong>家长讲解</strong>：每层都有"家长讲解话术"，可以直接照讲</p>
+            <p>✅ <strong>研学任务</strong>：现场能做的观察 + 在家能做的小实验</p>
+        </div>
+        
+        <!-- 1 身份卡 -->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">1</div>
+                <div class="layer-title">🌋 湖光岩身份卡</div>
+            </div>
+            <div class="artifact-card">
+                <h4>📋 基本信息</h4>
+                <div class="features">
+                    <div class="feature"><strong>位置</strong>：湛江市麻章区湖光镇</div>
+                    <div class="feature"><strong>面积</strong>：湖面约 2.3 平方公里</div>
+                    <div class="feature"><strong>水深</strong>：最深约 20 米以上（部分资料超 100 米，存争议）</div>
+                    <div class="feature"><strong>海拔</strong>：湖面约 23 米</div>
+                    <div class="feature"><strong>形成年代</strong>：约 14-16 万年前</div>
+                    <div class="feature"><strong>成因</strong>：<strong>玛珥式火山喷发</strong>积水成湖</div>
+                    <div class="feature"><strong>景区级别</strong>：国家 AAAA 级、国家地质公园、世界地质公园核心区</div>
+                    <div class="feature"><strong>世界地位</strong>：与德国 Eifel、澳大利亚 Victoria 并列"世界三大玛珥湖"</div>
+                </div>
+            </div>
+            <div class="cold-fact">
+                <strong>🧊 冷知识</strong>：德国艾菲尔（Eifel）地区的玛珥湖是<strong>"玛珥湖"这个词</strong>的起源地——当地方言叫"Maar"，意思是"海",后被地质学正式采纳为专有术语。所以你在湖光岩说的"玛珥湖"，本质是一个德语外来词。
+            </div>
+            <div class="parent-tip">
+                <h4>👨‍👩‍👧 家长讲解话术</h4>
+                <div class="speech">你眼前这个湖不是普通的湖，是 14-16 万年前火山喷了一次大爆炸炸出来的。爆炸以后留了个超级大坑，后来雨水填进来就成了湖。全世界只有 3 个被公认的这种湖，中国的这一个就在湛江。</div>
+            </div>
+            
+            <div class="img-grid">
+                <figure>
+                    <img src="images/湖光岩/huguangyan_overview_2.jpg" alt="湖光岩全景">
+                    <figcaption>湖光岩俯拍全景 · 近圆形玛珥湖</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/湖光岩/huguangyan_maar_lake.jpg" alt="玛珥湖">
+                    <figcaption>湖面 · 湖水清澈呈蓝绿色</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/湖光岩/huguangyan_overview_1.jpg" alt="湖光岩远景">
+                    <figcaption>湖光岩远景 · 被阔叶林环抱</figcaption>
+                </figure>
+            </div>
+        </div>
+        
+        <!-- 2 什么是玛珥湖 -->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">2</div>
+                <div class="layer-title">💥 什么是玛珥湖？玛珥式喷发有什么特别？</div>
+            </div>
+            <p style="margin-bottom: 15px;">普通火山是红红的岩浆顺着山坡流，像电视里常见的那种。<strong>玛珥式喷发不一样</strong>——它是地下<strong>岩浆碰到地下水</strong>的"高压锅爆炸"。</p>
+            <div class="diagram">
+                <svg viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg" style="max-width:680px;">
+                    <defs>
+                        <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b7dcea"/><stop offset="1" stop-color="#e5f2f5"/></linearGradient>
+                        <linearGradient id="ground" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9e7a4e"/><stop offset="1" stop-color="#6b4a25"/></linearGradient>
+                        <linearGradient id="magma" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f86c3b"/><stop offset="1" stop-color="#a12f0a"/></linearGradient>
+                    </defs>
+                    <rect x="0" y="0" width="680" height="120" fill="url(#sky)"/>
+                    <rect x="0" y="120" width="680" height="160" fill="url(#ground)"/>
+                    <!-- 地下水 -->
+                    <ellipse cx="340" cy="220" rx="140" ry="18" fill="#4aa3d9" opacity="0.5"/>
+                    <!-- 岩浆通道 -->
+                    <rect x="325" y="200" width="30" height="80" fill="url(#magma)"/>
+                    <!-- 爆炸 -->
+                    <polygon points="340,120 300,40 360,60 330,10 380,30 360,80 420,50 400,110" fill="#ffb84d" stroke="#c45500" stroke-width="2"/>
+                    <polygon points="340,120 280,80 260,30 320,50 340,20 360,60 400,30 430,90 380,110" fill="#ff7a3b" opacity="0.7"/>
+                    <!-- 碎屑 -->
+                    <circle cx="180" cy="80" r="5" fill="#555"/><circle cx="500" cy="60" r="4" fill="#555"/>
+                    <circle cx="220" cy="40" r="3" fill="#555"/><circle cx="460" cy="90" r="5" fill="#555"/>
+                    <circle cx="150" cy="110" r="4" fill="#555"/><circle cx="540" cy="100" r="3" fill="#555"/>
+                    <!-- 标注 -->
+                    <text x="40" y="30" font-size="14" fill="#1e5631" font-weight="bold">① 岩浆上升</text>
+                    <text x="40" y="50" font-size="12" fill="#333">从地下几公里处向上涌</text>
+                    <text x="480" y="30" font-size="14" fill="#1e5631" font-weight="bold">② 遇到地下水</text>
+                    <text x="460" y="50" font-size="12" fill="#333">水瞬间变成高压蒸汽</text>
+                    <text x="200" y="270" font-size="14" fill="#fff" font-weight="bold">③ 高压爆炸炸开地表 → 留下大坑（玛珥口）</text>
+                </svg>
+                <p class="img-caption">玛珥式喷发原理示意（岩浆遇地下水 → 高压蒸汽爆炸 → 炸出大坑）</p>
+            </div>
+            <div class="analogy">
+                <h4>💭 类比：高压锅爆炸</h4>
+                <p>🔹 普通火山 = 把开水倒出锅外（温度高但不猛）</p>
+                <p>🔹 玛珥式喷发 = <strong>高压锅盖没盖好 + 水没烧干</strong>：一瞬间水变成水蒸气，体积膨胀 1700 倍，"砰"地掀飞盖子</p>
+                <p>🔹 这一"砰"就炸出了一个巨大的坑——就是玛珥口</p>
+            </div>
+            <div class="artifact-card">
+                <h4>🔬 玛珥湖三大特征</h4>
+                <div class="features">
+                    <div class="feature"><strong>① 圆形 / 近圆形</strong>：因为是一次性爆炸形成的坑</div>
+                    <div class="feature"><strong>② 没有明显火山锥</strong>：因为不是岩浆堆出来的山，没锥</div>
+                    <div class="feature"><strong>③ 湖底平、湖深较大</strong>：底部是炸开的基岩，后期积水深</div>
+                </div>
+            </div>
+            <div class="cold-fact">
+                <strong>🧊 冷知识</strong>：地质学里还有一个近亲叫"<strong>岩浆湖</strong>"（比如黑龙江五大连池、云南腾冲），那些是岩浆堆成火山锥，雨水填在锥顶火山口里的湖。和玛珥湖完全不一样。
+            </div>
+        </div>
+        
+        <!-- 3 湖光岩成因史 -->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">3</div>
+                <div class="layer-title">📅 湖光岩形成史（14-16 万年 vs 800 年）</div>
+            </div>
+            <p style="margin-bottom: 15px;">湖光岩的火山活动属于"<strong>雷琼火山群</strong>"——雷州半岛 + 海南琼北共同的火山带。这片土地上最年轻的火山才 3 万年左右。湖光岩已经"老"了 14-16 万岁。</p>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">约 16 万年前</div>
+                    <p>🔹 地下岩浆在湖光岩下方向上抬升</p>
+                    <p>🔹 遇到含水的松散地层，压力剧烈上升</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">约 14-16 万年前（爆发时刻）</div>
+                    <p>🔹 <strong>"砰"</strong>地一声，玛珥式大爆炸</p>
+                    <p>🔹 炸出的碎屑堆成环形火山岩屑堤，堤内形成近圆形大坑</p>
+                    <p>🔹 坑的直径约 1.5-2 公里，深数十米</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">此后数万年</div>
+                    <p>🔹 雨水、地下水慢慢填满坑</p>
+                    <p>🔹 形成今天的湖光岩玛珥湖</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">约 800-900 年前（南宋）</div>
+                    <p>🔹 南宋丞相李纲在此留"湖光岩"摩崖石刻</p>
+                    <p>🔹 湖边始建楞严寺</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1999 年</div>
+                    <p>🔹 中德科学家合作钻取湖底沉积物，建立"雷琼玛珥湖沉积记录"</p>
+                    <p>🔹 成为研究<strong>东亚几十万年气候</strong>的"地球日记"</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2006 年</div>
+                    <p>🔹 湖光岩所在的雷琼地区被列入世界地质公园</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 4 全球三大玛珥湖 -->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">4</div>
+                <div class="layer-title">🌍 全球三大玛珥湖对比</div>
+            </div>
+            <table class="comparison-table">
+                <thead><tr><th>对比项</th><th>🇨🇳 湖光岩（中国）</th><th>🇩🇪 Eifel 玛珥湖群（德国）</th><th>🇦🇺 Victoria 玛珥湖群（澳大利亚）</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>位置</strong></td><td>广东湛江</td><td>德国莱茵兰-普法尔茨州</td><td>澳大利亚维多利亚州</td></tr>
+                    <tr><td><strong>数量</strong></td><td>1 个（主湖）</td><td>约 70 余个火山口，12 个仍积水</td><td>数十个</td></tr>
+                    <tr><td><strong>典型年龄</strong></td><td>约 14-16 万年</td><td>从 1 万到几十万年跨度</td><td>约几千到几十万年</td></tr>
+                    <tr><td><strong>特色</strong></td><td class="highlight">单个保存最完整、湖水最清、全年水位稳</td><td>数量多、是"玛珥湖"一词的起源</td><td>湖群型，有些已干涸变"干玛珥"</td></tr>
+                    <tr><td><strong>科学价值</strong></td><td>东亚古气候"年鉴"</td><td>欧洲玛珥湖研究起点</td><td>南半球气候研究</td></tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- 5 湖水清澈之谜 -->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">5</div>
+                <div class="layer-title">💧 湖水为什么这么清？五个科学答案</div>
+            </div>
+            <div class="artifact-card">
+                <div class="features">
+                    <div class="feature"><strong>① 封闭湖盆</strong>：没有河流注入，外来泥沙极少</div>
+                    <div class="feature"><strong>② 火山碎屑堤隔水</strong>：堤岩渗透性差，外来地下水侵入少</div>
+                    <div class="feature"><strong>③ 高 pH 弱碱性</strong>：约 pH 8-9，抑制藻类疯长</div>
+                    <div class="feature"><strong>④ 水体自净</strong>：含有铁锰等元素，协助沉淀悬浮物</div>
+                    <div class="feature"><strong>⑤ 周围植被涵养</strong>：湖周丘陵有大量阔叶林</div>
+                </div>
+            </div>
+            <div class="cold-fact">
+                <strong>🧊 冷知识 · "无蛇无蛙"传说</strong>：流传很广的说法是"湖光岩湖里没有蛇，也没有青蛙"。真相是：湖边当然有蛇和蛙。湖水偏碱、水温较凉、岸陡、湖心深，所以<strong>湖心区青蛙、蛇类极少下水</strong>——但不是"绝对没有"。这个现象真是因湖水化学性质 + 地形特殊造成的，不是什么神话。
+            </div>
+            <div class="cold-fact">
+                <strong>🧊 冷知识 · "湖水不腐"</strong>：湖光岩落叶掉进湖里不会很快腐烂变臭——水温较低 + 水体微碱 + 湖底缺氧层封存，有机物分解慢。湖底沉积物因此能一层层记录过去几十万年的花粉、气候信息。这就是"东亚古气候日记"的由来。
+            </div>
+            <div class="parent-tip">
+                <h4>👨‍👩‍👧 家长讲解话术</h4>
+                <div class="speech">湖水看着蓝绿蓝绿的，非常干净。这是因为这个湖是火山口炸出来的坑，四周被碎石堤包住，没有河流给它带泥沙。水还带点碱性，藻类长不起来。湖底的泥封在缺氧环境里，还保存了几十万年的气候记录——科学家把它叫做"地球的日记本"。</div>
+            </div>
+        </div>
+        
+        <!-- 6 古气候日记 -->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">6</div>
+                <div class="layer-title">📖 "地球日记本"：湖底泥有什么秘密？</div>
+            </div>
+            <p style="margin-bottom: 15px;">湖底每年都会沉积一层薄薄的泥，一年一层，就像<strong>树的年轮</strong>。湖光岩因为湖水几乎没有搅动，年层保存得极好。</p>
+            <div class="artifact-card">
+                <h4>🔬 湖底岩芯能告诉我们什么</h4>
+                <div class="features">
+                    <div class="feature"><strong>花粉组合</strong>：判断当时周围是森林 / 草原 / 荒漠</div>
+                    <div class="feature"><strong>有机碳量</strong>：判断气候湿 / 干</div>
+                    <div class="feature"><strong>磁化率</strong>：判断风尘输入、季风强度</div>
+                    <div class="feature"><strong>碳 14 / 释光定年</strong>：确定每一层是几千年前</div>
+                </div>
+            </div>
+            <div class="cold-fact">
+                <strong>🧊 冷知识</strong>：中德科学家在湖光岩钻到 70 米深的湖底沉积岩芯，跨度覆盖<strong>过去约 4.5 万年</strong>的气候信息——一层一毫米都没漏。
+            </div>
+        </div>
+        
+        <!-- 7 生态圈 -->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">7</div>
+                <div class="layer-title">🐟 湖光岩生态圈：谁住在这里？</div>
+            </div>
+            <div class="artifact-card">
+                <h4>🌳 岸上（阔叶林与亚热带植被）</h4>
+                <div class="features">
+                    <div class="feature"><strong>樟树、榕树、木棉</strong>等亚热带乔木</div>
+                    <div class="feature"><strong>猴 / 鸟类</strong>：部分种群由景区引入或保护</div>
+                    <div class="feature"><strong>昆虫 / 蝴蝶</strong>：种类丰富</div>
+                </div>
+            </div>
+            <div class="artifact-card">
+                <h4>🐟 水中</h4>
+                <div class="features">
+                    <div class="feature"><strong>鲫鱼、鲤鱼、鲢鱼</strong>：本土品种</div>
+                    <div class="feature"><strong>特征</strong>：鱼肉紧实、几乎无土腥味（水干净）</div>
+                    <div class="feature"><strong>注意</strong>：湖光岩禁止垂钓与游泳</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 8 人文景观 -->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">8</div>
+                <div class="layer-title">🏯 人文景观：从李纲到楞严寺</div>
+            </div>
+            <div class="artifact-card">
+                <h4>📜 "湖光岩"三个字的来历</h4>
+                <p>南宋名相<strong>李纲</strong>曾贬谪路过此地（约 1132 年），登上湖畔岩崖见湖光如镜、崖石奇特，题下"<strong>湖光岩</strong>"三字。今天的摩崖石刻为后人复刻，原字迹已漫漶，但山名流传下来了。</p>
+            </div>
+            <div class="artifact-card">
+                <h4>🛕 楞严寺</h4>
+                <p>始建于南宋，明清两代重修。寺因湖得名（取佛经《楞严经》),是湛江历史最早的佛教寺院之一。</p>
+            </div>
+            <div class="artifact-card">
+                <h4>🗿 其他看点</h4>
+                <div class="features">
+                    <div class="feature"><strong>摩崖石刻群</strong>：历代文人题刻</div>
+                    <div class="feature"><strong>狮子岭观景台</strong>：俯瞰全湖的最佳角度</div>
+                    <div class="feature"><strong>地质博物馆</strong>：展示玛珥湖形成与雷琼火山群</div>
+                    <div class="feature"><strong>火山蛋</strong>：火山碎屑凝结成的蛋形岩石标本</div>
+                </div>
+            </div>
+            <div class="cold-fact">
+                <strong>🧊 冷知识</strong>：李纲是南宋抗金名臣，因主战被排挤，一路贬往海南。路过湛江时他才四十几岁，湖光岩他待了并不久，但留下的这三个字成为整个地质奇观的"官方命名"。
+            </div>
+            
+            <div class="img-grid">
+                <figure>
+                    <img src="images/湖光岩/huguangyan_lenyan_temple.jpg" alt="楞严寺">
+                    <figcaption>楞严寺 · 始建于南宋</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/湖光岩/huguangyan_longyushengui.jpg" alt="龙鱼神龟">
+                    <figcaption>湖畔"龙鱼神龟"景观石</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/湖光岩/huguangyan_museum.jpg" alt="地质博物馆">
+                    <figcaption>湖光岩地质博物馆</figcaption>
+                </figure>
+            </div>
+        </div>
+        
+        <!-- 9 现场锁定清单 -->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">9</div>
+                <div class="layer-title">📍 现场锁定清单与参观动线</div>
+            </div>
+            <div class="artifact-card">
+                <h4>🗺️ 推荐路线（2-3 小时）</h4>
+                <div class="features">
+                    <div class="feature"><strong>① 入园 → 地质博物馆</strong>：先看原理，再看湖</div>
+                    <div class="feature"><strong>② 湖畔栈道</strong>：近距离观察水色、看火山碎屑岩崖</div>
+                    <div class="feature"><strong>③ 李纲摩崖 / 楞严寺</strong>：人文景观打卡</div>
+                    <div class="feature"><strong>④ 狮子岭观景台</strong>：登高看全湖</div>
+                    <div class="feature"><strong>⑤ 火山蛋展区</strong>：近距离触摸火山碎屑</div>
+                </div>
+            </div>
+            <div class="onsite-list">
+                <h4>📍 现场必找</h4>
+                <ul>
+                    <li>湖边找一块<strong>火山碎屑岩</strong>：深色、多气孔、比想象中轻</li>
+                    <li>观景台俯瞰湖面：数一数湖形<strong>接近圆形</strong>吗？</li>
+                    <li>地质博物馆找到<strong>"湖光岩年代剖面图"</strong>，记下爆发年代</li>
+                    <li>李纲摩崖：找到"湖光岩"三个字，拍照（原件 vs 复刻）</li>
+                    <li>观察湖水颜色：阴天 vs 晴天有什么差别？</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 10 家里能做的实验 -->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">10</div>
+                <div class="layer-title">🧪 家里可以做的小实验</div>
+            </div>
+            <div class="artifact-card">
+                <h4>实验 1：玛珥爆发模拟（家长陪同）</h4>
+                <p>材料：一个保鲜盒、小苏打、食醋、食用色素</p>
+                <p>步骤：</p>
+                <p>① 保鲜盒底部放 2 勺小苏打（代表岩浆）</p>
+                <p>② 上面盖一层面粉（代表地表）</p>
+                <p>③ 慢慢倒入红色色素 + 食醋混合液（代表"地下水遇岩浆"瞬间反应）</p>
+                <p>④ 观察：粉状地表被"炸"开，就像玛珥式喷发留下一个坑</p>
+            </div>
+            <div class="artifact-card">
+                <h4>实验 2：为什么湖水不腐（密度分层实验）</h4>
+                <p>材料：透明玻璃杯、冷水、热水、食盐、蓝色食用色素</p>
+                <p>步骤：杯底先倒浓盐水加蓝色（代表湖底冷水），上面慢慢加温水（代表湖表层水）</p>
+                <p>观察：下层冷水很久不会和上层混合——湖光岩湖水也是这样上下分层，底部缺氧，有机物分解慢。</p>
+            </div>
+            <div class="artifact-card">
+                <h4>探究 3：地球日记本</h4>
+                <p>问题：如果你要从沉积泥里读出过去几万年的气候，你会挑哪些线索？</p>
+                <p>提示：花粉（植被）、炭屑（火灾）、有机碳（气候湿度）、磁铁矿颗粒（风尘）</p>
+            </div>
+        </div>
+        
+        <!-- 11 冷知识合集 -->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">11</div>
+                <div class="layer-title">🧊 湖光岩的 10 个冷知识</div>
+            </div>
+            <div class="cold-fact">1. 湖光岩的"<strong>湖光</strong>"二字出自宋代李纲题刻，不是景区自己起的名。</div>
+            <div class="cold-fact">2. 湖面相对海平面只高 20 多米，但湖底可能低于海平面——是一个"负地形"。</div>
+            <div class="cold-fact">3. "<strong>雷琼火山群</strong>"涵盖雷州半岛 + 海南北部，是中国东南沿海最大的新生代火山区。</div>
+            <div class="cold-fact">4. 湖光岩在地质学术语中叫"<strong>火山口湖</strong>"或"<strong>玛珥湖</strong>"，前者是广义，后者是严格玛珥式成因。</div>
+            <div class="cold-fact">5. 湖底年层厚度平均约 <strong>1.5 毫米 / 年</strong>——意味着沉积 1 米要 700 年。</div>
+            <div class="cold-fact">6. 德国 Eifel 地区的一些玛珥湖已经干了，只剩一个圆圆的坑，地质学家叫它们"<strong>干玛珥（dry maar）</strong>"。</div>
+            <div class="cold-fact">7. 湖光岩周围有<strong>"火山蛋"</strong>——碎屑岩包裹着熔岩核，像地球扔出来的"炸药蛋"。</div>
+            <div class="cold-fact">8. 湖光岩湖水中氟离子含量较高，偏硬——所以景区不建议饮用。</div>
+            <div class="cold-fact">9. 湖光岩周围的土壤<strong>偏碱、富钾</strong>，种菠萝、甘蔗特别甜——雷州半岛"菠萝的海"就是这样形成的。</div>
+            <div class="cold-fact">10. 2026 年是湖光岩入选世界地质公园后的第 <strong>20 周年</strong>。</div>
+        </div>
+        
+        <!-- 12 研学任务 -->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">12</div>
+                <div class="layer-title">📝 研学任务总汇</div>
+            </div>
+            <div class="task-box">
+                <h4>🏛️ 出发前</h4>
+                <ul class="task-list">
+                    <li>在地图上找到"雷琼"位置，标出湖光岩、海口、徐闻</li>
+                    <li>记住三个关键数字：<strong>14-16 万年</strong>、<strong>3 大玛珥湖</strong>、<strong>2.3 平方公里</strong></li>
+                    <li>想一想："玛珥"是什么意思？（答：德语"海"）</li>
+                </ul>
+            </div>
+            <div class="task-box">
+                <h4>👀 现场</h4>
+                <ul class="task-list">
+                    <li>地质馆：抄下湖光岩形成的"三步走"（岩浆 → 遇水 → 爆炸）</li>
+                    <li>湖畔：拾一块火山碎屑岩（不带走，拍照即可），观察气孔</li>
+                    <li>观景台：画下湖的形状，估一下有多圆</li>
+                    <li>楞严寺：找到"湖光岩"三个字，和李纲故事对上</li>
+                    <li>水色观察：晴天、阴天、不同时段分别拍一张</li>
+                </ul>
+            </div>
+            <div class="task-box">
+                <h4>🏠 回家后</h4>
+                <ul class="task-list">
+                    <li>做"玛珥爆发模拟"实验，拍视频</li>
+                    <li>画一幅"<strong>湖光岩 14 万年时间线</strong>"：爆发 → 积水 → 李纲 → 你今天来</li>
+                    <li>给李纲写一封信：告诉他 800 年后的湖光岩变成了什么样</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="nav-links">
+            <a href="知识树索引页.html">← 返回索引页</a>
+            <a href="特呈岛_红树林生态_知识树.html">上一站：特呈岛红树林</a>
+            <a href="白海豚游船_军舰识别_知识树.html">下一站：白海豚游船 →</a>
+        </div>
+    </div>
+</body>
+</html>

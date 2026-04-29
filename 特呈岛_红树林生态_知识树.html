@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>特呈岛红树林 · 知识树 v2 - 粤西小小探险家</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #eef7ee; color: #333; line-height: 1.7; }
+        .header { background: linear-gradient(135deg, #2d6a4f 0%, #52b788 100%); color: white; padding: 36px 20px; text-align: center; }
+        .header h1 { font-size: 30px; margin-bottom: 10px; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .intro { background: white; border-radius: 12px; padding: 25px; margin-bottom: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .intro h2 { color: #2d6a4f; margin-bottom: 15px; font-size: 22px; }
+        .layer { background: white; border-radius: 12px; padding: 28px; margin-bottom: 26px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .layer-header { display: flex; align-items: center; margin-bottom: 20px; }
+        .layer-num { background: #2d6a4f; color: white; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: bold; margin-right: 16px; flex-shrink: 0; }
+        .layer-title { font-size: 22px; color: #2d6a4f; font-weight: bold; }
+        .artifact-card { border: 2px solid #52b788; border-radius: 10px; padding: 20px; margin: 16px 0; background: #f5faf7; }
+        .artifact-card h4 { color: #2d6a4f; margin-bottom: 10px; font-size: 18px; }
+        .artifact-card .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+        .artifact-card .feature { background: white; padding: 10px 12px; border-radius: 6px; font-size: 14px; line-height: 1.6; }
+        .analogy { background: #fff8d5; border: 1px solid #f0c040; border-radius: 8px; padding: 16px; margin: 16px 0; }
+        .analogy h4 { color: #856404; margin-bottom: 8px; }
+        .task-box { background: #d4edda; border: 2px solid #28a745; border-radius: 10px; padding: 20px; margin: 20px 0; }
+        .task-box h4 { color: #155724; margin-bottom: 10px; }
+        .task-list { list-style: none; }
+        .task-list li { padding: 8px 0 8px 26px; position: relative; }
+        .task-list li:before { content: "✅"; position: absolute; left: 0; }
+        .comparison-table { width: 100%; border-collapse: collapse; margin: 20px 0; background: white; }
+        .comparison-table th { background: #2d6a4f; color: white; padding: 12px; text-align: left; font-size: 14px; }
+        .comparison-table td { padding: 12px; border-bottom: 1px solid #eee; font-size: 14px; vertical-align: top; }
+        .comparison-table tr:nth-child(even) { background: #f5faf7; }
+        .highlight { background: #fff3cd; font-weight: bold; }
+        .cold-fact { background: linear-gradient(135deg, #fff8dc 0%, #f2e8d5 100%); border-left: 5px solid #52b788; border-radius: 6px; padding: 14px 18px; margin: 14px 0; }
+        .cold-fact strong { color: #2d6a4f; }
+        .parent-tip { background: linear-gradient(135deg, #e7f3ff 0%, #d0e4ff 100%); border: 2px solid #4a90e2; border-radius: 8px; padding: 18px; margin: 18px 0; }
+        .parent-tip h4 { color: #2c5aa0; margin-bottom: 10px; }
+        .parent-tip .speech { background: white; border-radius: 6px; padding: 12px; margin: 10px 0; font-size: 14px; line-height: 1.8; color: #333; }
+        .parent-tip .speech::before { content: "💬 "; color: #4a90e2; }
+        .onsite-list { background: #fef3e0; border: 2px solid #f4a261; border-radius: 8px; padding: 16px 18px; margin: 16px 0; }
+        .onsite-list h4 { color: #b5651d; margin-bottom: 10px; }
+        .onsite-list ul { list-style: none; padding-left: 0; }
+        .onsite-list li { padding: 6px 0 6px 26px; position: relative; font-size: 14px; }
+        .onsite-list li:before { content: "🔍"; position: absolute; left: 0; }
+        .diagram { background: #f5faf7; border: 2px solid #52b788; border-radius: 10px; padding: 20px; margin: 16px 0; text-align: center; }
+        .diagram svg { max-width: 100%; height: auto; }
+        .img-caption { font-size: 12px; color: #6c757d; margin-top: 6px; text-align: center; }
+        .nav-links { display: flex; justify-content: space-between; margin: 30px 0; flex-wrap: wrap; gap: 10px; }
+        .nav-links a { background: #2d6a4f; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 14px; }
+        .nav-links a:hover { background: #1b4332; }
+        h3.sub { color: #2d6a4f; margin: 22px 0 14px 0; font-size: 18px; border-bottom: 2px solid #c7e5d2; padding-bottom: 6px; }
+        @media (max-width: 768px) {
+            .header h1 { font-size: 24px; }
+            .layer-num { width: 44px; height: 44px; font-size: 18px; }
+            .layer-title { font-size: 18px; }
+        }
+    
+/* ===== PDF 打印分页保护（自动注入） ===== */
+@media print, screen {
+  .layer, .artifact-card, .cold-fact, .parent-tip, .analogy,
+  .task-box, .onsite-list, .diagram, .ship-structure,
+  .img-grid figure, .comparison-table, .warning, .notice,
+  .image-placeholder, .timeline-item, .card, .intro,
+  figure {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  h1, h2, h3, h3.sub, h4, .layer-title, .layer-header {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+  table, tr, thead, tbody { page-break-inside: avoid !important; break-inside: avoid !important; }
+  img { page-break-inside: avoid !important; break-inside: avoid !important; max-width: 100% !important; }
+  .page {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+  .page:last-child { page-break-after: avoid !important; break-after: avoid !important; }
+}
+/* ===== /PDF 打印分页保护 ===== */
+</style>
+</head>
+<body>
+    <div class="header">
+        <h1>🌿 特呈岛红树林 · 知识树</h1>
+        <p>能"生孩子"的树 · 会"出汗排盐"的叶 · 站得稳的"气生根"王者 · v2 深度升级版</p>
+    </div>
+    
+    <div class="container">
+        <div class="intro">
+            <h2>🎯 这份知识树能帮你什么？</h2>
+            <p>✅ <strong>看懂红树林</strong>：为什么叫"红树"？它是一种树吗？</p>
+            <p>✅ <strong>看懂生理</strong>：胎生、气生根、泌盐三大本领是怎么回事？</p>
+            <p>✅ <strong>看懂生态</strong>：为什么红树林被称为"海岸卫士"和"海洋的幼儿园"？</p>
+            <p>✅ <strong>看懂现场</strong>：特呈岛哪里能观察到？涨潮、退潮各看什么？</p>
+            <p>✅ <strong>家长讲解</strong>：每层都有家长话术</p>
+        </div>
+        
+        <!-- 1 身份卡 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">1</div><div class="layer-title">🌿 红树林身份卡 + 特呈岛定位</div></div>
+            <div class="artifact-card">
+                <h4>📋 红树林基本信息</h4>
+                <div class="features">
+                    <div class="feature"><strong>本质</strong>：一类<strong>植物群落</strong>而非一种树</div>
+                    <div class="feature"><strong>生长环境</strong>：热带 / 亚热带<strong>潮间带</strong>（涨潮淹没、退潮露出）</div>
+                    <div class="feature"><strong>全球分布</strong>：约 123 个国家和地区，集中于赤道附近海岸</div>
+                    <div class="feature"><strong>全球总面积</strong>：约 14.7 万平方公里（联合国 2020）</div>
+                    <div class="feature"><strong>中国分布</strong>：广东、广西、福建、海南、浙江南部、港澳台</div>
+                    <div class="feature"><strong>中国总面积</strong>：约 300 平方公里（较历史高峰已减少）</div>
+                </div>
+            </div>
+            <div class="artifact-card">
+                <h4>📍 特呈岛定位</h4>
+                <div class="features">
+                    <div class="feature"><strong>位置</strong>：广东湛江霞山区以东约 2.8 公里海域</div>
+                    <div class="feature"><strong>面积</strong>：约 3.6 平方公里</div>
+                    <div class="feature"><strong>人口</strong>：约 5000 常住，以渔业为主</div>
+                    <div class="feature"><strong>红树林特色</strong>：环岛分布，是湛江红树林国家级自然保护区重要节点</div>
+                    <div class="feature"><strong>到达方式</strong>：霞山港客运码头坐渡船，15 分钟</div>
+                </div>
+            </div>
+            <div class="cold-fact">
+                <strong>🧊 冷知识 · "红树"并不红</strong>：红树林的叶子和树干都是绿色 / 灰褐色的，它之所以叫"红树"，是因为部分树种（比如红海榄、木榄）的<strong>树皮含有大量单宁</strong>，砍下来氧化后呈红棕色，可以作为染料。古代染布染皮的红褐色染料就来自红树——"红"是指染出来的颜色。
+            </div>
+            <div class="parent-tip">
+                <h4>👨‍👩‍👧 家长讲解话术</h4>
+                <div class="speech">红树林不是一种树，是一类会被海水淹的植物群落，全世界只长在热带亚热带的海岸。它们有"绝活"：会在树上直接生小孩、根从土里伸出来呼吸、叶子能把咸味"出汗"排出去——所以能在别人活不了的咸泥里站稳脚。</div>
+            </div>
+            
+            <div class="img-grid">
+                <figure>
+                    <img src="images/特呈岛/tezhengdao_aerial_1.jpg" alt="特呈岛鸟瞰">
+                    <figcaption>特呈岛鸟瞰 · 环岛红树林</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/特呈岛/tezhengdao_fishing_village.jpg" alt="特呈岛渔村">
+                    <figcaption>特呈岛渔村</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/特呈岛/mangrove_forest_view.jpg" alt="红树林远景">
+                    <figcaption>红树林远景 · 绿色海岸带</figcaption>
+                </figure>
+            </div>
+        </div>
+        
+        <!-- 2 三大绝活 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">2</div><div class="layer-title">🧬 红树林的三大生理绝活</div></div>
+            
+            <h3 class="sub">绝活 ① 胎生 —— 树上直接"生孩子"</h3>
+            <div class="artifact-card">
+                <p>普通植物是结种子 → 掉地上发芽。红树林不一样：<strong>种子还挂在树上的时候就已经发芽了</strong>，长成一根长长的"胎生苗"（像绿色的小香肠或铅笔），掉下来就可以插进泥里生长。</p>
+                <div class="analogy">
+                    <h4>💭 类比：活蹦乱跳地落地的宝宝</h4>
+                    <p>🔹 普通种子 = 落地才开始学走路</p>
+                    <p>🔹 胎生苗 = 出生前就学会了走路，一落地就能扎根跑</p>
+                    <p>🔹 为什么这么"早熟"？因为红树林每天要被海水淹两次，普通种子没机会发芽就被冲走了</p>
+                </div>
+                <p><strong>典型胎生树种</strong>：红海榄、秋茄、木榄、红树</p>
+            </div>
+            
+            <h3 class="sub">绝活 ② 气生根 —— 从土里"伸出吸管"呼吸</h3>
+            <div class="artifact-card">
+                <p>海泥里几乎没有氧气，根会"闷死"。红树林长出各种各样的<strong>气生根</strong>从泥里钻出来，像吸管一样伸向空气。</p>
+                <div class="diagram">
+                    <svg viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="seaT" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a9d4c9"/><stop offset="1" stop-color="#5a8f86"/></linearGradient>
+                            <linearGradient id="mudT" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6b5030"/><stop offset="1" stop-color="#3e2d17"/></linearGradient>
+                        </defs>
+                        <rect x="0" y="0" width="680" height="120" fill="#e8f4fd"/>
+                        <rect x="0" y="120" width="680" height="40" fill="url(#seaT)" opacity="0.6"/>
+                        <rect x="0" y="160" width="680" height="100" fill="url(#mudT)"/>
+                        <!-- 树冠 -->
+                        <ellipse cx="120" cy="80" rx="60" ry="30" fill="#2d6a4f"/>
+                        <rect x="115" y="80" width="10" height="80" fill="#5a3a1a"/>
+                        <!-- 支柱根（红海榄典型）-->
+                        <path d="M120 160 L100 200 L90 230" stroke="#5a3a1a" stroke-width="4" fill="none"/>
+                        <path d="M120 160 L140 200 L150 230" stroke="#5a3a1a" stroke-width="4" fill="none"/>
+                        <path d="M120 160 L80 210 L70 230" stroke="#5a3a1a" stroke-width="4" fill="none"/>
+                        <text x="60" y="250" font-size="12" fill="#fff" font-weight="bold">支柱根 / 气生根</text>
+                        <!-- 第二棵 木榄的膝根 -->
+                        <ellipse cx="320" cy="80" rx="60" ry="30" fill="#2d6a4f"/>
+                        <rect x="315" y="80" width="10" height="80" fill="#5a3a1a"/>
+                        <path d="M280 175 Q290 165 300 175" stroke="#5a3a1a" stroke-width="4" fill="none"/>
+                        <path d="M340 180 Q350 170 360 180" stroke="#5a3a1a" stroke-width="4" fill="none"/>
+                        <text x="280" y="250" font-size="12" fill="#fff" font-weight="bold">膝根（弯曲突出地表）</text>
+                        <!-- 第三棵 指状根 -->
+                        <ellipse cx="520" cy="80" rx="60" ry="30" fill="#2d6a4f"/>
+                        <rect x="515" y="80" width="10" height="80" fill="#5a3a1a"/>
+                        <line x1="480" y1="175" x2="480" y2="155" stroke="#5a3a1a" stroke-width="4"/>
+                        <line x1="495" y1="180" x2="495" y2="160" stroke="#5a3a1a" stroke-width="4"/>
+                        <line x1="510" y1="180" x2="510" y2="158" stroke="#5a3a1a" stroke-width="4"/>
+                        <line x1="525" y1="180" x2="525" y2="160" stroke="#5a3a1a" stroke-width="4"/>
+                        <line x1="540" y1="180" x2="540" y2="155" stroke="#5a3a1a" stroke-width="4"/>
+                        <line x1="555" y1="180" x2="555" y2="160" stroke="#5a3a1a" stroke-width="4"/>
+                        <text x="470" y="250" font-size="12" fill="#fff" font-weight="bold">指状根（很多根柱立起）</text>
+                        <text x="40" y="30" font-size="14" fill="#2d6a4f" font-weight="bold">三种常见气生根形态</text>
+                    </svg>
+                    <p class="img-caption">红树林三种常见气生根形态：支柱根 / 膝根 / 指状根</p>
+                </div>
+                <div class="features">
+                    <div class="feature"><strong>支柱根</strong>：从树干下方伸出斜向扎入泥的"脚架"，如红海榄</div>
+                    <div class="feature"><strong>膝根</strong>：像膝盖一样凸出地表的根，如木榄</div>
+                    <div class="feature"><strong>指状根 / 呼吸根</strong>：像手指一样一根根立起来，如白骨壤</div>
+                    <div class="feature"><strong>板根</strong>：像墙一样的扁平根，少数种类拥有</div>
+                </div>
+            </div>
+            
+            <div class="img-grid">
+                <figure>
+                    <img src="images/特呈岛/mangrove_prop_root_red.jpg" alt="支柱根">
+                    <figcaption>红海榄的支柱根（"八爪章鱼"）</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/特呈岛/mangrove_finger_breath_root.jpg" alt="指状呼吸根">
+                    <figcaption>白骨壤的指状呼吸根</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/特呈岛/mangrove_board_root_qiuqie.jpg" alt="秋茄板根">
+                    <figcaption>秋茄的板状根</figcaption>
+                </figure>
+            </div>
+            
+            <h3 class="sub">绝活 ③ 泌盐 —— 叶子会"出汗"</h3>
+            <div class="artifact-card">
+                <p>海水含盐约 3.5%，一般植物吸进去就死了。红树林的根会<strong>过滤掉大部分盐</strong>，剩下一部分运到叶子，再通过叶片上的<strong>盐腺</strong>把盐"挤"出来。</p>
+                <p>观察窍门：晴天中午翻看红树叶子背面，有时能看到白色小颗粒——那就是<strong>盐结晶</strong>。阴天 / 下雨天看不到，会被冲走。</p>
+                <p>另有一些树种（如秋茄、木榄）用"<strong>拒盐</strong>"策略——根过滤得更严，根本不让盐进来。</p>
+            </div>
+            <div class="cold-fact">
+                <strong>🧊 冷知识</strong>：海水的盐度 3.5% = 1 升海水里 35 克盐。红树根的过滤效率约 99%——也就是说，它把 35 克盐过滤得只剩 0.35 克。这是植物界最厉害的"海水淡化器"之一。
+            </div>
+        </div>
+        
+        <!-- 3 常见树种 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">3</div><div class="layer-title">🌲 中国 / 粤西常见红树种类</div></div>
+            <table class="comparison-table">
+                <thead><tr><th>树种</th><th>特征</th><th>根型</th><th>胎生苗</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>秋茄</strong></td><td>广东最常见；叶椭圆全缘；最耐寒，向北可到浙江</td><td>板状根为主</td><td>细长圆柱形</td></tr>
+                    <tr><td><strong>白骨壤</strong></td><td>外圈先锋树种，最耐盐耐淹；叶背银白</td><td>指状呼吸根</td><td>短粗椭圆</td></tr>
+                    <tr><td><strong>红海榄</strong></td><td>"支柱根王"，根像八爪章鱼</td><td>高大支柱根</td><td>长 30-60 cm 的"铅笔"</td></tr>
+                    <tr><td><strong>木榄</strong></td><td>中国红树林主力之一</td><td>膝根</td><td>长 15-20 cm 粗短</td></tr>
+                    <tr><td><strong>桐花树</strong></td><td>常见灌木型，花白色小簇</td><td>指状根</td><td>果实胎生</td></tr>
+                    <tr><td><strong>无瓣海桑</strong></td><td>引种自孟加拉国，生长极快，近年有"入侵"讨论</td><td>指状根</td><td>非胎生（异类）</td></tr>
+                </tbody>
+            </table>
+            <div class="cold-fact">
+                <strong>🧊 冷知识</strong>：无瓣海桑是 1985 年从孟加拉国引种来中国"快速造林"的，长得极快，能压制本地树种的光照。目前学界争议：是"好帮手"还是"温和入侵者"。特呈岛一些区域能见到。
+            </div>
+        </div>
+        
+        <!-- 4 生态角色 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">4</div><div class="layer-title">🐟 生态角色：海岸的"六边形战士"</div></div>
+            <div class="artifact-card">
+                <h4>生态价值 #1：海岸卫士（消浪护堤）</h4>
+                <p>红树林盘根错节的根系相当于一张<strong>天然消浪网</strong>。研究显示，<strong>100 米宽的红树林可消减海浪能量 50-80%</strong>。台风来时它是"第一道堤坝"。</p>
+            </div>
+            <div class="artifact-card">
+                <h4>生态价值 #2：鱼虾蟹的幼儿园</h4>
+                <p>幼鱼、幼虾、幼蟹躲在红树根缝里躲避大鱼追捕，等长大了再去大海。全球有约 <strong>75% 的热带海洋商业鱼类</strong>在生命早期依赖红树林。</p>
+            </div>
+            <div class="artifact-card">
+                <h4>生态价值 #3：鸟类家园</h4>
+                <p>红树林是众多水鸟的觅食 / 繁殖地。广东沿海红树林常见：白鹭、苍鹭、黑脸琵鹭（世界濒危）、各种鸻鹬。</p>
+            </div>
+            <div class="artifact-card">
+                <h4>生态价值 #4：碳汇超能力</h4>
+                <p>红树林每公顷储碳量相当于<strong>陆地热带雨林的 4 倍</strong>，是"蓝碳"（海洋碳汇）的头号贡献者。破坏 1 公顷红树林 ≈ 释放 1000 吨二氧化碳。</p>
+            </div>
+            <div class="artifact-card">
+                <h4>生态价值 #5：净化水质</h4>
+                <p>红树林根系能吸附<strong>重金属、多余氮磷</strong>，是海岸线的"天然污水处理厂"。</p>
+            </div>
+            <div class="artifact-card">
+                <h4>生态价值 #6：固土抗蚀</h4>
+                <p>根系牢牢抓住软泥，极大减缓海岸侵蚀。没了红树林的海岸，几十年就可能倒退几十米。</p>
+            </div>
+            <div class="parent-tip">
+                <h4>👨‍👩‍👧 家长讲解话术</h4>
+                <div class="speech">红树林不仅仅是好看的树。它是天然的防波堤，可以扛台风；它是鱼虾蟹的幼儿园，让小鱼小虾在海里能活下来；它还是地球上最会"吃碳"的植物之一，每公顷比热带雨林还厉害 4 倍。所以它是真正的"六边形战士"。</div>
+            </div>
+        </div>
+        
+        <!-- 5 潮间带动物 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">5</div><div class="layer-title">🦀 潮间带动物：退潮时的热闹街市</div></div>
+            <p style="margin-bottom: 15px;">退潮后，红树林下像<strong>突然开市的菜市场</strong>。你能看到：</p>
+            <div class="artifact-card">
+                <h4>🦀 甲壳类</h4>
+                <div class="features">
+                    <div class="feature"><strong>招潮蟹</strong>：雄蟹有一只巨大的螯（挥动"招潮"），小身子大大的手</div>
+                    <div class="feature"><strong>相手蟹</strong>：方形蟹甲，一对红红的螯</div>
+                    <div class="feature"><strong>藤壶</strong>：粘在树干上的小白色圆锥</div>
+                    <div class="feature"><strong>寄居蟹</strong>：背着螺壳的"房车司机"</div>
+                </div>
+            </div>
+            <div class="artifact-card">
+                <h4>🐠 鱼类（有脚的鱼！）</h4>
+                <div class="features">
+                    <div class="feature"><strong>弹涂鱼</strong>：能用胸鳍在泥地上"跳"，甚至能爬树</div>
+                    <div class="feature"><strong>大弹涂鱼</strong>：皮肤也能呼吸，离开水能活好几个小时</div>
+                </div>
+            </div>
+            <div class="artifact-card">
+                <h4>🐚 软体动物</h4>
+                <div class="features">
+                    <div class="feature"><strong>牡蛎 / 生蚝</strong>：附在红树根上</div>
+                    <div class="feature"><strong>各种螺</strong>：滨螺、玉黍螺、织纹螺</div>
+                    <div class="feature"><strong>小章鱼 / 乌贼幼体</strong>：涨潮时随海水进来</div>
+                </div>
+            </div>
+            <div class="artifact-card">
+                <h4>🐦 鸟类（不会停下）</h4>
+                <div class="features">
+                    <div class="feature"><strong>白鹭 / 苍鹭</strong>：一脚踏水静等鱼</div>
+                    <div class="feature"><strong>翠鸟</strong>：蓝绿色闪电，一头扎水捕鱼</div>
+                    <div class="feature"><strong>小䴙䴘 / 各种鸻鹬</strong>：沙滩边小跑觅食</div>
+                </div>
+            </div>
+            <div class="cold-fact">
+                <strong>🧊 冷知识 · 招潮蟹的"大螯"</strong>：雄性招潮蟹的巨大螯不是用来打架的，主要是<strong>求偶信号</strong>——挥动螯告诉雌蟹"我在这里，我很强"。螯越大越受欢迎。有些物种的大螯会经常脱落再长。
+            </div>
+            <div class="cold-fact">
+                <strong>🧊 冷知识 · 弹涂鱼</strong>：它是真的<strong>会爬树</strong>的鱼。靠胸鳍像拐杖、腹鳍吸盘粘住树干，可以爬到红树气根顶上晒太阳。
+            </div>
+        </div>
+        
+        <!-- 6 特呈岛特色 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">6</div><div class="layer-title">🏝️ 特呈岛本地特色</div></div>
+            <div class="artifact-card">
+                <h4>🌊 地理与历史</h4>
+                <div class="features">
+                    <div class="feature"><strong>"特呈"地名</strong>：据传原义为"潮水送来的礁岛"</div>
+                    <div class="feature"><strong>年代</strong>：有明清时期的渔村遗迹</div>
+                    <div class="feature"><strong>军事历史</strong>：曾是湛江军港防线前哨，老炮台遗址至今保存</div>
+                    <div class="feature"><strong>红树林规模</strong>：环岛分布，是湛江红树林自然保护区核心之一</div>
+                </div>
+            </div>
+            <div class="artifact-card">
+                <h4>🏞️ 推荐探访点</h4>
+                <div class="features">
+                    <div class="feature"><strong>红树林观光栈道</strong>：木质栈道深入林间，涨退潮两种看法</div>
+                    <div class="feature"><strong>渔村</strong>：传统浸咸蛋、晒鱼干</div>
+                    <div class="feature"><strong>宋皇井</strong>：传说南宋末年宋帝曾避乱至此</div>
+                    <div class="feature"><strong>老炮台</strong>：近代海防遗迹</div>
+                </div>
+            </div>
+            <div class="cold-fact">
+                <strong>🧊 冷知识</strong>：<strong>湛江红树林国家级自然保护区</strong>是中国大陆现有红树林面积最大的自然保护区，总面积约 7228 公顷（72.28 平方公里），涵盖湛江海岸沿线多个岛屿和河口，特呈岛是其中一个重要节点。
+            </div>
+        </div>
+        
+        <!-- 7 涨潮退潮观察指南 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">7</div><div class="layer-title">🌊 涨潮 / 退潮看什么（决定研学成败）</div></div>
+            <div class="artifact-card">
+                <h4>⏰ 关键：出发前查好当天潮汐表</h4>
+                <p>查询方法：搜"<strong>湛江港潮汐表 YYYY-MM-DD</strong>"，或下载"潮汐表"类 App</p>
+                <p>两种看法都值得：</p>
+                <div class="features">
+                    <div class="feature">
+                        <strong>退潮 2 小时内（最热闹）</strong><br>
+                        ✅ 看气根（全部露出）<br>
+                        ✅ 看招潮蟹、弹涂鱼<br>
+                        ✅ 踩踩软泥（穿旧鞋）<br>
+                        ✅ 观察幼鱼在水洼里
+                    </div>
+                    <div class="feature">
+                        <strong>涨潮（诗意）</strong><br>
+                        ✅ 看红树像"站在水上"<br>
+                        ✅ 看鱼虾随潮进来<br>
+                        ✅ 看水鸟来觅食<br>
+                        ✅ 最适合拍照
+                    </div>
+                </div>
+            </div>
+            <div class="onsite-list">
+                <h4>📍 现场任务清单（红树林观察表）</h4>
+                <ul>
+                    <li>找到至少 2 种不同的气生根（如支柱根 + 指状根）</li>
+                    <li>找到 1 根红树"胎生苗"（可能插在泥里、可能还挂树上）</li>
+                    <li>找到 1 只招潮蟹，观察它挥舞螯</li>
+                    <li>找到 1 条弹涂鱼，看它怎么移动</li>
+                    <li>捡一片红树叶翻过来看，能否看到盐结晶</li>
+                    <li>数一数 3 米 × 3 米内有多少只螃蟹 / 螺</li>
+                </ul>
+            </div>
+            <div class="parent-tip">
+                <h4>👨‍👩‍👧 家长讲解话术</h4>
+                <div class="speech">红树林最好看的时候不是涨潮，而是退潮后的 1-2 小时。那时候泥滩完全露出，招潮蟹、弹涂鱼、小螺全都出来。我们踩的软泥下面，是地球上每公顷储碳量最多的生态系统之一。</div>
+            </div>
+        </div>
+        
+        <!-- 8 保护与威胁 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">8</div><div class="layer-title">⚠️ 红树林面临的威胁与保护</div></div>
+            <div class="artifact-card">
+                <h4>主要威胁</h4>
+                <div class="features">
+                    <div class="feature"><strong>① 围海造田 / 建虾塘</strong>：过去几十年损失 50% 以上</div>
+                    <div class="feature"><strong>② 海岸建设 / 填海</strong>：直接砍伐</div>
+                    <div class="feature"><strong>③ 海水污染</strong>：工农业排放</div>
+                    <div class="feature"><strong>④ 海平面上升</strong>：被"淹死"的风险</div>
+                    <div class="feature"><strong>⑤ 入侵物种</strong>：无瓣海桑等过度扩张</div>
+                    <div class="feature"><strong>⑥ 游客踩踏</strong>：一次踩踏可能毁掉胎生苗</div>
+                </div>
+            </div>
+            <div class="artifact-card">
+                <h4>中国的保护行动</h4>
+                <div class="features">
+                    <div class="feature">2020 年国家发布<strong>《红树林保护修复专项行动计划》</strong></div>
+                    <div class="feature">目标：到 2025 年营造和修复红树林面积 <strong>18800 公顷</strong></div>
+                    <div class="feature">湛江红树林国家级自然保护区 1997 年设立，面积位居全国第一</div>
+                    <div class="feature"><strong>湛江红树林作为"蓝碳"卖给国际碳市场</strong>——2021 年成为中国首笔红树林碳汇交易</div>
+                </div>
+            </div>
+            <div class="cold-fact">
+                <strong>🧊 冷知识</strong>：2021 年 6 月，<strong>湛江红树林造林项目</strong>首期 5880 吨二氧化碳减排量成功交易，成为中国首例红树林"蓝碳"。一棵红树的价值不再只是生态，也能直接变成钱。
+            </div>
+        </div>
+        
+        <!-- 9 家里能做的 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">9</div><div class="layer-title">🧪 家里可以做的小实验</div></div>
+            <div class="artifact-card">
+                <h4>实验 1：胎生苗插泥实验</h4>
+                <p>材料：洗过的沙子 + 盐水（水 1 升 + 盐 35 克）</p>
+                <p>观察：如果你带一枝胎生苗回来（不要摘！只能拾落在地上的），插进盐水沙盆，观察它在盐水里能活多久。（结果：能活很久）</p>
+                <p>对比：普通绿豆 / 黄豆放盐水里几天就烂。</p>
+            </div>
+            <div class="artifact-card">
+                <h4>实验 2：根系消浪模型</h4>
+                <p>材料：水槽、牙签 + 橡皮泥做"树根林"、普通光板做对照</p>
+                <p>步骤：在水槽一端用手拍水造浪，对比两种情况下浪到达另一端时的高度</p>
+                <p>结论：林子越密，浪越小</p>
+            </div>
+            <div class="artifact-card">
+                <h4>探究 3：盐腺观察</h4>
+                <p>如果能找到无瓣海桑叶（注意：不能破坏保护区植被，只捡落叶），晴天中午翻背面看白色盐结晶。用放大镜看更清楚。</p>
+            </div>
+        </div>
+        
+        <!-- 10 冷知识合集 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">10</div><div class="layer-title">🧊 红树林的 10 个冷知识</div></div>
+            <div class="cold-fact">1. 全球红树树种约 <strong>80 余种</strong>，中国有 <strong>26 种</strong>，其中真红树 15 种、半红树 11 种。</div>
+            <div class="cold-fact">2. 红树林<strong>不长种子要先开花</strong>——花粉常由夜行性的<strong>蝙蝠</strong>和蛾类传粉。</div>
+            <div class="cold-fact">3. 红海榄的胎生苗最长可达 <strong>60 厘米</strong>，像一根绿色铅笔。</div>
+            <div class="cold-fact">4. 红树林每公顷每年固碳量约 <strong>6-8 吨 CO₂</strong>，是陆地热带雨林的 3-5 倍。</div>
+            <div class="cold-fact">5. <strong>"海中森林"</strong>这个词最早出现在《山海经》，但那时说的是珊瑚礁，近代才用在红树林上。</div>
+            <div class="cold-fact">6. 红树林木材含有抗菌成分，古代用来做<strong>船板</strong>不易被船蛆蛀。</div>
+            <div class="cold-fact">7. 2022 年国际组织认定<strong>中国的"湛江红树林保护修复"</strong>为全球海洋生态修复示范案例之一。</div>
+            <div class="cold-fact">8. 红树林中的<strong>单宁</strong>古代用来鞣制皮革、染布，"红树"之名由此而来。</div>
+            <div class="cold-fact">9. 联合国定 <strong>7 月 26 日</strong>为"国际红树林生态系统保护日"。</div>
+            <div class="cold-fact">10. 2004 年印度洋海啸后，生物学家发现红树林<strong>保存完好的村庄损失远小于</strong>红树林被砍的区域——活生生的"海岸卫士"证据。</div>
+        </div>
+        
+        <!-- 11 研学任务 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">11</div><div class="layer-title">📝 研学任务总汇</div></div>
+            <div class="task-box">
+                <h4>🏛️ 出发前</h4>
+                <ul class="task-list">
+                    <li>记住三大绝活：<strong>胎生、气生根、泌盐</strong></li>
+                    <li>查当天湛江港潮汐表，选退潮后 1-2 小时的时间去</li>
+                    <li>准备：帽子、旧鞋、小桶、放大镜、相机、防晒</li>
+                </ul>
+            </div>
+            <div class="task-box">
+                <h4>👀 现场</h4>
+                <ul class="task-list">
+                    <li>完成《红树林观察表》6 项</li>
+                    <li>画一张红树林剖面图（树冠 + 胎生苗 + 气生根 + 泥里动物）</li>
+                    <li>录 30 秒音频：红树林的声音（鸟、蟹窸窣、海浪）</li>
+                    <li>和招潮蟹"对视 10 秒"（别碰它，也别抓它）</li>
+                </ul>
+            </div>
+            <div class="task-box">
+                <h4>🏠 回家后</h4>
+                <ul class="task-list">
+                    <li>做胎生苗 vs 绿豆在盐水里的对比实验</li>
+                    <li>写一篇"<strong>我是一只招潮蟹</strong>"的短文</li>
+                    <li>给保护区写一封"感谢信"</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="nav-links">
+            <a href="知识树索引页.html">← 返回索引页</a>
+            <a href="湖光岩_玛珥湖_知识树.html">上一站：湖光岩</a>
+            <a href="白海豚游船_军舰识别_知识树.html">下一站：白海豚游船 →</a>
+        </div>
+    </div>
+</body>
+</html>

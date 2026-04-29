@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>南海一号博物馆 · 知识树 v2 - 粤西小小探险家</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #f5f0e8; color: #333; line-height: 1.7; }
+        .header { background: linear-gradient(135deg, #8b4513 0%, #cd853f 100%); color: white; padding: 36px 20px; text-align: center; }
+        .header h1 { font-size: 30px; margin-bottom: 10px; }
+        .header p { font-size: 16px; opacity: 0.9; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .intro { background: white; border-radius: 12px; padding: 25px; margin-bottom: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .intro h2 { color: #8b4513; margin-bottom: 15px; font-size: 22px; }
+        .intro p { margin-bottom: 10px; }
+        .layer { background: white; border-radius: 12px; padding: 28px; margin-bottom: 26px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .layer-header { display: flex; align-items: center; margin-bottom: 20px; }
+        .layer-num { background: #8b4513; color: white; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: bold; margin-right: 16px; flex-shrink: 0; }
+        .layer-title { font-size: 22px; color: #8b4513; font-weight: bold; }
+        .artifact-card { border: 2px solid #8b4513; border-radius: 10px; padding: 20px; margin: 16px 0; background: #faf8f5; }
+        .artifact-card h4 { color: #8b4513; margin-bottom: 10px; font-size: 18px; }
+        .artifact-card .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+        .artifact-card .feature { background: white; padding: 10px 12px; border-radius: 6px; font-size: 14px; line-height: 1.6; }
+        .timeline { position: relative; padding-left: 30px; margin: 20px 0; }
+        .timeline:before { content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: #8b4513; }
+        .timeline-item { position: relative; margin-bottom: 22px; }
+        .timeline-item:before { content: ''; position: absolute; left: -24px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: #8b4513; border: 2px solid white; }
+        .timeline-year { font-weight: bold; color: #8b4513; font-size: 16px; }
+        .analogy { background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; padding: 16px; margin: 16px 0; }
+        .analogy h4 { color: #856404; margin-bottom: 8px; }
+        .task-box { background: #d4edda; border: 2px solid #28a745; border-radius: 10px; padding: 20px; margin: 20px 0; }
+        .task-box h4 { color: #155724; margin-bottom: 10px; }
+        .task-list { list-style: none; }
+        .task-list li { padding: 8px 0; padding-left: 26px; position: relative; }
+        .task-list li:before { content: "✅"; position: absolute; left: 0; }
+        .img-responsive { max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); margin: 15px 0; }
+        .img-caption { font-size: 12px; color: #6c757d; margin-top: 6px; text-align: center; }
+        .img-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 18px 0; }
+        .img-grid figure { margin: 0; }
+        .img-grid img { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+        .img-grid figcaption { font-size: 12px; color: #6c757d; margin-top: 6px; text-align: center; }
+        .image-placeholder { background: #f4ead8; border: 2px dashed #cd853f; border-radius: 8px; padding: 30px 15px; text-align: center; color: #8b4513; font-size: 14px; margin: 15px 0; }
+        .ship-structure { background: #f8f9fa; border: 2px solid #8b4513; border-radius: 10px; padding: 20px; margin: 16px 0; }
+        .ship-structure h4 { color: #8b4513; margin-bottom: 10px; }
+        .comparison-table { width: 100%; border-collapse: collapse; margin: 20px 0; background: white; }
+        .comparison-table th { background: #8b4513; color: white; padding: 12px; text-align: left; font-size: 14px; }
+        .comparison-table td { padding: 12px; border-bottom: 1px solid #eee; font-size: 14px; vertical-align: top; }
+        .comparison-table tr:nth-child(even) { background: #faf8f5; }
+        .highlight { background: #fff3cd; font-weight: bold; }
+        .cold-fact { background: linear-gradient(135deg, #fff8dc 0%, #f5e6d3 100%); border-left: 5px solid #cd853f; border-radius: 6px; padding: 14px 18px; margin: 14px 0; }
+        .cold-fact strong { color: #8b4513; }
+        .parent-tip { background: linear-gradient(135deg, #e7f3ff 0%, #d0e4ff 100%); border: 2px solid #4a90e2; border-radius: 8px; padding: 18px; margin: 18px 0; }
+        .parent-tip h4 { color: #2c5aa0; margin-bottom: 10px; }
+        .parent-tip .speech { background: white; border-radius: 6px; padding: 12px; margin: 10px 0; font-size: 14px; line-height: 1.8; color: #333; }
+        .parent-tip .speech::before { content: "💬 "; color: #4a90e2; }
+        .onsite-list { background: #fef3e0; border: 2px solid #f4a261; border-radius: 8px; padding: 16px 18px; margin: 16px 0; }
+        .onsite-list h4 { color: #b5651d; margin-bottom: 10px; }
+        .onsite-list ul { list-style: none; padding-left: 0; }
+        .onsite-list li { padding: 6px 0 6px 26px; position: relative; font-size: 14px; }
+        .onsite-list li:before { content: "🔍"; position: absolute; left: 0; }
+        .nav-links { display: flex; justify-content: space-between; margin: 30px 0; flex-wrap: wrap; gap: 10px; }
+        .nav-links a { background: #8b4513; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 14px; }
+        .nav-links a:hover { background: #654321; }
+        h3.sub { color: #8b4513; margin: 22px 0 14px 0; font-size: 18px; border-bottom: 2px solid #e7d9c3; padding-bottom: 6px; }
+        @media (max-width: 768px) {
+            .header h1 { font-size: 24px; }
+            .layer-num { width: 44px; height: 44px; font-size: 18px; }
+            .layer-title { font-size: 18px; }
+        }
+    
+/* ===== PDF 打印分页保护（自动注入） ===== */
+@media print, screen {
+  .layer, .artifact-card, .cold-fact, .parent-tip, .analogy,
+  .task-box, .onsite-list, .diagram, .ship-structure,
+  .img-grid figure, .comparison-table, .warning, .notice,
+  .image-placeholder, .timeline-item, .card, .intro,
+  figure {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  h1, h2, h3, h3.sub, h4, .layer-title, .layer-header {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+  table, tr, thead, tbody { page-break-inside: avoid !important; break-inside: avoid !important; }
+  img { page-break-inside: avoid !important; break-inside: avoid !important; max-width: 100% !important; }
+  .page {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+  .page:last-child { page-break-after: avoid !important; break-after: avoid !important; }
+}
+/* ===== /PDF 打印分页保护 ===== */
+</style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚢 南海一号博物馆 · 知识树</h1>
+        <p>亚洲唯一大型水下考古博物馆 · 南宋沉船深度探秘 · v2 深度升级版</p>
+    </div>
+    
+    <div class="container">
+        <div class="intro">
+            <h2>🎯 这份知识树能帮你什么？</h2>
+            <p>✅ <strong>看懂沉船</strong>：南海一号是哪个时代的船？怎么沉的？怎么被发现的？</p>
+            <p>✅ <strong>看懂文物</strong>：18 万件文物，哪些是"镇馆之宝"？怎么看出窑口和年代？</p>
+            <p>✅ <strong>看懂技术</strong>：宋代水密隔舱怎么来的？"整体打捞"具体怎么捞？</p>
+            <p>✅ <strong>看懂历史</strong>：为什么宋代是海上丝路的黄金时代？阿拉伯商人当时在中国干嘛？</p>
+            <p>✅ <strong>家长讲解</strong>：每一层都有"家长讲解话术"，现场可以直接照讲</p>
+            <p>✅ <strong>研学任务</strong>：出发前 / 现场 / 回家后分阶段任务，孩子有事可做</p>
+        </div>
+        
+        <!-- 第一层：身份卡 -->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">1</div>
+                <div class="layer-title">🚢 南海一号身份卡</div>
+            </div>
+            
+            <div class="artifact-card">
+                <h4>📋 基本信息</h4>
+                <div class="features">
+                    <div class="feature"><strong>发现时间</strong>：1987 年 8 月</div>
+                    <div class="feature"><strong>出水时间</strong>：2007 年 12 月 22 日（整体打捞）</div>
+                    <div class="feature"><strong>沉船年代</strong>：南宋早期（约 12 世纪中后期）</div>
+                    <div class="feature"><strong>船体尺寸</strong>：残长约 22.15 米，宽约 9.9 米</div>
+                    <div class="feature"><strong>估计原长</strong>：30 米左右</div>
+                    <div class="feature"><strong>载重量</strong>：估计约 800 吨</div>
+                    <div class="feature"><strong>文物数量</strong>：已清理出水超 18 万件</div>
+                    <div class="feature"><strong>沉没水深</strong>：约 23 米</div>
+                    <div class="feature"><strong>博物馆地点</strong>：广东阳江海陵岛十里银滩</div>
+                    <div class="feature"><strong>馆名全称</strong>：广东海上丝绸之路博物馆</div>
+                </div>
+            </div>
+            
+            <div class="artifact-card">
+                <h4>🌟 为什么南海一号这么重要？五个"世界级"</h4>
+                <div class="features">
+                    <div class="feature">✅ 中国已发现<strong>年代最早</strong>的大型远洋贸易沉船</div>
+                    <div class="feature">✅ 船体<strong>保存最完整</strong>的古代沉船之一</div>
+                    <div class="feature">✅ 文物<strong>数量最多</strong>的单一沉船</div>
+                    <div class="feature">✅ 世界上<strong>第一次整体打捞</strong>的古代沉船</div>
+                    <div class="feature">✅ 亚洲<strong>唯一</strong>以单艘沉船为主体的水下考古专题博物馆</div>
+                </div>
+            </div>
+            
+            <div class="cold-fact">
+                <strong>🧊 冷知识</strong>：南海一号是个"意外发现"——1987 年中英联合打捞队本来在找另一艘英国东印度公司沉船"莱茵堡号（Rhynsburg）"，结果声呐先找到了这艘南宋古船。联合方一听是中国船，就撤了。剩下的全是中国考古人的故事。
+            </div>
+            
+            <div class="img-grid">
+                <figure>
+                    <img src="images/南海一号/nanhai1_museum_exterior.jpg" alt="南海一号博物馆外观">
+                    <figcaption>博物馆外观 · 像五排蓝色海浪</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/南海一号/nanhai1_museum_aerial.jpg" alt="博物馆鸟瞰">
+                    <figcaption>博物馆鸟瞰 · 海陵岛十里银滩旁</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/南海一号/nanhai1_wreck_reconstruction.jpg" alt="沉船复原">
+                    <figcaption>沉船 / 福船复原示意</figcaption>
+                </figure>
+            </div>
+            
+            <div class="parent-tip">
+                <h4>👨‍👩‍👧 家长讲解话术（1 分钟版）</h4>
+                <div class="speech">你看这艘船，它在海底睡了差不多 800 年，是南宋那时候出海的一艘商船。船还没走多远就沉在了阳江外海。800 年后我们把整条船连泥带货一起捞上来，这是全世界头一回这么干。光船里的瓷器、铜钱就超过 18 万件，是目前世界上单艘沉船里东西最多的。</div>
+            </div>
+        </div>
+        
+        <!-- 第二层：沉船发现与打捞史 -->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">2</div>
+                <div class="layer-title">📅 发现与打捞：20 年才把它捞上来</div>
+            </div>
+            
+            <p style="margin-bottom: 15px;">南海一号从"被看到"到"被搬回家"，用了 <strong>整整 20 年</strong>。这是一场贯穿中国水下考古从无到有的长跑。</p>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">1987 年 8 月</div>
+                    <p>🔹 中英联合打捞队在阳江东平港外海 23 米深处发现一艘古沉船</p>
+                    <p>🔹 从船上试捞出 247 件文物，包括瓷器、锡器、铁器、一条 1.72 米长的鎏金腰带</p>
+                    <p>🔹 国家文物局将它命名为"<strong>南海一号</strong>"</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1989 年</div>
+                    <p>🔹 中日联合水下考古队第一次正式调查</p>
+                    <p>🔹 当时中国几乎没有水下考古队伍，一切从零开始学</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2001-2004 年</div>
+                    <p>🔹 多次精确定位、小规模试掘，确认船体南北走向、保存完整</p>
+                    <p>🔹 国家文物局决定：不做逐件打捞，改用整体打捞方案</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2007 年 12 月 22 日 ⭐</div>
+                    <p>🔹 亚洲最大起重船"华天龙号"出动，把装着沉船的巨型钢沉箱整体吊出海面</p>
+                    <p>🔹 沉箱重约 <strong>3000 吨</strong>，相当于 6 架波音 747</p>
+                    <p>🔹 运到海陵岛专门为它建好的"水晶宫"水池里</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2009 年 12 月</div>
+                    <p>🔹 广东海上丝绸之路博物馆（南海一号博物馆）正式开馆</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2014 年至今</div>
+                    <p>🔹 博物馆内持续"边考古、边展示"的发掘模式</p>
+                    <p>🔹 观众可以隔着玻璃看到真的考古学家在工作</p>
+                    <p>🔹 截至目前已清理出水文物超 18 万件，仍在继续</p>
+                </div>
+            </div>
+            
+            <div class="cold-fact">
+                <strong>🧊 冷知识</strong>：为什么要做"整体打捞"？因为这艘船装得太满、埋得太深，船舱里的货物堆叠关系本身就是极重要的考古信息。一件件捞等于拆了一本立体的书。整体捞走，回到博物馆再"开箱读书"，哪怕一粒米的位置都不会丢。
+            </div>
+            
+            <div class="parent-tip">
+                <h4>👨‍👩‍👧 家长讲解话术</h4>
+                <div class="speech">这船在海里躺了 800 年没人动，到了 1987 年才被英国人找东印度公司沉船时顺带发现。中国从那时候开始，从零学水下考古，一边挖这艘船，一边学会怎么挖水下的东西。等真把它捞上来，已经是 2007 年了，整整花了 20 年。</div>
+            </div>
+        </div>
+        
+        <!-- 第三层：整体打捞技术 -->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">3</div>
+                <div class="layer-title">🏗️ 整体打捞：世界首创的"搬家方案"</div>
+            </div>
+            
+            <p style="margin-bottom: 15px;">"整体打捞"不是一句话，它是一套复杂的工程——四个核心动作：</p>
+            
+            <div class="ship-structure">
+                <h4>第 ① 步：罩沉箱（上罩）</h4>
+                <p>专门造一个<strong>长 35.7 米、宽 14.4 米、高 12 米的巨型钢沉箱</strong>，像一个没底的大铁盒子，从上面慢慢罩住整艘沉船。</p>
+            </div>
+            
+            <div class="ship-structure">
+                <h4>第 ② 步：穿底梁（穿针）</h4>
+                <p>从沉箱侧面一根一根把 <strong>36 根底梁</strong>横着穿过沉箱底部，底梁穿通后给沉箱加上了底——就像给铁盒子加了个盖。</p>
+            </div>
+            
+            <div class="ship-structure">
+                <h4>第 ③ 步：起吊出水</h4>
+                <p>"华天龙号"起重船把整个沉箱（连同沉船、泥沙、货物一起）整体吊起，这一吊 <strong>3000 吨</strong>，是起重船的一次考试。</p>
+            </div>
+            
+            <div class="ship-structure">
+                <h4>第 ④ 步：搬入水晶宫</h4>
+                <p>用专门改装的"重任 1601 号"半潜驳船把沉箱运到海陵岛，再整箱放进博物馆内专门造好的<strong>水晶宫水池</strong>——水的盐度、温度、酸碱度都模拟沉船原本所在的海水环境。</p>
+            </div>
+            
+            <div class="analogy">
+                <h4>💭 类比：给蚂蚁搬家</h4>
+                <p>🔹 蚂蚁和蚂蚁洞挖在一起，不好直接一只只搬</p>
+                <p>🔹 做法：用一个大透明罩子把整个蚂蚁洞罩上</p>
+                <p>🔹 再把下面一层土一起切下来</p>
+                <p>🔹 整体搬到新家，蚂蚁还在自己家里，完全没感觉自己被搬了</p>
+            </div>
+            
+            <div class="cold-fact">
+                <strong>🧊 冷知识</strong>：整体打捞的沉箱造价约 1.1 亿人民币，整个项目总投入近 3 亿。为什么花这么多钱？因为再多的钱也不够重买一艘宋代沉船。
+            </div>
+            
+            <div class="parent-tip">
+                <h4>👨‍👩‍👧 家长讲解话术</h4>
+                <div class="speech">整体打捞的意思是：不把船里的东西先搬出来，而是做一个铁盒子把整艘船罩住，底下穿钢梁封底，一起吊出海。这样船里每件东西的位置都不会乱，考古学家回到博物馆再慢慢研究。这是全世界第一次这么做。</div>
+            </div>
+        </div>
+        
+        <!-- 第四层：水下考古 -->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">4</div>
+                <div class="layer-title">🔍 水下考古：怎么在黑漆漆的海里找沉船？</div>
+            </div>
+            
+            <div class="analogy">
+                <h4>💭 类比 1：金属探测器（找沉船）</h4>
+                <p>🔹 考古船拖着<strong>磁力仪</strong>（像金属探测器），海面慢慢走</p>
+                <p>🔹 如果海底有铁质物体（船钉、铁锚、铁锅），仪器"滴滴"响</p>
+                <p>🔹 声呐同时扫描海底地形，可疑凸起就是目标</p>
+                <p>🔹 水下机器人 ROV 下去拍照确认</p>
+            </div>
+            
+            <div class="analogy">
+                <h4>💭 类比 2：吸尘器（挖文物）</h4>
+                <p>🔹 不能用铁锹挖，会把文物挖坏</p>
+                <p>🔹 用<strong>水下吸泥管</strong>（像吸尘器）把泥沙轻轻吸走</p>
+                <p>🔹 文物露出来后用网兜 / 托盘捞上来</p>
+                <p>🔹 所有动作之前都要<strong>先拍照、先画图、先编号</strong>，一点不能乱</p>
+            </div>
+            
+            <div class="analogy">
+                <h4>💭 类比 3：水晶宫（保护沉船）</h4>
+                <p>🔹 沉船一接触空气就会快速氧化、木头开裂</p>
+                <p>🔹 所以水晶宫持续注水，模拟海底环境</p>
+                <p>🔹 观众隔着玻璃可以看到真实的考古现场</p>
+                <p>🔹 水里还加了杀菌剂，不长青苔</p>
+            </div>
+            
+            <div class="onsite-list">
+                <h4>📍 现场锁定清单</h4>
+                <ul>
+                    <li>水晶宫：找到那根长长的龙骨（船最底下那条最结实的木头）</li>
+                    <li>水晶宫：数一数船里能看到几堆瓷器，是怎么叠起来的</li>
+                    <li>水晶宫：观察水的颜色——浑浊吗？有没有气泡？</li>
+                    <li>展厅：找到真正的潜水服和水下吸泥管实物</li>
+                    <li>展厅：看看水下考古学家的工作日志（蛮难看懂的手写记录）</li>
+                </ul>
+            </div>
+            
+            <div class="parent-tip">
+                <h4>👨‍👩‍👧 家长讲解话术</h4>
+                <div class="speech">水下考古不是拿铁锹挖，是用水枪轻轻冲泥。每一件东西在海底什么位置，都要先拍照编号才能动。南海一号最特别的地方在于——它没有被一件件挖出来，而是整条船原封不动搬回了博物馆，让考古学家在博物馆里继续慢慢挖，你们来的时候还可能看到他们在工作。</div>
+            </div>
+        </div>
+        
+        <!-- 第五层：沉船故事推理 -->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">5</div>
+                <div class="layer-title">🕵️ 船长去哪了？一场 800 年的推理</div>
+            </div>
+            
+            <p style="margin-bottom: 15px;">南海一号当年在哪里装货？要去哪里？为什么沉？这些都要从文物里一点点"读"出来。目前考古界的共识是：</p>
+            
+            <div class="artifact-card">
+                <h4>📍 航线推测</h4>
+                <div class="features">
+                    <div class="feature"><strong>出发港</strong>：很可能是福建泉州（当时"东方第一大港"）</div>
+                    <div class="feature"><strong>目的地</strong>：东南亚（占婆 / 真腊 / 三佛齐）或印度、阿拉伯地区</div>
+                    <div class="feature"><strong>航向</strong>：沿中国东南海岸南下，在阳江外海沉没</div>
+                    <div class="feature"><strong>船员</strong>：估计 60-70 人左右（厨具、骰子、药罐等生活用品推测）</div>
+                </div>
+            </div>
+            
+            <div class="artifact-card">
+                <h4>❓ 为什么会沉？几种主流推测</h4>
+                <div class="features">
+                    <div class="feature"><strong>装得太满</strong>：船载 800 吨货，遇到稍大的风浪就吃紧</div>
+                    <div class="feature"><strong>遇到台风</strong>：阳江外海夏秋多台风，侧风下货物可能位移导致倾覆</div>
+                    <div class="feature"><strong>触礁</strong>：近海海床复杂，躲避不及</div>
+                    <div class="feature"><strong>船体老化</strong>：部分船板有腐朽痕迹，漏水速度超过人工排水能力</div>
+                </div>
+            </div>
+            
+            <div class="cold-fact">
+                <strong>🧊 冷知识</strong>：船里发现了<strong>骰子、铜镜、梳子、药罐</strong>——这说明船员漫长的航海途中会打骰子打发时间，也会生病，也会照镜子。这不是一艘冰冷的商船，是一群人活过的地方。
+            </div>
+            
+            <div class="cold-fact">
+                <strong>🧊 冷知识</strong>：船上至今没有发现<strong>完整的人骨</strong>。推测船沉时船员多已逃生，或遗骸被海流带走。但发现了一些首饰、腰带，暗示也许有人没来得及走。
+            </div>
+            
+            <div class="task-box">
+                <h4>📋 推理小任务</h4>
+                <ul class="task-list">
+                    <li>看看展出的骰子，想想船员最后一局骰子是谁赢了？</li>
+                    <li>看看瓷器堆叠位置，推测哪个舱先进水？</li>
+                    <li>找一找"定制瓷"——有些瓷器是按外国客户口味做的，上面有阿拉伯文或"大食"字样</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 第六层：海上丝绸之路史 -->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">6</div>
+                <div class="layer-title">🌏 海上丝绸之路：一条比陆上更热闹的通道</div>
+            </div>
+            
+            <p style="margin-bottom: 15px;">南海一号为什么能一次装 18 万件货物？因为当时它驶向的，是一条已经热闹了上千年的海上高速公路。</p>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">汉代（前 202 — 220）· 起点</div>
+                    <p>🔹 海上丝绸之路正式<strong>开通</strong>：徐闻（今广东徐闻）、合浦（今广西合浦）是最早的出海港</p>
+                    <p>🔹 航线：中国 → 越南 → 马来半岛 → 印度</p>
+                    <p>🔹 出口：丝绸、黄金；进口：明珠、琉璃、犀角</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">唐代（618 — 907）· 扩张</div>
+                    <p>🔹 航线延伸到阿拉伯帝国</p>
+                    <p>🔹 广州、泉州、扬州成三大港；广州专门设"市舶使"管理外贸</p>
+                    <p>🔹 阿拉伯商人来到广州，广州城外专门划"蕃坊"让他们住</p>
+                    <p>🔹 唐三彩、丝绸、茶叶走向世界</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">宋代（960 — 1279）⭐ 黄金时代</div>
+                    <p>🔹 海外贸易达到<strong>中国古代历史的最高峰</strong></p>
+                    <p>🔹 政府设"<strong>市舶司</strong>"：广州、泉州、明州（宁波）、杭州、密州</p>
+                    <p>🔹 指南针开始用于航海——世界首次</p>
+                    <p>🔹 造船技术世界领先：水密隔舱、可升降舵</p>
+                    <p>🔹 泉州港与埃及亚历山大港齐名，号称"东方第一大港"</p>
+                    <p>🔹 <strong>南海一号就是这个黄金时代的亲历者</strong></p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">元代（1271 — 1368）· 最大舞台</div>
+                    <p>🔹 蒙古帝国横跨欧亚，陆海两条丝路同时热闹</p>
+                    <p>🔹 马可·波罗笔下的泉州是"世界最大港之一"</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">明代（1368 — 1644）· 起伏</div>
+                    <p>🔹 1405-1433 年郑和七下西洋，船队规模空前</p>
+                    <p>🔹 之后"海禁"政策，官方贸易大幅收缩</p>
+                    <p>🔹 民间走私 / 私营商船继续活跃</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">清代（1644 — 1912）· 收缩</div>
+                    <p>🔹 "一口通商"只留广州"十三行"</p>
+                    <p>🔹 鸦片战争前中国仍是贸易顺差大国，但已走向封闭</p>
+                </div>
+            </div>
+            
+            <div class="cold-fact">
+                <strong>🧊 冷知识</strong>：宋代商船从泉州到波斯湾单程要 4-6 个月，船上会带腌菜、咸鱼、茶叶、大米。而且一定要带——<strong>活鸡</strong>。鸡不仅能生蛋，还是船员判断是否有土地的工具：快靠岸时鸡会躁动。
+            </div>
+            
+            <div class="cold-fact">
+                <strong>🧊 冷知识</strong>：宋代的"<strong>市舶司</strong>"可以理解成今天"海关 + 对外贸易部 + 出入境管理局"的结合体。进口货物要抽"十取一"的实物关税，进口瓷器甚至有优先购买权。
+            </div>
+            
+            <div class="parent-tip">
+                <h4>👨‍👩‍👧 家长讲解话术</h4>
+                <div class="speech">你看到的瓷器、丝绸、茶叶、铁锅，这些都是几千年里中国最能打的"出海商品"。宋代这段时间是最厉害的——政府专门设了海关（叫市舶司），泉州港一度是全世界最大的港口之一。南海一号赶上的就是这个黄金年代。</div>
+            </div>
+        </div>
+        
+        <!-- 第七层：文物分类详解 -->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">7</div>
+                <div class="layer-title">🏺 18 万件文物分类：从瓷器到指南针</div>
+            </div>
+            
+            <h3 class="sub">7.1 瓷器（约 16 万件，占 90%）</h3>
+            
+            <div class="artifact-card">
+                <h4>🏺 六大窑口齐出镜</h4>
+                <div class="features">
+                    <div class="feature">
+                        <strong>德化窑（福建）</strong><br>
+                        数量最多，外销主力<br>
+                        特点：青白瓷为主，胎薄、釉润、常见莲瓣纹
+                    </div>
+                    <div class="feature">
+                        <strong>景德镇窑（江西）</strong><br>
+                        "瓷都"级品牌<br>
+                        特点：影青瓷（白中带青），透光见影
+                    </div>
+                    <div class="feature">
+                        <strong>龙泉窑（浙江）</strong><br>
+                        宋代"高端款"<br>
+                        特点：粉青、梅子青，釉厚如玉
+                    </div>
+                    <div class="feature">
+                        <strong>磁灶窑（福建晋江）</strong><br>
+                        "外贸专供"<br>
+                        特点：造型粗犷、价格亲民、大量出口东南亚
+                    </div>
+                    <div class="feature">
+                        <strong>义窑（福建闽清）</strong><br>
+                        "日常款"<br>
+                        特点：青釉、粗陶、船员自用 + 出口都有
+                    </div>
+                    <div class="feature">
+                        <strong>耀州窑（陕西）</strong><br>
+                        北方来客<br>
+                        特点：刻花青瓷，刀工犀利
+                    </div>
+                </div>
+            </div>
+            
+            <div class="cold-fact">
+                <strong>🧊 冷知识</strong>：瓷器有一些是<strong>定制款</strong>——有些碗的造型是符合中东 / 东南亚人吃饭习惯的大碗、深盘；有些器物上刻着"大食"字样，"大食"就是宋代对阿拉伯世界的称呼。南海一号就是那个时代的"海外直邮"商船。
+            </div>
+            
+            <h3 class="sub">7.2 金银器</h3>
+            <div class="artifact-card">
+                <div class="features">
+                    <div class="feature"><strong>鎏金腰带</strong>：一条 1.72 米长，是目前出土最精美的宋代腰带之一</div>
+                    <div class="feature"><strong>金项链、金戒指</strong>：做工极细，疑为船员或船主贴身携带</div>
+                    <div class="feature"><strong>银铤</strong>：银条状货币，用于大宗贸易结算</div>
+                </div>
+            </div>
+            
+            <h3 class="sub">7.3 铁器（约 1.3 万件）</h3>
+            <div class="artifact-card">
+                <div class="features">
+                    <div class="feature"><strong>铁锅</strong>：宋代"中国制造"头号拳头产品，东南亚、中东都抢着要</div>
+                    <div class="feature"><strong>铁钉、铁箍</strong>：出自船体，有些已和木板锈结成一体</div>
+                    <div class="feature"><strong>铁条 / 铁锭</strong>：贸易结算用，"以铁代钱"</div>
+                </div>
+            </div>
+            
+            <h3 class="sub">7.4 铜钱</h3>
+            <div class="artifact-card">
+                <div class="features">
+                    <div class="feature"><strong>总数约 1.7 万枚</strong>（早期统计 8000+，后续清理又增加）</div>
+                    <div class="feature"><strong>年代跨度大</strong>：从西汉"五铢"到南宋"绍兴元宝"都有</div>
+                    <div class="feature"><strong>"宋钱遍天下"</strong>：南洋、日本、朝鲜、中东都出土过宋钱</div>
+                </div>
+            </div>
+            
+            <h3 class="sub">7.5 生活用品与船员遗物</h3>
+            <div class="artifact-card">
+                <div class="features">
+                    <div class="feature"><strong>骰子、棋子</strong>：航海途中解闷</div>
+                    <div class="feature"><strong>药罐、药材</strong>：长途航海疾病多</div>
+                    <div class="feature"><strong>梳子、铜镜</strong>：船员也爱美</div>
+                    <div class="feature"><strong>厨具、咸蛋、咸鱼残骸</strong>：船上的一日三餐</div>
+                    <div class="feature"><strong>酒坛</strong>：数量不少，解闷也祛寒</div>
+                </div>
+            </div>
+            
+            <div class="onsite-list">
+                <h4>📍 现场锁定清单（"镇馆级"别错过）</h4>
+                <ul>
+                    <li>一根 1.72 米长的<strong>鎏金腰带</strong>，看上面的龙纹有多细</li>
+                    <li>一个刻着<strong>阿拉伯文 / "大食"字样</strong>的瓷器，证明它是出口定制款</li>
+                    <li>几枚年号最老的<strong>汉代"五铢"</strong>——和其他宋钱混在一起</li>
+                    <li>一把<strong>骰子</strong>，想象船员的航海生活</li>
+                    <li>水晶宫里某一摞最高的<strong>瓷器堆</strong>，数一下叠了几层</li>
+                </ul>
+            </div>
+            
+            <div class="img-grid">
+                <figure>
+                    <img src="images/南海一号/nanhai1_gold_belt.jpg" alt="鎏金腰带">
+                    <figcaption>鎏金腰带（长 1.72 米）· 镇馆之宝</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/南海一号/nanhai1_porcelain_qingbai_bowl.jpg" alt="青白瓷碗">
+                    <figcaption>青白瓷碗 · 景德镇窑</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/南海一号/nanhai1_porcelain_tri_cup_box.jpg" alt="三足杯盒">
+                    <figcaption>三足杯盒 · 船上出土瓷器</figcaption>
+                </figure>
+            </div>
+            
+            <div class="parent-tip">
+                <h4>👨‍👩‍👧 家长讲解话术</h4>
+                <div class="speech">这些瓷器不是一个窑做的，来自全国六个窑口，福建、江西、浙江、陕西都有。说明它不是随便装船，而是中国各地的货被专门汇到泉州，打包出海。有些碗的大小、纹样是按阿拉伯人或东南亚人的喜好做的，就像现在中国工厂给外国品牌做代工。</div>
+            </div>
+        </div>
+        
+        <!-- 第八层：福船结构 -->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">8</div>
+                <div class="layer-title">⚓ 福船结构：宋代船怎么就领先欧洲 800 年</div>
+            </div>
+            
+            <div class="ship-structure">
+                <h4>🚢 福船 vs 其他中国古船</h4>
+                <p><strong>中国四大古船</strong>：福船、广船、沙船、鸟船。</p>
+                <div class="features">
+                    <div class="feature"><strong>福船</strong>：尖底、深舱、抗风浪，适合远洋</div>
+                    <div class="feature"><strong>广船</strong>：方头尖尾，适合近海</div>
+                    <div class="feature"><strong>沙船</strong>：平底，适合浅海 / 江河</div>
+                    <div class="feature"><strong>鸟船</strong>：快速灵活，浙闽沿海多用</div>
+                </div>
+                <p style="margin-top: 10px;"><strong>南海一号</strong>：典型福船（尖底、水密隔舱）</p>
+            </div>
+            
+            <div class="ship-structure">
+                <h4>🔐 8.1 水密隔舱 —— 宋代造船"黑科技之首"</h4>
+                <p><strong>原理</strong>：船舱被横向隔板分成多个<strong>独立舱室</strong>，一个舱漏水，其他舱不受影响，船还能继续航行。</p>
+                
+                <div class="analogy">
+                    <h4>💭 类比：格子饭盒</h4>
+                    <p>🔹 一个格子的饭盒：汤洒了，饭菜全泡汤</p>
+                    <p>🔹 多格饭盒：一个格子洒了，其他格子无恙</p>
+                    <p>🔹 福船的"格子"就是<strong>水密隔舱</strong></p>
+                </div>
+                
+                <p style="margin-top: 10px;"><strong>南海一号有 14-15 道隔舱板</strong>，每个舱里装不同的货物。</p>
+                <p><strong>历史意义</strong>：欧洲直到 <strong>19 世纪</strong>才真正掌握这项技术。中国宋代就用了，领先近 <strong>700 年</strong>。</p>
+            </div>
+            
+            <div class="ship-structure">
+                <h4>⚙️ 8.2 其他关键部件</h4>
+                <div class="features">
+                    <div class="feature"><strong>龙骨</strong>：船底最粗最长的一根木头，是整船的脊梁</div>
+                    <div class="feature"><strong>可升降舵</strong>：浅水抬舵、深水降舵，世界最早的可调节舵</div>
+                    <div class="feature"><strong>硬帆（竹席帆）</strong>：抗强风，可以迎着斜风走 Z 字形</div>
+                    <div class="feature"><strong>多桅多帆</strong>：南海一号推测 2-3 桅</div>
+                    <div class="feature"><strong>指南针 / 水罗盘</strong>：宋代航海必备，夜间、阴天都能定向</div>
+                </div>
+            </div>
+            
+            <div class="cold-fact">
+                <strong>🧊 冷知识</strong>：宋代船匠造船时，<strong>不用一根钢钉</strong>。用铁钉没错，但更多是靠榫卯 + 铁箍 + 麻丝 + 桐油灰——这套组合在海水里反而更不易腐烂。
+            </div>
+            
+            <div class="onsite-list">
+                <h4>📍 现场锁定清单</h4>
+                <ul>
+                    <li>水晶宫里沿船长方向找到那条贯穿船底的<strong>龙骨</strong></li>
+                    <li>数一下沉船里能看到几道<strong>隔舱板</strong>（估计 14-15 道）</li>
+                    <li>展厅里找到<strong>可升降舵的模型</strong>，体验抬一抬</li>
+                    <li>看<strong>宋代指南针（水罗盘）</strong>的复原</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 第九层：世界沉船对比 -->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">9</div>
+                <div class="layer-title">🌍 世界著名沉船对比表</div>
+            </div>
+            
+            <p style="margin-bottom: 15px;">南海一号在世界沉船考古里是什么位置？来看一张对比表：</p>
+            
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>对比项</th>
+                        <th>南海一号（中国）</th>
+                        <th>瓦萨号（瑞典）</th>
+                        <th>玛丽·罗斯号（英国）</th>
+                        <th>泰坦尼克号（英国）</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>沉没时间</strong></td>
+                        <td>约 800 年前（南宋）</td>
+                        <td>1628 年</td>
+                        <td>1545 年</td>
+                        <td>1912 年</td>
+                    </tr>
+                    <tr>
+                        <td><strong>船型</strong></td>
+                        <td>宋代福船 · 商船</td>
+                        <td>17 世纪战舰</td>
+                        <td>16 世纪战舰</td>
+                        <td>20 世纪豪华邮轮</td>
+                    </tr>
+                    <tr>
+                        <td><strong>文物数量</strong></td>
+                        <td class="highlight">18 万件+（最多）</td>
+                        <td>约 4 万件</td>
+                        <td>约 2 万件</td>
+                        <td>较少（主要是船体遗骸）</td>
+                    </tr>
+                    <tr>
+                        <td><strong>打捞方式</strong></td>
+                        <td class="highlight">整体打捞（世界首创）</td>
+                        <td>整船升出</td>
+                        <td>船体一侧升出</td>
+                        <td>原位保护，不打捞</td>
+                    </tr>
+                    <tr>
+                        <td><strong>历史意义</strong></td>
+                        <td>见证海上丝绸之路 / 宋代海洋贸易</td>
+                        <td>瑞典帝国海军史</td>
+                        <td>都铎王朝海军史</td>
+                        <td>工业时代 / 阶级社会缩影</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="cold-fact">
+                <strong>🧊 冷知识</strong>：瑞典的瓦萨号之所以能被整船升起，是因为它沉在瑞典波罗的海——那里海水含盐极低、寒冷，船蛆（专吃海底木头的小虫）活不下去。南海一号能保存下来，是因为<strong>船被迅速的泥沙掩埋</strong>，隔绝了氧气和船蛆。两艘船一南一北，各自靠"运气"活了下来。
+            </div>
+        </div>
+        
+        <!-- 第十层：博物馆展陈与参观动线 -->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">10</div>
+                <div class="layer-title">🏛️ 博物馆展陈与参观动线</div>
+            </div>
+            
+            <p style="margin-bottom: 15px;">广东海上丝绸之路博物馆位于阳江海陵岛十里银滩，建筑外形像五个并排的大海浪。参观主要围绕<strong>五个展厅 + 一个水晶宫</strong>展开。</p>
+            
+            <div class="artifact-card">
+                <h4>🗺️ 推荐参观顺序</h4>
+                <div class="features">
+                    <div class="feature">
+                        <strong>① 序厅</strong><br>
+                        快速了解南海一号身份、博物馆概况
+                    </div>
+                    <div class="feature">
+                        <strong>② 扬帆"海丝"</strong><br>
+                        海上丝绸之路简史、地图、时间轴
+                    </div>
+                    <div class="feature">
+                        <strong>③ 发现·打捞</strong><br>
+                        发现过程、整体打捞模型、考古工具
+                    </div>
+                    <div class="feature">
+                        <strong>④ 水晶宫</strong><br>
+                        <strong>核心展区</strong>！真实沉船 + 水下考古现场
+                    </div>
+                    <div class="feature">
+                        <strong>⑤ 船·货·人</strong><br>
+                        文物分类展示（瓷器、金器、铁器、生活用品）
+                    </div>
+                    <div class="feature">
+                        <strong>⑥ 归航·启示</strong><br>
+                        南海一号的研究成果、未来计划
+                    </div>
+                </div>
+            </div>
+            
+            <div class="onsite-list">
+                <h4>📍 建议节奏（2-3 小时版）</h4>
+                <ul>
+                    <li>前 30 分钟：序厅 + 扬帆海丝（建立背景）</li>
+                    <li>中间 60-90 分钟：<strong>水晶宫</strong>是重点，留足时间看沉船本体</li>
+                    <li>后 30-40 分钟：文物展厅，重点看瓷器、鎏金腰带、生活用品</li>
+                    <li>留 10-15 分钟纪念品店，馆里书籍和复制瓷比较靠谱</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 第十一层：适龄小实验 -->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">11</div>
+                <div class="layer-title">🧪 在家可以做的小实验 / 小探究</div>
+            </div>
+            
+            <div class="artifact-card">
+                <h4>实验 1：水密隔舱实验（家里就能做）</h4>
+                <p>材料：一个长方形饭盒、几块泡沫板、胶带、水</p>
+                <p>步骤：</p>
+                <p>① 用泡沫板和胶带在饭盒里分出 5 个独立小舱</p>
+                <p>② 在其中一个舱的侧面戳个小洞</p>
+                <p>③ 把饭盒放进水盆里，看哪些舱会进水</p>
+                <p>结论：只有那一个舱进水，其他舱不受影响——就是宋代水密隔舱的原理。</p>
+            </div>
+            
+            <div class="artifact-card">
+                <h4>实验 2：瓷器"透光见影"实验</h4>
+                <p>材料：家里一个白色或青色瓷碗、手机手电筒</p>
+                <p>步骤：关灯，手电筒从瓷碗底部照上来</p>
+                <p>观察：碗壁越薄透光越明显。宋代青白瓷就是因为胎薄而"透光见影"，是当时的奢侈品。</p>
+            </div>
+            
+            <div class="artifact-card">
+                <h4>探究 3：古代货物装船推理</h4>
+                <p>问题：如果你是南海一号船主，有 14 个船舱，你会怎么分配：<br>
+                瓷器 16 万件、铁锅 8000 件、铁条 5000 件、铜钱 1.7 万枚？</p>
+                <p>线索：重货（铁条）要放在船底（降低重心），易碎货（瓷器）要用草、米糠、稻草等包装，铜钱要分散装避免被偷。</p>
+                <p>让孩子画一张"货物分布图"，再到博物馆对比真相。</p>
+            </div>
+        </div>
+        
+        <!-- 第十二层：冷知识合集 -->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">12</div>
+                <div class="layer-title">🧊 关于南海一号的 12 个冷知识</div>
+            </div>
+            
+            <div class="cold-fact">1. 南海一号的<strong>"一号"</strong>，意思不是"第一艘"，是"编号 01"——国家文物局对重大水下考古项目的编号习惯。之后还有"南澳一号"、"长江口二号"。</div>
+            <div class="cold-fact">2. 沉船船尾<strong>比船头保存更好</strong>，因为沉船时船尾先着地，较早被泥沙掩埋。</div>
+            <div class="cold-fact">3. 博物馆<strong>水晶宫水池是咸水池</strong>，盐度模拟阳江外海海水，为了让船木不开裂。</div>
+            <div class="cold-fact">4. 现场考古学家清理泥沙不用铁铲，用<strong>竹签、毛刷、小吸管</strong>——就像牙医处理牙齿一样耐心。</div>
+            <div class="cold-fact">5. 南海一号里发现过<strong>南宋早期的"印章" / 瓷质印戳</strong>，可能是商人用来盖在货袋上做标记的"物流标签"。</div>
+            <div class="cold-fact">6. 船上的<strong>咸蛋</strong>残骸让考古学家推断船员的日常饮食——咸蛋是长途航海的蛋白质来源。</div>
+            <div class="cold-fact">7. 一些瓷器装在竹筐里出水时，<strong>竹筐还是完整的</strong>——因为一直埋在缺氧泥沙里。</div>
+            <div class="cold-fact">8. 船上发现<strong>一个印章瓷壶上刻着"癸卯"</strong>，是 1183 年——这是目前判断沉船年代的关键证据之一。</div>
+            <div class="cold-fact">9. 南海一号研究揭示：<strong>宋代瓷器规格已经标准化</strong>——同一窑口同一批碗，尺寸几乎分毫不差。这是现代工业标准化的古代版。</div>
+            <div class="cold-fact">10. 船上有<strong>朱砂</strong>——古代防腐 / 染色 / 药用材料，也是外销高价品。</div>
+            <div class="cold-fact">11. 整体打捞之前，考古队在船周围打了 <strong>120 多根钢桩</strong>，把整片海底先"围"起来，防止潮流扰动沉船。</div>
+            <div class="cold-fact">12. 南海一号的最终发掘计划预计还要 <strong>10 年以上</strong>——你今天看到的，只是冰山一角。</div>
+        </div>
+        
+        <!-- 第十三层：研学任务总汇 -->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">13</div>
+                <div class="layer-title">📝 研学任务总汇（分阶段）</div>
+            </div>
+            
+            <div class="task-box">
+                <h4>🏛️ 出发前（在家）</h4>
+                <ul class="task-list">
+                    <li>背一背：南海一号是<strong>南宋</strong>的船，沉在<strong>阳江</strong>，载货<strong>18 万件</strong></li>
+                    <li>查地图：找到泉州、广州、阳江、占婆、三佛齐的位置，画一条红线连起来</li>
+                    <li>准备：铅笔、笔记本、手机（拍照用）、一颗好奇心</li>
+                </ul>
+            </div>
+            
+            <div class="task-box">
+                <h4>👀 博物馆内（现场）</h4>
+                <ul class="task-list">
+                    <li><strong>水晶宫</strong>：画下沉船的形状，标出龙骨、隔舱板、水舱位置</li>
+                    <li><strong>瓷器识别</strong>：在展厅找到青白瓷、龙泉青瓷、磁灶窑瓷器至少各 1 件，对比釉色</li>
+                    <li><strong>找"洋货客"</strong>：找到一件有阿拉伯文或外销特征的瓷器，拍下来</li>
+                    <li><strong>数一数</strong>：水晶宫里哪一堆瓷器叠得最高？几层？</li>
+                    <li><strong>写一写</strong>：找到 1 件最喜欢的文物，写下为什么</li>
+                </ul>
+            </div>
+            
+            <div class="task-box">
+                <h4>🏠 回家后（总结）</h4>
+                <ul class="task-list">
+                    <li><strong>考古日记</strong>：假如你是 1987 年发现沉船的那一个人，你会怎么告诉家人？</li>
+                    <li><strong>货单设计</strong>：你是南海一号船主，列一份 14 个船舱的装货计划</li>
+                    <li><strong>对比今天</strong>：今天中国出口的商品有哪些？和南海一号比有什么相似？</li>
+                    <li><strong>给船员写信</strong>：给南海一号上的其中一位船员写一封跨越 800 年的信</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="nav-links">
+            <a href="知识树索引页.html">← 返回索引页</a>
+            <a href="白海豚游船_军舰识别_知识树.html">上一站：白海豚游船</a>
+            <a href="军事博览园_知识树内容.html">下一站：军事博览园 →</a>
+        </div>
+    </div>
+</body>
+</html>

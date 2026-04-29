@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>金沙湾大桥 · 斜拉桥原理 · 知识树 v2</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #f5ecdc; color: #333; line-height: 1.7; }
+        .header { background: linear-gradient(135deg, #a0522d 0%, #e6a052 100%); color: white; padding: 36px 20px; text-align: center; }
+        .header h1 { font-size: 30px; margin-bottom: 10px; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .intro { background: white; border-radius: 12px; padding: 25px; margin-bottom: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .intro h2 { color: #a0522d; margin-bottom: 15px; font-size: 22px; }
+        .layer { background: white; border-radius: 12px; padding: 28px; margin-bottom: 26px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .layer-header { display: flex; align-items: center; margin-bottom: 20px; }
+        .layer-num { background: #a0522d; color: white; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: bold; margin-right: 16px; flex-shrink: 0; }
+        .layer-title { font-size: 22px; color: #a0522d; font-weight: bold; }
+        .artifact-card { border: 2px solid #e6a052; border-radius: 10px; padding: 20px; margin: 16px 0; background: #fdf6ec; }
+        .artifact-card h4 { color: #a0522d; margin-bottom: 10px; font-size: 18px; }
+        .artifact-card .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+        .artifact-card .feature { background: white; padding: 10px 12px; border-radius: 6px; font-size: 14px; line-height: 1.6; }
+        .analogy { background: #fff8d5; border: 1px solid #f0c040; border-radius: 8px; padding: 16px; margin: 16px 0; }
+        .analogy h4 { color: #856404; margin-bottom: 8px; }
+        .task-box { background: #d4edda; border: 2px solid #28a745; border-radius: 10px; padding: 20px; margin: 20px 0; }
+        .task-box h4 { color: #155724; margin-bottom: 10px; }
+        .task-list { list-style: none; }
+        .task-list li { padding: 8px 0 8px 26px; position: relative; }
+        .task-list li:before { content: "✅"; position: absolute; left: 0; }
+        .img-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 18px 0; }
+        .img-grid figure { margin: 0; }
+        .img-grid img { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+        .img-grid figcaption { font-size: 12px; color: #6c757d; margin-top: 6px; text-align: center; }
+        .diagram { background: #fdf6ec; border: 2px solid #e6a052; border-radius: 10px; padding: 20px; margin: 16px 0; text-align: center; }
+        .diagram svg { max-width: 100%; height: auto; }
+        .comparison-table { width: 100%; border-collapse: collapse; margin: 20px 0; background: white; font-size: 14px; }
+        .comparison-table th { background: #a0522d; color: white; padding: 12px; text-align: left; }
+        .comparison-table td { padding: 12px; border-bottom: 1px solid #eee; vertical-align: top; }
+        .comparison-table tr:nth-child(even) { background: #fdf6ec; }
+        .highlight { background: #fff3cd; font-weight: bold; }
+        .cold-fact { background: linear-gradient(135deg, #fff8dc 0%, #f2e8d5 100%); border-left: 5px solid #e6a052; border-radius: 6px; padding: 14px 18px; margin: 14px 0; }
+        .cold-fact strong { color: #a0522d; }
+        .parent-tip { background: linear-gradient(135deg, #e7f3ff 0%, #d0e4ff 100%); border: 2px solid #4a90e2; border-radius: 8px; padding: 18px; margin: 18px 0; }
+        .parent-tip h4 { color: #2c5aa0; margin-bottom: 10px; }
+        .parent-tip .speech { background: white; border-radius: 6px; padding: 12px; margin: 10px 0; font-size: 14px; line-height: 1.8; color: #333; }
+        .parent-tip .speech::before { content: "💬 "; color: #4a90e2; }
+        .onsite-list { background: #fef3e0; border: 2px solid #f4a261; border-radius: 8px; padding: 16px 18px; margin: 16px 0; }
+        .onsite-list h4 { color: #b5651d; margin-bottom: 10px; }
+        .onsite-list ul { list-style: none; padding-left: 0; }
+        .onsite-list li { padding: 6px 0 6px 26px; position: relative; font-size: 14px; }
+        .onsite-list li:before { content: "🔍"; position: absolute; left: 0; }
+        .nav-links { display: flex; justify-content: space-between; margin: 30px 0; flex-wrap: wrap; gap: 10px; }
+        .nav-links a { background: #a0522d; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 14px; }
+        .nav-links a:hover { background: #6c3a1f; }
+        h3.sub { color: #a0522d; margin: 22px 0 14px 0; font-size: 18px; border-bottom: 2px solid #eed5b2; padding-bottom: 6px; }
+        @media (max-width: 768px) {
+            .header h1 { font-size: 24px; }
+            .layer-num { width: 44px; height: 44px; font-size: 18px; }
+            .layer-title { font-size: 18px; }
+        }
+    
+/* ===== PDF 打印分页保护（自动注入） ===== */
+@media print, screen {
+  .layer, .artifact-card, .cold-fact, .parent-tip, .analogy,
+  .task-box, .onsite-list, .diagram, .ship-structure,
+  .img-grid figure, .comparison-table, .warning, .notice,
+  .image-placeholder, .timeline-item, .card, .intro,
+  figure {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  h1, h2, h3, h3.sub, h4, .layer-title, .layer-header {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+  table, tr, thead, tbody { page-break-inside: avoid !important; break-inside: avoid !important; }
+  img { page-break-inside: avoid !important; break-inside: avoid !important; max-width: 100% !important; }
+  .page {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+  .page:last-child { page-break-after: avoid !important; break-after: avoid !important; }
+}
+/* ===== /PDF 打印分页保护 ===== */
+</style>
+</head>
+<body>
+    <div class="header">
+        <h1>🌉 金沙湾大桥 · 斜拉桥原理 · 知识树</h1>
+        <p>湛江湾上的 "竖琴" · 看懂一座桥的受力和故事 · v2 深度升级版</p>
+    </div>
+    <div class="container">
+        <div class="intro">
+            <h2>🎯 这份知识树能帮你什么？</h2>
+            <p>✅ <strong>认桥种</strong>：梁桥、拱桥、悬索桥、斜拉桥——四种桥的原理和外观区别</p>
+            <p>✅ <strong>认原理</strong>：斜拉索为什么能拉住那么长的桥面？力是怎么传的？</p>
+            <p>✅ <strong>认建造</strong>：斜拉桥是怎么一截一截"长"出来的？</p>
+            <p>✅ <strong>认世界</strong>：世界著名斜拉桥有哪些？中国造桥水平在哪个位置？</p>
+            <p>✅ <strong>认湛江 / 阳江</strong>：金沙湾大桥、海陵大堤、湛江湾大桥的故事</p>
+        </div>
+        
+        <!-- 1 身份卡 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">1</div><div class="layer-title">🌉 谁是"金沙湾大桥"</div></div>
+            <p style="margin-bottom: 15px;">"金沙湾大桥"这个名字，在粤西可能指不同的桥——知识树按两个你最可能看到的版本讲：</p>
+            <div class="artifact-card">
+                <h4>① 湛江湾大桥（金沙湾畔，最常被称"金沙湾大桥"）</h4>
+                <div class="features">
+                    <div class="feature"><strong>位置</strong>：跨湛江湾（赤坎 → 坡头）</div>
+                    <div class="feature"><strong>通车</strong>：2006 年</div>
+                    <div class="feature"><strong>总长</strong>：3981 米</div>
+                    <div class="feature"><strong>主跨</strong>：480 米（双塔双索面）</div>
+                    <div class="feature"><strong>主塔高</strong>：155.25 米</div>
+                    <div class="feature"><strong>类型</strong>：<strong>双塔双索面斜拉桥</strong></div>
+                </div>
+            </div>
+            <div class="artifact-card">
+                <h4>② 海陵大堤主桥 / 海陵湾大桥（海陵岛入口）</h4>
+                <div class="features">
+                    <div class="feature"><strong>位置</strong>：阳江 → 海陵岛</div>
+                    <div class="feature"><strong>通车</strong>：1993 年起逐段建成</div>
+                    <div class="feature"><strong>作用</strong>：海陵岛唯一的陆路大通道</div>
+                    <div class="feature"><strong>看点</strong>：跨海大堤 + 多种桥型组合</div>
+                </div>
+            </div>
+            <div class="img-grid">
+                <figure>
+                    <img src="images/金沙湾/zhanjiang_bay_bridge_1.jpg" alt="湛江湾大桥">
+                    <figcaption>湛江湾大桥全景 · 双塔斜拉</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/金沙湾/zhanjiang_bay_bridge_yangyi.jpg" alt="大桥细节">
+                    <figcaption>主塔与斜拉索细节</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/金沙湾/hailing_bridge_main.jpg" alt="海陵大堤">
+                    <figcaption>海陵大堤 · 阳江通海陵岛</figcaption>
+                </figure>
+            </div>
+            <div class="parent-tip">
+                <h4>👨‍👩‍👧 家长讲解话术</h4>
+                <div class="speech">"金沙湾大桥"这个叫法有时候指湛江湾大桥——那是一座典型的双塔斜拉桥，2006 年通车，主跨 480 米。这种桥最好看的地方，就是塔上像竖琴一样一条条拉着桥面的钢索。每条索都在分担桥面的重量。</div>
+            </div>
+        </div>
+        
+        <!-- 2 四种桥型 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">2</div><div class="layer-title">🏗️ 桥家族四兄弟：梁桥 / 拱桥 / 悬索桥 / 斜拉桥</div></div>
+            <div class="diagram">
+                <svg viewBox="0 0 680 240" xmlns="http://www.w3.org/2000/svg">
+                    <!-- 梁桥 -->
+                    <text x="20" y="20" font-size="12" fill="#a0522d" font-weight="bold">梁桥</text>
+                    <rect x="20" y="40" width="140" height="8" fill="#8b4513"/>
+                    <rect x="25" y="48" width="10" height="40" fill="#555"/>
+                    <rect x="95" y="48" width="10" height="40" fill="#555"/>
+                    <rect x="145" y="48" width="10" height="40" fill="#555"/>
+                    <text x="20" y="110" font-size="10" fill="#555">桥面 + 桥墩</text>
+                    
+                    <!-- 拱桥 -->
+                    <text x="190" y="20" font-size="12" fill="#a0522d" font-weight="bold">拱桥</text>
+                    <path d="M190 88 Q260 30 330 88" stroke="#8b4513" stroke-width="6" fill="none"/>
+                    <rect x="190" y="82" width="140" height="6" fill="#8b4513"/>
+                    <text x="200" y="110" font-size="10" fill="#555">拱顶撑起桥面</text>
+                    
+                    <!-- 悬索桥 -->
+                    <text x="360" y="20" font-size="12" fill="#a0522d" font-weight="bold">悬索桥</text>
+                    <rect x="370" y="35" width="6" height="55" fill="#555"/>
+                    <rect x="490" y="35" width="6" height="55" fill="#555"/>
+                    <path d="M373 35 Q433 90 493 35" stroke="#a0522d" stroke-width="2" fill="none"/>
+                    <line x1="395" y1="60" x2="395" y2="90" stroke="#a0522d" stroke-width="1"/>
+                    <line x1="415" y1="72" x2="415" y2="90" stroke="#a0522d" stroke-width="1"/>
+                    <line x1="435" y1="78" x2="435" y2="90" stroke="#a0522d" stroke-width="1"/>
+                    <line x1="455" y1="72" x2="455" y2="90" stroke="#a0522d" stroke-width="1"/>
+                    <line x1="475" y1="60" x2="475" y2="90" stroke="#a0522d" stroke-width="1"/>
+                    <rect x="370" y="88" width="130" height="4" fill="#8b4513"/>
+                    <text x="360" y="110" font-size="10" fill="#555">主缆 + 吊索 + 桥塔</text>
+                    
+                    <!-- 斜拉桥 -->
+                    <text x="530" y="20" font-size="12" fill="#a0522d" font-weight="bold">斜拉桥</text>
+                    <rect x="593" y="30" width="6" height="68" fill="#555"/>
+                    <line x1="596" y1="35" x2="540" y2="95" stroke="#a0522d" stroke-width="1.5"/>
+                    <line x1="596" y1="40" x2="560" y2="95" stroke="#a0522d" stroke-width="1.5"/>
+                    <line x1="596" y1="45" x2="580" y2="95" stroke="#a0522d" stroke-width="1.5"/>
+                    <line x1="596" y1="35" x2="655" y2="95" stroke="#a0522d" stroke-width="1.5"/>
+                    <line x1="596" y1="40" x2="635" y2="95" stroke="#a0522d" stroke-width="1.5"/>
+                    <line x1="596" y1="45" x2="615" y2="95" stroke="#a0522d" stroke-width="1.5"/>
+                    <rect x="535" y="95" width="125" height="4" fill="#8b4513"/>
+                    <text x="535" y="115" font-size="10" fill="#555">斜索直接连塔和桥面</text>
+                    
+                    <text x="40" y="155" font-size="13" fill="#333" font-weight="bold">跨越距离：</text>
+                    <text x="40" y="175" font-size="12" fill="#333">梁桥 (&lt;150m) &lt; 拱桥 (&lt;550m) &lt; 斜拉桥 (&lt;1100m) &lt; 悬索桥 (&lt;2000m+)</text>
+                    <text x="40" y="200" font-size="13" fill="#333" font-weight="bold">受力方式：</text>
+                    <text x="40" y="220" font-size="12" fill="#333">梁桥 弯曲 | 拱桥 压缩 | 悬索桥 主缆吊索 | 斜拉桥 斜索直接拉</text>
+                </svg>
+                <p style="font-size: 12px; color: #6c757d; margin-top: 6px;">四种主要桥型的原理示意</p>
+            </div>
+            <table class="comparison-table">
+                <thead><tr><th>桥型</th><th>适用跨度</th><th>受力方式</th><th>代表工程</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>梁桥</strong></td><td>&lt; 150 米</td><td>桥面弯曲承重，桥墩承压</td><td>多数城市高架、短跨公路</td></tr>
+                    <tr><td><strong>拱桥</strong></td><td>100-550 米</td><td>拱顶压缩，两端承推力</td><td>赵州桥、悉尼海港大桥</td></tr>
+                    <tr><td><strong>斜拉桥</strong></td><td class="highlight">150-1100 米</td><td class="highlight">斜索拉住桥面，塔受压</td><td class="highlight">湛江湾大桥、苏通大桥、港珠澳大桥青州桥</td></tr>
+                    <tr><td><strong>悬索桥</strong></td><td>500-2000+ 米</td><td>主缆挂吊索，吊索吊桥面</td><td>金门大桥、杨浦大桥（其实是斜拉）、深中通道（悬索）</td></tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- 3 斜拉桥原理 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">3</div><div class="layer-title">⚙️ 斜拉桥原理：一根索怎么"挑"起百米桥面</div></div>
+            <div class="analogy">
+                <h4>💭 类比：晾衣架</h4>
+                <p>🔹 你在屋子里晾衣服 → 衣架从木梁上吊下来，衣服就不掉地上</p>
+                <p>🔹 斜拉桥的"衣架"就是斜拉索，"衣服"就是桥面</p>
+                <p>🔹 每一根斜索都只吊一小段桥面，很多索一起组成"天上的拉力网"</p>
+            </div>
+            <div class="artifact-card">
+                <h4>力是怎么传的</h4>
+                <p><strong>桥面</strong> 被车辆压 ↓ →<br>
+                <strong>斜索</strong> 被拉紧 ↗ → <br>
+                <strong>主塔</strong> 被"压"向下（塔身抗压）↓ <br>
+                <strong>基础 / 岩石</strong> 接住所有力</p>
+            </div>
+            <div class="artifact-card">
+                <h4>两种索的布置方式</h4>
+                <div class="features">
+                    <div class="feature"><strong>扇形（fan）</strong>：所有索都从塔顶出来，像从塔顶射出的箭</div>
+                    <div class="feature"><strong>竖琴形（harp）</strong>：索之间平行，像一把竖琴</div>
+                    <div class="feature"><strong>折中（semi-fan）</strong>：最常见，多数现代桥采用 → 湛江湾大桥就是这种</div>
+                </div>
+            </div>
+            <div class="cold-fact">
+                <strong>🧊 冷知识</strong>：斜拉索内部是几十到几百根<strong>高强度钢丝</strong>（每根钢丝只有针粗）"拧"成一根大股，再灌浆防锈。一根斜索的抗拉强度可达几千吨。
+            </div>
+        </div>
+        
+        <!-- 4 主塔结构 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">4</div><div class="layer-title">🏗️ 主塔结构：那根大柱子有多硬核</div></div>
+            <div class="artifact-card">
+                <h4>塔型</h4>
+                <div class="features">
+                    <div class="feature"><strong>A 型（A 字型）</strong>：稳定性最强，现代大跨桥常用</div>
+                    <div class="feature"><strong>H 型</strong>：两根立柱 + 横梁</div>
+                    <div class="feature"><strong>单柱型</strong>：多用于单索面</div>
+                    <div class="feature"><strong>钻石型</strong>：下 A 上 H，兼顾美观</div>
+                </div>
+            </div>
+            <div class="artifact-card">
+                <h4>塔的材料</h4>
+                <div class="features">
+                    <div class="feature"><strong>混凝土塔</strong>：湛江湾大桥、苏通大桥</div>
+                    <div class="feature"><strong>钢塔</strong>：跨度极大时使用，港珠澳青州大桥有钢塔结</div>
+                    <div class="feature"><strong>钢混组合</strong>：最常见，塔身混凝土、塔顶钢</div>
+                </div>
+            </div>
+            <div class="cold-fact">
+                <strong>🧊 冷知识</strong>：主塔建造时会用"<strong>爬模</strong>"——一个像自己能爬楼梯的模板，混凝土每浇注一段高度、模板就自己往上爬一段。湛江湾大桥 155 米的塔就是这样"爬"起来的。
+            </div>
+        </div>
+        
+        <!-- 5 建造顺序 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">5</div><div class="layer-title">🏗️ 建造顺序：桥是怎么"长"出来的</div></div>
+            <div class="artifact-card">
+                <h4>悬臂施工法（斜拉桥典型做法）</h4>
+                <ol style="padding-left: 20px; line-height: 2;">
+                    <li><strong>打基础</strong>：海里钻桩、浇注大体积混凝土承台</li>
+                    <li><strong>建主塔</strong>：混凝土爬模，每节约 4-6 米</li>
+                    <li><strong>塔顶锚</strong>：安装斜索的锚固装置</li>
+                    <li><strong>桥面分段拼接</strong>：每节桥面约 12-16 米长</li>
+                    <li><strong>挂索张拉</strong>：每节桥面挂上去，立刻用斜索拉住</li>
+                    <li><strong>左右同步向外伸</strong>：像两只手从塔往两边伸，保证塔不歪</li>
+                    <li><strong>合龙</strong>：两岸桥面最后在中间合拢，像拉链合上</li>
+                </ol>
+            </div>
+            <div class="analogy">
+                <h4>💭 类比：从家里向两边伸手</h4>
+                <p>🔹 塔是你的身体（脚站中间）</p>
+                <p>🔹 斜索是你的手臂</p>
+                <p>🔹 桥面是你双手从肩膀开始一节一节往外伸出去的"纸条"</p>
+                <p>🔹 如果只伸一边，你会往那边倒——所以两边必须同步</p>
+            </div>
+            <div class="img-grid">
+                <figure>
+                    <img src="images/金沙湾/hailing_bridge_closure.jpg" alt="合龙">
+                    <figcaption>桥梁合龙时刻 · 海陵岛第二大桥</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/金沙湾/zhanjiang_bay_bridge_zhongao.jpg" alt="湛江湾大桥">
+                    <figcaption>湛江湾大桥 · 中交承建</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/金沙湾/zhanjiang_bay_bridge_3.jpg" alt="桥下视角">
+                    <figcaption>桥下视角 · 主塔与索面</figcaption>
+                </figure>
+            </div>
+        </div>
+        
+        <!-- 6 世界名桥 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">6</div><div class="layer-title">🌍 世界著名斜拉桥 TOP 榜</div></div>
+            <table class="comparison-table">
+                <thead><tr><th>排名</th><th>桥名 / 位置</th><th>主跨</th><th>通车年</th></tr></thead>
+                <tbody>
+                    <tr><td>1</td><td class="highlight">🇹🇷 1915 Çanakkale 大桥（土耳其，但为悬索）</td><td>2023 米</td><td>2022</td></tr>
+                    <tr><td>—</td><td>注：以下为纯斜拉桥</td><td></td><td></td></tr>
+                    <tr><td>1</td><td class="highlight">🇨🇳 常泰长江大桥（江苏）</td><td>1208 米</td><td>在建</td></tr>
+                    <tr><td>2</td><td>🇷🇺 俄罗斯岛大桥（符拉迪沃斯托克）</td><td>1104 米</td><td>2012</td></tr>
+                    <tr><td>3</td><td>🇨🇳 沪苏通长江大桥</td><td>1092 米</td><td>2020</td></tr>
+                    <tr><td>4</td><td>🇨🇳 苏通大桥（江苏）</td><td>1088 米</td><td>2008</td></tr>
+                    <tr><td>5</td><td>🇫🇷 诺曼底大桥（塞纳河口）</td><td>856 米</td><td>1995</td></tr>
+                    <tr><td>—</td><td>湛江湾大桥（粤西 "带头大哥"）</td><td>480 米</td><td>2006</td></tr>
+                </tbody>
+            </table>
+            <div class="cold-fact">
+                <strong>🧊 冷知识</strong>：中国斜拉桥技术在世界<strong>常年领跑</strong>。目前世界最长跨度斜拉桥 10 座里 7-8 座在中国。原因：中国江河众多、海峡多、地质复杂 + 基建投入巨大，桥梁工程师有太多"实习机会"。
+            </div>
+        </div>
+        
+        <!-- 7 拍照角度 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">7</div><div class="layer-title">📸 金沙湾 / 湛江湾大桥拍照角度</div></div>
+            <div class="artifact-card">
+                <h4>推荐机位</h4>
+                <div class="features">
+                    <div class="feature"><strong>金沙湾沙滩</strong>：最经典角度，黄昏逆光拍成剪影</div>
+                    <div class="feature"><strong>观海长廊（霞山）</strong>：仰拍主塔</div>
+                    <div class="feature"><strong>军博园往北</strong>：能同时拍到大桥和湛江港</div>
+                    <div class="feature"><strong>坡头南调河口</strong>：拍桥 + 倒影</div>
+                    <div class="feature"><strong>日落前 1 小时</strong>：光线最柔，斜索有金色光泽</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 8 冷知识 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">8</div><div class="layer-title">🧊 10 个冷知识</div></div>
+            <div class="cold-fact">1. 世界第一座现代意义的<strong>斜拉桥</strong>是 1955 年瑞典建造的 Strömsund Bridge，主跨仅 183 米。70 年间跨度增长约 6 倍。</div>
+            <div class="cold-fact">2. 斜拉桥<strong>抗风</strong>很关键——跨度越大、越轻柔，遇到大风越容易像秋千一样摆。1940 年美国塔科马海峡桥就是风振导致倒塌。</div>
+            <div class="cold-fact">3. 现代斜拉桥会做"<strong>气动试验</strong>"——风洞里 1:100 模型吹上几周，模拟不同风速。</div>
+            <div class="cold-fact">4. 斜索的"张力"会随温度变化，夏天热胀冷缩——每座桥有<strong>斜索张力监测系统</strong>，定期检测、调整。</div>
+            <div class="cold-fact">5. 湛江湾大桥是<strong>粤西第一座真正的跨海斜拉桥</strong>，在建前从湛江市区到坡头要绕道几十公里。</div>
+            <div class="cold-fact">6. 桥面的沥青下是<strong>钢箱梁</strong>——不是实心混凝土，否则太重塔撑不住。钢箱梁内部是空心的，你可以"走进"去检修。</div>
+            <div class="cold-fact">7. 斜拉桥的<strong>锚固端</strong>（索和桥面连接处）是最危险的关键部位，要用特殊的锚固装置和高强度螺栓。</div>
+            <div class="cold-fact">8. 港珠澳大桥有 3 座主通航斜拉桥，桥名都取自中国古代神话：青州（海底）、江海、九洲。</div>
+            <div class="cold-fact">9. 斜拉桥最常见的"颜色"是白色 + 红色 / 橙色 / 蓝色——因为海面强光下这几种颜色辨识度最高。湛江湾大桥的斜索是白色 + 淡黄色。</div>
+            <div class="cold-fact">10. 斜拉桥的寿命设计通常是 <strong>100-120 年</strong>，但斜索本身 30-50 年需要更换一次。</div>
+        </div>
+        
+        <!-- 9 研学任务 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">9</div><div class="layer-title">📝 研学任务总汇</div></div>
+            <div class="task-box">
+                <h4>🏛️ 出发前</h4>
+                <ul class="task-list">
+                    <li>记住四种桥型的样子（画出来更好）</li>
+                    <li>记住斜拉桥主要受力顺序：桥面 → 索 → 塔 → 基础</li>
+                    <li>在家用几根吸管 + 细绳做一个小斜拉桥模型</li>
+                </ul>
+            </div>
+            <div class="task-box">
+                <h4>👀 现场</h4>
+                <ul class="task-list">
+                    <li>数一数：桥有几座塔？每座塔有几根索？</li>
+                    <li>判断：是扇形、竖琴形、还是折中？</li>
+                    <li>拍：同一座桥 3 个不同角度</li>
+                    <li>画：桥的侧视简图 + 力的传递箭头</li>
+                </ul>
+            </div>
+            <div class="task-box">
+                <h4>🏠 回家后</h4>
+                <ul class="task-list">
+                    <li>用吸管 + 细绳做可以承重 1 本书的"迷你斜拉桥"</li>
+                    <li>给"未来的桥梁工程师你"写一封信：你想造一座什么桥？</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="nav-links">
+            <a href="知识树索引页.html">← 返回索引页</a>
+            <a href="吉兆湾_海浪侵蚀_知识树.html">上一站：吉兆湾</a>
+            <a href="十里银滩_海岛形成_知识树.html">下一站：十里银滩 →</a>
+        </div>
+    </div>
+</body>
+</html>

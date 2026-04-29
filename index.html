@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>粤西小小探险家 · 五一研学资料包</title>
+<meta name="description" content="深圳 → 湛江 → 阳江 · 五天四夜粤西自驾研学资料全集（主册 / 家长引导手册 / 自驾攻略 / 9 份深度知识树）">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(135deg, #eef2fb 0%, #f5f2ea 100%);
+    color: #333; line-height: 1.7; min-height: 100vh; padding: 20px;
+  }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .hero {
+    background: linear-gradient(135deg, #1a237e 0%, #3949ab 50%, #1565c0 100%);
+    color: white; padding: 48px 28px; text-align: center;
+    border-radius: 16px; margin-bottom: 28px;
+    box-shadow: 0 8px 32px rgba(26, 35, 126, 0.2);
+  }
+  .hero h1 { font-size: 34px; margin-bottom: 12px; letter-spacing: 1px; }
+  .hero .subtitle { font-size: 16px; opacity: 0.92; margin-bottom: 16px; }
+  .hero .tags { margin-top: 18px; }
+  .hero .tag {
+    display: inline-block; margin: 4px 6px; padding: 5px 14px;
+    background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 20px; font-size: 12px;
+  }
+  .section {
+    background: white; border-radius: 14px; padding: 28px;
+    margin-bottom: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .section h2 {
+    color: #1a237e; font-size: 22px; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section h2 .count {
+    background: #1a237e; color: white; font-size: 12px;
+    padding: 2px 10px; border-radius: 12px; font-weight: normal;
+  }
+  .section .desc { color: #666; font-size: 14px; margin-bottom: 18px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: #fafafa; border-radius: 10px; padding: 18px;
+    border-left: 5px solid #1a237e;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    background: white;
+  }
+  .card .title { font-weight: bold; font-size: 16px; margin-bottom: 6px; color: #222; display: flex; align-items: center; gap: 6px; }
+  .card .meta {
+    font-size: 11px; color: #888; margin-bottom: 10px;
+    display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .card .meta span {
+    background: #e8eaf6; color: #3949ab; padding: 1px 8px;
+    border-radius: 10px; font-size: 10px;
+  }
+  .card .summary { font-size: 13px; color: #555; line-height: 1.7; margin-bottom: 12px; }
+  .card a.btn {
+    display: inline-block; padding: 7px 16px;
+    border-radius: 6px; text-decoration: none; color: white;
+    background: #1a237e; font-size: 13px; font-weight: bold;
+  }
+  .card a.btn:hover { background: #283593; }
+
+  /* 点位主题色 */
+  .card.museum { border-left-color: #8b4513; } .card.museum a.btn { background: #8b4513; }
+  .card.dolphin { border-left-color: #0a2e5c; } .card.dolphin a.btn { background: #0a2e5c; }
+  .card.mangrove { border-left-color: #2d6a4f; } .card.mangrove a.btn { background: #2d6a4f; }
+  .card.lake { border-left-color: #1e5631; } .card.lake a.btn { background: #1e5631; }
+  .card.wave { border-left-color: #005f73; } .card.wave a.btn { background: #005f73; }
+  .card.bridge { border-left-color: #a0522d; } .card.bridge a.btn { background: #a0522d; }
+  .card.beach { border-left-color: #0f5132; } .card.beach a.btn { background: #0f5132; }
+  .card.military { border-left-color: #4a6741; } .card.military a.btn { background: #4a6741; }
+  .card.old { border-left-color: #7b3f00; opacity: 0.9; } .card.old a.btn { background: #7b3f00; }
+  .card.main { border-left-color: #c62828; } .card.main a.btn { background: #c62828; }
+
+  .footer {
+    text-align: center; color: #888; font-size: 12px;
+    padding: 20px 0; margin-top: 20px;
+  }
+  .footer a { color: #3949ab; text-decoration: none; }
+
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 26px; }
+    .hero { padding: 36px 20px; }
+    .section { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="hero">
+    <h1>🌿 粤西小小探险家</h1>
+    <p class="subtitle">深圳 → 湛江 → 阳江 · 五天四夜粤西自驾研学资料全集</p>
+    <div class="tags">
+      <span class="tag">📖 研学主册</span>
+      <span class="tag">👨‍👩‍👧 家长引导</span>
+      <span class="tag">🚗 自驾攻略</span>
+      <span class="tag">📚 9 份深度知识树</span>
+      <span class="tag">🖼️ 百张真实图片</span>
+    </div>
+  </div>
+
+  <!-- 主册 -->
+  <div class="section">
+    <h2>📖 三份主册 <span class="count">孩子 + 家长 + 司机</span></h2>
+    <p class="desc">出发前打印 / 出发前在线看都可以。学校、日期等字段已做留白，孩子到手现场填写。</p>
+    <div class="grid">
+      <div class="card main">
+        <div class="title">📖 研学手册（孩子主册）</div>
+        <div class="meta"><span>25 页</span><span>面向小学生</span><span>可打印 A4</span></div>
+        <div class="summary">封面 / 身份卡 / 8 大任务站 / 勋章榜。沿路一站一填，回家可复盘。</div>
+        <a class="btn" href="粤西小小探险家_研学手册.html">打开 →</a>
+      </div>
+      <div class="card main">
+        <div class="title">👨‍👩‍👧 家长引导手册</div>
+        <div class="meta"><span>18 页</span><span>面向家长</span><span>话术 / 提问 / 安全</span></div>
+        <div class="summary">每站的讲解话术、高频问题、安全提醒、天气预案。家长带队不慌。</div>
+        <a class="btn" href="粤西小小探险家_家长引导手册.html">打开 →</a>
+      </div>
+      <div class="card main">
+        <div class="title">🚗 自驾攻略</div>
+        <div class="meta"><span>14 页</span><span>面向司机</span><span>路线 / 住宿 / 高速</span></div>
+        <div class="summary">路线、住宿、天气、五一返程高峰，粤西硬核自驾实操。</div>
+        <a class="btn" href="粤西五一自驾攻略_深圳湛江阳江江门.html">打开 →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9 份知识树 -->
+  <div class="section">
+    <h2>📚 9 份深度知识树 <span class="count">8-13 层</span></h2>
+    <p class="desc">每个点位一份深度知识树 · 图文并茂 · 家长讲解话术 · 现场锁定清单 · 家里能做的小实验。</p>
+    <div class="grid">
+      <div class="card museum">
+        <div class="title">🚢 南海一号博物馆</div>
+        <div class="meta"><span>13 层</span><span>阳江 · 海陵岛</span></div>
+        <div class="summary">南宋沉船整体打捞世界首创 · 18 万件文物 · 水密隔舱黑科技。</div>
+        <a class="btn" href="南海一号博物馆_知识树.html">打开 →</a>
+      </div>
+      <div class="card lake">
+        <div class="title">🌋 湖光岩玛珥湖</div>
+        <div class="meta"><span>12 层</span><span>湛江</span></div>
+        <div class="summary">世界三大玛珥湖之一 · 14 万年前火山炸出的"地球眼睛"。</div>
+        <a class="btn" href="湖光岩_玛珥湖_知识树.html">打开 →</a>
+      </div>
+      <div class="card mangrove">
+        <div class="title">🌿 特呈岛红树林</div>
+        <div class="meta"><span>11 层</span><span>湛江 · 特呈岛</span></div>
+        <div class="summary">胎生、气生根、泌盐三大绝活 · 海岸六边形战士。</div>
+        <a class="btn" href="特呈岛_红树林生态_知识树.html">打开 →</a>
+      </div>
+      <div class="card dolphin">
+        <div class="title">🐬 白海豚 + 军舰识别</div>
+        <div class="meta"><span>11 层</span><span>湛江</span></div>
+        <div class="summary">粉红色"海中大熊猫" + 052D / 054A / 071 / 903A 舰型识别课。</div>
+        <a class="btn" href="白海豚游船_军舰识别_知识树.html">打开 →</a>
+      </div>
+      <div class="card military">
+        <div class="title">🛩️ 军事博览园</div>
+        <div class="meta"><span>10 层</span><span>湛江</span></div>
+        <div class="summary">飞机 + 坦克 + 火炮 + 潜艇 · 中国海军 70 年史 · 15 个冷知识。</div>
+        <a class="btn" href="军事博览园_知识树内容.html">打开 →</a>
+      </div>
+      <div class="card bridge">
+        <div class="title">🌉 金沙湾 · 斜拉桥</div>
+        <div class="meta"><span>9 层</span><span>湛江 / 阳江</span></div>
+        <div class="summary">桥家族四兄弟 · 斜拉桥力学 · 世界名桥 TOP 榜。</div>
+        <a class="btn" href="金沙湾_斜拉桥原理_知识树.html">打开 →</a>
+      </div>
+      <div class="card wave">
+        <div class="title">🌊 吉兆湾 · 海浪侵蚀</div>
+        <div class="meta"><span>9 层</span><span>阳江</span></div>
+        <div class="summary">五大海蚀地貌演化 · 沙色密码 · 潮汐原理 · 离岸流安全。</div>
+        <a class="btn" href="吉兆湾_海浪侵蚀_知识树.html">打开 →</a>
+      </div>
+      <div class="card beach">
+        <div class="title">🏝️ 十里银滩 · 海岛形成</div>
+        <div class="meta"><span>9 层</span><span>阳江 · 海陵岛</span></div>
+        <div class="summary">海陵岛 2 万年前是陆地 · 海岛四大类型 · 沙的"旅行"。</div>
+        <a class="btn" href="十里银滩_海岛形成_知识树.html">打开 →</a>
+      </div>
+      <div class="card old">
+        <div class="title">🏘️ 赤坎老街（资料页）</div>
+        <div class="meta"><span>6 层</span><span>开平 · 本次不访</span></div>
+        <div class="summary">华侨骑楼 / 侨汇 / 电影取景地 / 开平碉楼延伸资料。</div>
+        <a class="btn" href="赤坎老街_知识树.html">打开 →</a>
+      </div>
+      <div class="card">
+        <div class="title">📑 知识树索引页</div>
+        <div class="meta"><span>门户</span><span>所有知识树入口</span></div>
+        <div class="summary">按点位进入，含每个知识树的简介、使用指南与家长讲解一览。</div>
+        <a class="btn" href="知识树索引页.html">打开 →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    🌿 拾风出品 · 2026 · 图片均来自官方 / 政府 / 百度百科公开来源 · 非商业研学使用
+  </div>
+</div>
+
+</body>
+</html>

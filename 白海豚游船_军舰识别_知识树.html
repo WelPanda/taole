@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>白海豚游船 · 军舰识别 · 知识树 v2</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #eaf2fb; color: #333; line-height: 1.7; }
+        .header { background: linear-gradient(135deg, #0a2e5c 0%, #1e5b96 100%); color: white; padding: 36px 20px; text-align: center; }
+        .header h1 { font-size: 30px; margin-bottom: 10px; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .intro { background: white; border-radius: 12px; padding: 25px; margin-bottom: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .intro h2 { color: #0a2e5c; margin-bottom: 15px; font-size: 22px; }
+        .layer { background: white; border-radius: 12px; padding: 28px; margin-bottom: 26px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .layer-header { display: flex; align-items: center; margin-bottom: 20px; }
+        .layer-num { background: #0a2e5c; color: white; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: bold; margin-right: 16px; flex-shrink: 0; }
+        .layer-title { font-size: 22px; color: #0a2e5c; font-weight: bold; }
+        .artifact-card { border: 2px solid #1e5b96; border-radius: 10px; padding: 20px; margin: 16px 0; background: #f3f8fd; }
+        .artifact-card h4 { color: #0a2e5c; margin-bottom: 10px; font-size: 18px; }
+        .artifact-card .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+        .artifact-card .feature { background: white; padding: 10px 12px; border-radius: 6px; font-size: 14px; line-height: 1.6; }
+        .analogy { background: #fff8d5; border: 1px solid #f0c040; border-radius: 8px; padding: 16px; margin: 16px 0; }
+        .analogy h4 { color: #856404; margin-bottom: 8px; }
+        .task-box { background: #d4edda; border: 2px solid #28a745; border-radius: 10px; padding: 20px; margin: 20px 0; }
+        .task-box h4 { color: #155724; margin-bottom: 10px; }
+        .task-list { list-style: none; }
+        .task-list li { padding: 8px 0 8px 26px; position: relative; }
+        .task-list li:before { content: "✅"; position: absolute; left: 0; }
+        .img-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 18px 0; }
+        .img-grid figure { margin: 0; }
+        .img-grid img { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+        .img-grid figcaption { font-size: 12px; color: #6c757d; margin-top: 6px; text-align: center; }
+        .comparison-table { width: 100%; border-collapse: collapse; margin: 20px 0; background: white; font-size: 14px; }
+        .comparison-table th { background: #0a2e5c; color: white; padding: 12px; text-align: left; }
+        .comparison-table td { padding: 12px; border-bottom: 1px solid #eee; vertical-align: top; }
+        .comparison-table tr:nth-child(even) { background: #f3f8fd; }
+        .highlight { background: #fff3cd; font-weight: bold; }
+        .cold-fact { background: linear-gradient(135deg, #fff8dc 0%, #f2e8d5 100%); border-left: 5px solid #1e5b96; border-radius: 6px; padding: 14px 18px; margin: 14px 0; }
+        .cold-fact strong { color: #0a2e5c; }
+        .parent-tip { background: linear-gradient(135deg, #e7f3ff 0%, #d0e4ff 100%); border: 2px solid #4a90e2; border-radius: 8px; padding: 18px; margin: 18px 0; }
+        .parent-tip h4 { color: #2c5aa0; margin-bottom: 10px; }
+        .parent-tip .speech { background: white; border-radius: 6px; padding: 12px; margin: 10px 0; font-size: 14px; line-height: 1.8; color: #333; }
+        .parent-tip .speech::before { content: "💬 "; color: #4a90e2; }
+        .onsite-list { background: #fef3e0; border: 2px solid #f4a261; border-radius: 8px; padding: 16px 18px; margin: 16px 0; }
+        .onsite-list h4 { color: #b5651d; margin-bottom: 10px; }
+        .onsite-list ul { list-style: none; padding-left: 0; }
+        .onsite-list li { padding: 6px 0 6px 26px; position: relative; font-size: 14px; }
+        .onsite-list li:before { content: "🔍"; position: absolute; left: 0; }
+        .nav-links { display: flex; justify-content: space-between; margin: 30px 0; flex-wrap: wrap; gap: 10px; }
+        .nav-links a { background: #0a2e5c; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 14px; }
+        .nav-links a:hover { background: #051830; }
+        h3.sub { color: #0a2e5c; margin: 22px 0 14px 0; font-size: 18px; border-bottom: 2px solid #c7dbf0; padding-bottom: 6px; }
+        .warning { background: #f8d7da; border: 2px solid #dc3545; border-radius: 8px; padding: 14px 18px; margin: 16px 0; color: #721c24; }
+        .warning strong { color: #a71d2a; }
+        @media (max-width: 768px) {
+            .header h1 { font-size: 24px; }
+            .layer-num { width: 44px; height: 44px; font-size: 18px; }
+            .layer-title { font-size: 18px; }
+        }
+    
+/* ===== PDF 打印分页保护（自动注入） ===== */
+@media print, screen {
+  .layer, .artifact-card, .cold-fact, .parent-tip, .analogy,
+  .task-box, .onsite-list, .diagram, .ship-structure,
+  .img-grid figure, .comparison-table, .warning, .notice,
+  .image-placeholder, .timeline-item, .card, .intro,
+  figure {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  h1, h2, h3, h3.sub, h4, .layer-title, .layer-header {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+  table, tr, thead, tbody { page-break-inside: avoid !important; break-inside: avoid !important; }
+  img { page-break-inside: avoid !important; break-inside: avoid !important; max-width: 100% !important; }
+  .page {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+  .page:last-child { page-break-after: avoid !important; break-after: avoid !important; }
+}
+/* ===== /PDF 打印分页保护 ===== */
+</style>
+</head>
+<body>
+    <div class="header">
+        <h1>🐬 白海豚游船 · 军舰识别 · 知识树</h1>
+        <p>粉红色的"海中大熊猫" · 看真军舰的国民一课 · v2 深度升级版</p>
+    </div>
+    <div class="container">
+        <div class="intro">
+            <h2>🎯 这份知识树能帮你什么？</h2>
+            <p>✅ <strong>认白海豚</strong>：为什么中华白海豚是粉红色？为什么叫"海中大熊猫"？</p>
+            <p>✅ <strong>认军舰</strong>：052D、054A、071、903A——这些数字和字母什么意思？怎么一眼区分？</p>
+            <p>✅ <strong>认湛江军港</strong>：为什么海军南部战区主基地设在湛江？</p>
+            <p>✅ <strong>认安全</strong>：游船规则、禁止拍摄项、军事敏感区</p>
+        </div>
+        
+        <!-- 1 白海豚身份卡 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">1</div><div class="layer-title">🐬 中华白海豚身份卡</div></div>
+            <div class="artifact-card">
+                <div class="features">
+                    <div class="feature"><strong>学名</strong>：中华白海豚 (Sousa chinensis)</div>
+                    <div class="feature"><strong>别称</strong>：印度太平洋驼海豚、镇海之宝</div>
+                    <div class="feature"><strong>保护级别</strong>：国家一级保护动物（同等级：大熊猫）</div>
+                    <div class="feature"><strong>体长</strong>：成体约 2-3 米</div>
+                    <div class="feature"><strong>体重</strong>：150-230 公斤</div>
+                    <div class="feature"><strong>寿命</strong>：30-40 年</div>
+                    <div class="feature"><strong>分布</strong>：西太平洋近海，中国主要在珠江口、湛江、厦门、北部湾</div>
+                    <div class="feature"><strong>中国种群</strong>：估计 6000 头左右（珠江口约 2000 头）</div>
+                </div>
+            </div>
+            <div class="img-grid">
+                <figure>
+                    <img src="images/白海豚游船/white_dolphin_3_pink.jpg" alt="中华白海豚">
+                    <figcaption>成年中华白海豚 · 标志性的粉红色</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/白海豚游船/white_dolphin_4_family.jpg" alt="海豚群">
+                    <figcaption>白海豚群 · 成员颜色不同（年龄）</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/白海豚游船/white_dolphin_2.jpg" alt="白海豚跃水">
+                    <figcaption>白海豚跃水 · 常见行为</figcaption>
+                </figure>
+            </div>
+            <div class="cold-fact">
+                <strong>🧊 冷知识</strong>：中华白海豚其实<strong>小时候是灰黑色</strong>，随着年龄长大会变成白色、再变成<strong>粉红色</strong>。所以你看到的成年白海豚，是"老海豚"。粉红色来自皮肤下的血管——它们体温偏高时会显得更粉。
+            </div>
+        </div>
+        
+        <!-- 2 为什么是粉的 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">2</div><div class="layer-title">💗 为什么是粉红色的？三个科学答案</div></div>
+            <div class="analogy">
+                <h4>💭 类比：人运动后脸变红</h4>
+                <p>🔹 运动 → 血管扩张 → 皮肤看起来更红</p>
+                <p>🔹 白海豚也是：游泳、追鱼、兴奋时，皮下血流加快 → 看起来更粉</p>
+            </div>
+            <div class="artifact-card">
+                <h4>3 个原因共同作用</h4>
+                <div class="features">
+                    <div class="feature"><strong>① 皮下毛细血管</strong>：血管贴近表皮，透出红色调</div>
+                    <div class="feature"><strong>② 体温调节需要</strong>：运动 / 兴奋时血管扩张散热</div>
+                    <div class="feature"><strong>③ 白色皮肤做底</strong>：成体皮肤几乎无色素，红色无遮挡</div>
+                </div>
+            </div>
+            <div class="cold-fact">
+                <strong>🧊 冷知识</strong>：刚出生的小白海豚是<strong>深灰色</strong>，像小海豚版"小煤球"。大约 5-10 岁变白，成年后（约 20 岁）变粉。所以如果你在湛江海看到一群海豚里颜色不一，就是"一家三代"。
+            </div>
+        </div>
+        
+        <!-- 3 湛江种群 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">3</div><div class="layer-title">🌊 湛江白海豚：中国第二大种群</div></div>
+            <div class="artifact-card">
+                <div class="features">
+                    <div class="feature"><strong>分布海域</strong>：湛江港外海、雷州湾、硇洲岛附近</div>
+                    <div class="feature"><strong>估计数量</strong>：约 1000-2000 头（仅次于珠江口）</div>
+                    <div class="feature"><strong>保护区</strong>：雷州湾中华白海豚省级自然保护区</div>
+                    <div class="feature"><strong>常见季节</strong>：全年可见，春夏更活跃</div>
+                    <div class="feature"><strong>食物</strong>：鯷鱼、鲻鱼、虾、小章鱼</div>
+                </div>
+            </div>
+            <div class="cold-fact">
+                <strong>🧊 冷知识 · "湛江版妈祖"</strong>：中华白海豚在湛江渔民心里地位极高，被视作"<strong>镇海之宝</strong>"——看见它意味着好天气、好渔获。渔船遇到白海豚会主动减速避让。
+            </div>
+            <div class="img-grid">
+                <figure>
+                    <img src="images/白海豚游船/white_dolphin_1.jpg" alt="海豚嬉戏">
+                    <figcaption>湛江海域白海豚</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/白海豚游船/white_dolphin_5.jpg" alt="海豚跟船">
+                    <figcaption>海豚喜欢跟船游泳</figcaption>
+                </figure>
+            </div>
+            <div class="parent-tip">
+                <h4>👨‍👩‍👧 家长讲解话术</h4>
+                <div class="speech">中华白海豚和大熊猫是同一个保护级别——国家一级。全中国大概 6000 头，湛江就有 1000 头以上。看到它时千万不要大喊，它听觉很敏感，噪音会让它紧张。安静看就好。</div>
+            </div>
+        </div>
+        
+        <!-- 4 湛江军港 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">4</div><div class="layer-title">⚓ 湛江军港：为什么海军总部设在这</div></div>
+            <div class="artifact-card">
+                <h4>战略位置 · 三个关键词</h4>
+                <div class="features">
+                    <div class="feature"><strong>① 天然良港</strong>：水深、避风、无结冰期；湾口狭窄便于防守</div>
+                    <div class="feature"><strong>② 南海出口</strong>：面向南海与西太平洋，控海要地</div>
+                    <div class="feature"><strong>③ 历史积累</strong>：1955 年建立南海舰队，2016 年改为南部战区海军</div>
+                </div>
+            </div>
+            <div class="artifact-card">
+                <h4>湛江军港的"三大节点"</h4>
+                <div class="features">
+                    <div class="feature"><strong>① 总部机关</strong>：南部战区海军司令部（霞山区）</div>
+                    <div class="feature"><strong>② 舰艇基地</strong>：坡头区、霞山港</div>
+                    <div class="feature"><strong>③ 军民互动</strong>：军事文化博览园、海军节开放参观</div>
+                </div>
+            </div>
+            <div class="cold-fact">
+                <strong>🧊 冷知识</strong>：人民海军三大舰队之一的<strong>南海舰队</strong>（现已改为"南部战区海军")总部就设在湛江。这也是为什么湛江有独立的军事博览园、军港文化、军人家属社区。
+            </div>
+            <div class="img-grid">
+                <figure>
+                    <img src="images/白海豚游船/navy_open_day_zhanjiang.jpeg" alt="湛江海军开放日">
+                    <figcaption>湛江海军开放日 · 真军舰开放登舰</figcaption>
+                </figure>
+            </div>
+        </div>
+        
+        <!-- 5 军舰识别基础 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">5</div><div class="layer-title">🚢 军舰识别基础：舷号怎么读</div></div>
+            <div class="artifact-card">
+                <h4>中国海军舷号规则（重要！）</h4>
+                <p>每艘军舰舰身都有一个<strong>三位数字的舷号</strong>，按首位数字分类：</p>
+                <div class="features">
+                    <div class="feature"><strong>1xx</strong>：驱逐舰（比如 101 南昌、103 鞍山）</div>
+                    <div class="feature"><strong>5xx</strong>：护卫舰（比如 532 荆州）</div>
+                    <div class="feature"><strong>9xx</strong>：登陆舰 / 综合补给舰（比如 988 沂蒙山）</div>
+                    <div class="feature"><strong>3x</strong>（两位）：核潜艇</div>
+                    <div class="feature"><strong>4xx</strong>：潜艇</div>
+                    <div class="feature"><strong>舷号第 2-3 位</strong>：通常反映建造顺序或舰队序号</div>
+                </div>
+            </div>
+            <div class="artifact-card">
+                <h4>"型号"命名（如 052D）</h4>
+                <p>军舰"型号"≠"舷号"，是设计代号：</p>
+                <div class="features">
+                    <div class="feature"><strong>05 开头</strong>：通常指水面驱逐舰 / 护卫舰设计</div>
+                    <div class="feature"><strong>数字含义</strong>：052 = 052 型驱逐舰</div>
+                    <div class="feature"><strong>字母</strong>：A/B/C/D 表示改进代（D 比 C 新）</div>
+                </div>
+            </div>
+            <div class="cold-fact">
+                <strong>🧊 冷知识</strong>：军舰名多用<strong>省会 / 地级市</strong>命名（驱逐舰用地级市，护卫舰多用县级市），所以你可能在湛江港看到"昆明舰""长沙舰""南昌舰"同时停泊——像一张中国地图。
+            </div>
+        </div>
+        
+        <!-- 6 重点舰型 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">6</div><div class="layer-title">🎯 重点舰型：湛江港常见的"主力"</div></div>
+            
+            <h3 class="sub">6.1 052D 型驱逐舰（主力防空驱逐舰）</h3>
+            <div class="artifact-card">
+                <div class="features">
+                    <div class="feature"><strong>别称</strong>："中华神盾"</div>
+                    <div class="feature"><strong>满载排水量</strong>：约 7500 吨</div>
+                    <div class="feature"><strong>长度</strong>：约 157 米</div>
+                    <div class="feature"><strong>核心装备</strong>：64 单元通用垂直发射系统（VLS）</div>
+                    <div class="feature"><strong>雷达</strong>：346A 型有源相控阵雷达（"中华神盾"本名的由来）</div>
+                    <div class="feature"><strong>识别特征</strong>：方正舰桥 + 4 块方形相控阵天线</div>
+                </div>
+            </div>
+            <div class="img-grid">
+                <figure>
+                    <img src="images/白海豚游船/type052d_zhanjiang_1.jpg" alt="052D 驱逐舰">
+                    <figcaption>052D 型驱逐舰全景</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/白海豚游船/type052d_radar.jpg" alt="052D 相控阵雷达">
+                    <figcaption>舰桥上 4 块相控阵天线（识别要点）</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/白海豚游船/type052d_weapon.jpg" alt="052D 武器">
+                    <figcaption>舰艏 VLS 发射系统</figcaption>
+                </figure>
+            </div>
+            
+            <h3 class="sub">6.2 054A 型护卫舰（多用途中型护卫舰）</h3>
+            <div class="artifact-card">
+                <div class="features">
+                    <div class="feature"><strong>满载排水量</strong>：约 4000 吨</div>
+                    <div class="feature"><strong>长度</strong>：约 135 米</div>
+                    <div class="feature"><strong>核心装备</strong>：32 单元 VLS + 红旗-16 防空导弹</div>
+                    <div class="feature"><strong>识别特征</strong>：舰桥圆润隐身、烟囱靠后、舰艏主炮 H/PJ-26（76mm）</div>
+                    <div class="feature"><strong>用途</strong>：反潜 / 防空 / 反舰均衡，是海军"劳模"</div>
+                </div>
+            </div>
+            
+            <h3 class="sub">6.3 071 型船坞登陆舰（两栖投送）</h3>
+            <div class="artifact-card">
+                <div class="features">
+                    <div class="feature"><strong>满载排水量</strong>：约 20000 吨（大个子）</div>
+                    <div class="feature"><strong>长度</strong>：约 210 米</div>
+                    <div class="feature"><strong>识别特征</strong>：舰体高大方正、尾部船坞可放气垫船</div>
+                    <div class="feature"><strong>用途</strong>：两栖登陆、人员装备投送、撤侨任务</div>
+                </div>
+            </div>
+            
+            <h3 class="sub">6.4 903A 型综合补给舰（"奶妈"）</h3>
+            <div class="artifact-card">
+                <div class="features">
+                    <div class="feature"><strong>满载排水量</strong>：约 23000 吨</div>
+                    <div class="feature"><strong>长度</strong>：约 179 米</div>
+                    <div class="feature"><strong>识别特征</strong>：舰身白黑涂装、中部有多根补给龙门架</div>
+                    <div class="feature"><strong>用途</strong>：给舰队加油、补水、送弹药食物</div>
+                </div>
+            </div>
+            
+            <h3 class="sub">6.5 你可能还会看到</h3>
+            <div class="artifact-card">
+                <div class="features">
+                    <div class="feature"><strong>056A 轻型护卫舰</strong>：近海巡逻主力，约 1500 吨</div>
+                    <div class="feature"><strong>075 两栖攻击舰</strong>：4 万吨级巨无霸，部分时期驻湛江</div>
+                    <div class="feature"><strong>636B 常规潜艇</strong>：偶有浮出水面补给，识别度低</div>
+                    <div class="feature"><strong>053H3 老护卫舰</strong>：部分仍在训练舰序列</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 7 快速识别表 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">7</div><div class="layer-title">⚡ 30 秒快速识别对照表</div></div>
+            <table class="comparison-table">
+                <thead><tr><th>看什么</th><th>判断依据</th><th>可能结果</th></tr></thead>
+                <tbody>
+                    <tr><td>舰桥有 4 块方形天线？</td><td>有 = 相控阵雷达</td><td>052D / 052DL / 055</td></tr>
+                    <tr><td>舰体长度粗估？</td><td>&gt; 150 米</td><td>驱逐舰以上</td></tr>
+                    <tr><td></td><td>120-150 米</td><td>护卫舰</td></tr>
+                    <tr><td></td><td>&lt; 100 米</td><td>轻型护卫舰 / 巡逻艇</td></tr>
+                    <tr><td>主炮形状？</td><td>隐身方筒 → 730</td><td>055 / 新型 052D</td></tr>
+                    <tr><td></td><td>圆形炮塔 + 长炮管 → 76mm</td><td>054A 系列</td></tr>
+                    <tr><td>舰尾形状？</td><td>巨大方口 + 斜坡</td><td>071 船坞登陆</td></tr>
+                    <tr><td></td><td>直升机机库</td><td>几乎所有现代驱护</td></tr>
+                    <tr><td>烟囱 / 涂装？</td><td>白黑两色，中部补给架</td><td>903 / 903A 补给舰</td></tr>
+                    <tr><td>有没有"甲板"？</td><td>全通甲板 = 航母 / 两攻</td><td>075 / 076 / 001 / 003</td></tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- 8 拍照与安全 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">8</div><div class="layer-title">📸 拍照 / 安全 / 法规</div></div>
+            <div class="warning">
+                <strong>⚠️ 重要提醒</strong>：
+                <p>• 军事敏感区禁止拍摄内陆军港设施、军人近距离、军用机场、通信设施</p>
+                <p>• 游船上远距离拍军舰外观通常允许，但部分区域（如大型演习前）仍会临时禁止</p>
+                <p>• <strong>听从游船广播指令</strong>，广播说"请收起相机"时立刻放下</p>
+                <p>• 禁止使用无人机</p>
+                <p>• 不要呼喊、挥手、做可能被误解的动作</p>
+            </div>
+            <div class="artifact-card">
+                <h4>📸 白海豚拍照技巧</h4>
+                <div class="features">
+                    <div class="feature"><strong>连拍模式</strong>：白海豚出水只有 1-2 秒</div>
+                    <div class="feature"><strong>预判</strong>：看水面涟漪方向，提前对焦</div>
+                    <div class="feature"><strong>快门 ≥ 1/1000 s</strong>：凝结水花</div>
+                    <div class="feature"><strong>不用闪光灯</strong>：会惊扰海豚</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 9 游船安排 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">9</div><div class="layer-title">🚤 游船路线与节奏</div></div>
+            <div class="artifact-card">
+                <h4>典型路线（约 2-3 小时）</h4>
+                <div class="features">
+                    <div class="feature"><strong>① 霞山客运码头登船</strong></div>
+                    <div class="feature"><strong>② 穿越湛江湾主航道</strong>：看来往商船</div>
+                    <div class="feature"><strong>③ 进入军港外海域</strong>：看军舰（远距离）</div>
+                    <div class="feature"><strong>④ 东海岛海域</strong>：白海豚出没概率高</div>
+                    <div class="feature"><strong>⑤ 返航霞山</strong></div>
+                </div>
+            </div>
+            <div class="onsite-list">
+                <h4>🔍 船上任务清单</h4>
+                <ul>
+                    <li>找到至少 <strong>1 艘军舰</strong>，记下舷号（能看清就抄）</li>
+                    <li>判断：驱逐舰 or 护卫舰 or 补给舰？</li>
+                    <li>观察：白海豚是单只还是群？颜色一致吗？</li>
+                    <li>听：白海豚跃水的声音</li>
+                    <li>数：一次看到几只</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 10 冷知识 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">10</div><div class="layer-title">🧊 10 个冷知识</div></div>
+            <div class="cold-fact">1. 中华白海豚的"<strong>指纹</strong>"：每只的背鳍形状、伤疤、斑点都不一样，科研人员靠这个识别个体。</div>
+            <div class="cold-fact">2. 白海豚是<strong>近亲结婚"禁忌"</strong>严重的动物——种群过小就会导致基因多样性下降。珠江口种群已有这个趋势。</div>
+            <div class="cold-fact">3. 2017 年起，每年 <strong>4 月 23 日</strong>（人民海军节）湛江军港会有开放活动。</div>
+            <div class="cold-fact">4. 052D 的满载排水量 7500 吨，比二战日本重巡洋舰还大——但属于"驱逐舰"。现代驱逐舰已不再"小"。</div>
+            <div class="cold-fact">5. 军舰舷号每过一段时间会<strong>重新编号</strong>，一些退役老舰号会被新舰重复使用。</div>
+            <div class="cold-fact">6. 湛江军港外海有<strong>中国首座水下军用光缆</strong>监控系统，来往船只都被记录。</div>
+            <div class="cold-fact">7. 中华白海豚的<strong>声纳</strong>比绝大多数鱼类和鲸类都精密，能辨识几米外水流的细微变化。</div>
+            <div class="cold-fact">8. 054A 虽小，但数量最多——中国海军已建造超过 <strong>40 艘</strong>。</div>
+            <div class="cold-fact">9. 补给舰的"<strong>横向补给架</strong>"可以在两船并行 30 米航行时输油、输水、传物资，精度和危险度都极高。</div>
+            <div class="cold-fact">10. 白海豚的最佳观察季节是<strong>3-6 月</strong>——水温暖、鱼群多、海豚活跃。</div>
+        </div>
+        
+        <!-- 11 研学任务 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">11</div><div class="layer-title">📝 研学任务总汇</div></div>
+            <div class="task-box">
+                <h4>🏛️ 出发前</h4>
+                <ul class="task-list">
+                    <li>背熟"快速识别对照表"</li>
+                    <li>准备：望远镜（有的话）、相机 / 手机、晕船药、帽子、防晒</li>
+                    <li>查天气 + 潮汐：风浪 3 级以上出海体验差</li>
+                </ul>
+            </div>
+            <div class="task-box">
+                <h4>👀 船上</h4>
+                <ul class="task-list">
+                    <li>第一眼判断：是军舰 / 商船 / 渔船？</li>
+                    <li>若是军舰：读舷号，记下特征</li>
+                    <li>若看到白海豚：数只数、辨颜色、画背鳍</li>
+                    <li>画一张船长视角的"航行图"</li>
+                </ul>
+            </div>
+            <div class="task-box">
+                <h4>🏠 回家后</h4>
+                <ul class="task-list">
+                    <li>查你记下的舷号对应哪艘舰 / 哪一型</li>
+                    <li>画一张"湛江军港舰艇分布图"</li>
+                    <li>给白海豚写一封"不干扰你"的短信</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="nav-links">
+            <a href="知识树索引页.html">← 返回索引页</a>
+            <a href="特呈岛_红树林生态_知识树.html">上一站：特呈岛</a>
+            <a href="军事博览园_知识树内容.html">下一站：军博园 →</a>
+        </div>
+    </div>
+</body>
+</html>

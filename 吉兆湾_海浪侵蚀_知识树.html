@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>吉兆湾 · 海浪侵蚀 · 知识树 v2</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #eaf2f5; color: #333; line-height: 1.7; }
+        .header { background: linear-gradient(135deg, #005f73 0%, #0a9396 100%); color: white; padding: 36px 20px; text-align: center; }
+        .header h1 { font-size: 30px; margin-bottom: 10px; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .intro { background: white; border-radius: 12px; padding: 25px; margin-bottom: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .intro h2 { color: #005f73; margin-bottom: 15px; font-size: 22px; }
+        .layer { background: white; border-radius: 12px; padding: 28px; margin-bottom: 26px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .layer-header { display: flex; align-items: center; margin-bottom: 20px; }
+        .layer-num { background: #005f73; color: white; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: bold; margin-right: 16px; flex-shrink: 0; }
+        .layer-title { font-size: 22px; color: #005f73; font-weight: bold; }
+        .artifact-card { border: 2px solid #0a9396; border-radius: 10px; padding: 20px; margin: 16px 0; background: #f0f8fa; }
+        .artifact-card h4 { color: #005f73; margin-bottom: 10px; font-size: 18px; }
+        .artifact-card .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+        .artifact-card .feature { background: white; padding: 10px 12px; border-radius: 6px; font-size: 14px; line-height: 1.6; }
+        .analogy { background: #fff8d5; border: 1px solid #f0c040; border-radius: 8px; padding: 16px; margin: 16px 0; }
+        .analogy h4 { color: #856404; margin-bottom: 8px; }
+        .task-box { background: #d4edda; border: 2px solid #28a745; border-radius: 10px; padding: 20px; margin: 20px 0; }
+        .task-box h4 { color: #155724; margin-bottom: 10px; }
+        .task-list { list-style: none; }
+        .task-list li { padding: 8px 0 8px 26px; position: relative; }
+        .task-list li:before { content: "✅"; position: absolute; left: 0; }
+        .img-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 18px 0; }
+        .img-grid figure { margin: 0; }
+        .img-grid img { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+        .img-grid figcaption { font-size: 12px; color: #6c757d; margin-top: 6px; text-align: center; }
+        .diagram { background: #f0f8fa; border: 2px solid #0a9396; border-radius: 10px; padding: 20px; margin: 16px 0; text-align: center; }
+        .diagram svg { max-width: 100%; height: auto; }
+        .comparison-table { width: 100%; border-collapse: collapse; margin: 20px 0; background: white; font-size: 14px; }
+        .comparison-table th { background: #005f73; color: white; padding: 12px; text-align: left; }
+        .comparison-table td { padding: 12px; border-bottom: 1px solid #eee; vertical-align: top; }
+        .comparison-table tr:nth-child(even) { background: #f0f8fa; }
+        .cold-fact { background: linear-gradient(135deg, #fff8dc 0%, #f2e8d5 100%); border-left: 5px solid #0a9396; border-radius: 6px; padding: 14px 18px; margin: 14px 0; }
+        .cold-fact strong { color: #005f73; }
+        .parent-tip { background: linear-gradient(135deg, #e7f3ff 0%, #d0e4ff 100%); border: 2px solid #4a90e2; border-radius: 8px; padding: 18px; margin: 18px 0; }
+        .parent-tip h4 { color: #2c5aa0; margin-bottom: 10px; }
+        .parent-tip .speech { background: white; border-radius: 6px; padding: 12px; margin: 10px 0; font-size: 14px; line-height: 1.8; color: #333; }
+        .parent-tip .speech::before { content: "💬 "; color: #4a90e2; }
+        .onsite-list { background: #fef3e0; border: 2px solid #f4a261; border-radius: 8px; padding: 16px 18px; margin: 16px 0; }
+        .onsite-list h4 { color: #b5651d; margin-bottom: 10px; }
+        .onsite-list ul { list-style: none; padding-left: 0; }
+        .onsite-list li { padding: 6px 0 6px 26px; position: relative; font-size: 14px; }
+        .onsite-list li:before { content: "🔍"; position: absolute; left: 0; }
+        .nav-links { display: flex; justify-content: space-between; margin: 30px 0; flex-wrap: wrap; gap: 10px; }
+        .nav-links a { background: #005f73; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 14px; }
+        h3.sub { color: #005f73; margin: 22px 0 14px 0; font-size: 18px; border-bottom: 2px solid #b5dde5; padding-bottom: 6px; }
+        @media (max-width: 768px) {
+            .header h1 { font-size: 24px; }
+            .layer-num { width: 44px; height: 44px; font-size: 18px; }
+            .layer-title { font-size: 18px; }
+        }
+    
+/* ===== PDF 打印分页保护（自动注入） ===== */
+@media print, screen {
+  .layer, .artifact-card, .cold-fact, .parent-tip, .analogy,
+  .task-box, .onsite-list, .diagram, .ship-structure,
+  .img-grid figure, .comparison-table, .warning, .notice,
+  .image-placeholder, .timeline-item, .card, .intro,
+  figure {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  h1, h2, h3, h3.sub, h4, .layer-title, .layer-header {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+  table, tr, thead, tbody { page-break-inside: avoid !important; break-inside: avoid !important; }
+  img { page-break-inside: avoid !important; break-inside: avoid !important; max-width: 100% !important; }
+  .page {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+  .page:last-child { page-break-after: avoid !important; break-after: avoid !important; }
+}
+/* ===== /PDF 打印分页保护 ===== */
+</style>
+</head>
+<body>
+    <div class="header">
+        <h1>🌊 吉兆湾 · 海浪侵蚀 · 知识树</h1>
+        <p>看懂海浪怎么"雕刻"海岸 · 看懂沙滩的一粒沙从哪来 · v2 深度升级版</p>
+    </div>
+    <div class="container">
+        <div class="intro">
+            <h2>🎯 这份知识树能帮你什么？</h2>
+            <p>✅ <strong>海浪 101</strong>：海浪从哪来？为什么到岸会"拍"？</p>
+            <p>✅ <strong>五大侵蚀地貌</strong>：海蚀崖、海蚀洞、海蚀柱、海蚀平台、海蚀拱桥</p>
+            <p>✅ <strong>沙滩解码</strong>：为什么吉兆湾的沙呈金黄色？沙子从哪里来？</p>
+            <p>✅ <strong>潮汐常识</strong>：潮汐怎么来的？和月亮有什么关系？</p>
+            <p>✅ <strong>安全玩水</strong>：离岸流识别、游泳安全</p>
+        </div>
+        
+        <!-- 1 身份卡 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">1</div><div class="layer-title">🏖️ 吉兆湾身份卡</div></div>
+            <div class="artifact-card">
+                <div class="features">
+                    <div class="feature"><strong>位置</strong>：广东阳西县沙扒镇</div>
+                    <div class="feature"><strong>海岸长</strong>：约 6 公里连绵沙滩</div>
+                    <div class="feature"><strong>沙质</strong>：金黄色细沙，含少量贝壳碎片</div>
+                    <div class="feature"><strong>海水</strong>：平均水温 22°C，夏秋高达 28°C</div>
+                    <div class="feature"><strong>主打</strong>：银滩戏水 + 月亮湾 + 海蚀崖</div>
+                    <div class="feature"><strong>周边</strong>：月亮湾、青洲岛、沙扒渔村</div>
+                </div>
+            </div>
+            <div class="img-grid">
+                <figure>
+                    <img src="images/吉兆湾/jizhaowan_beach.jpg" alt="吉兆湾海滩">
+                    <figcaption>吉兆湾沙滩全景</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/吉兆湾/jizhaowan_coast_1.jpg" alt="海岸">
+                    <figcaption>海岸海浪</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/吉兆湾/jizhaowan_rocks.jpg" alt="海边岩石">
+                    <figcaption>海蚀岩石</figcaption>
+                </figure>
+            </div>
+        </div>
+        
+        <!-- 2 海浪 101 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">2</div><div class="layer-title">🌊 海浪从哪来？</div></div>
+            <div class="artifact-card">
+                <h4>海浪的三个来源</h4>
+                <div class="features">
+                    <div class="feature"><strong>① 风浪</strong>：风吹水面产生的波浪 —— 95% 常见海浪来自这</div>
+                    <div class="feature"><strong>② 涌浪</strong>：风浪走出风区后继续跑的"长途版"</div>
+                    <div class="feature"><strong>③ 海啸</strong>：海底地震 / 火山 / 滑坡引起的极端长波</div>
+                </div>
+            </div>
+            <div class="analogy">
+                <h4>💭 类比：摇床单</h4>
+                <p>🔹 风对海面吹 = 手对床单摇</p>
+                <p>🔹 吹得越久 / 越猛，浪越大</p>
+                <p>🔹 吹过的"风区"越长，浪越大（叫"风区长度"）</p>
+            </div>
+            <div class="artifact-card">
+                <h4>为什么浪到岸会"拍"？</h4>
+                <p>深海里浪是上下起伏的圆周运动。到近岸变浅后，下半部分被海底摩擦减速，上半部分还在往前冲——就"翻过头"变成白浪花，这就是"<strong>波浪破碎</strong>"。</p>
+            </div>
+            <div class="cold-fact">
+                <strong>🧊 冷知识</strong>：一个普通的 1 米高海浪，到达岸边时带着<strong>每平方米约 200-400 公斤</strong>的冲击力。一次大浪拍岸，相当于一台冰箱砸到海崖上。
+            </div>
+        </div>
+        
+        <!-- 3 五大侵蚀地貌 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">3</div><div class="layer-title">🗿 五大海蚀地貌：浪是怎么"雕刻"海岸的</div></div>
+            <div class="diagram">
+                <svg viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="0" y="0" width="680" height="120" fill="#bde0ef"/>
+                    <rect x="0" y="120" width="680" height="140" fill="#9fb7aa"/>
+                    <!-- 海蚀崖 -->
+                    <polygon points="60,50 60,180 140,180 140,80 120,70 110,60 90,55" fill="#7b5c3a"/>
+                    <text x="40" y="210" font-size="12" fill="#333" font-weight="bold">① 海蚀崖</text>
+                    <!-- 海蚀洞 -->
+                    <polygon points="200,50 200,180 300,180 300,80 280,60 260,55 240,60 220,50" fill="#7b5c3a"/>
+                    <ellipse cx="245" cy="150" rx="25" ry="15" fill="#bde0ef"/>
+                    <text x="200" y="210" font-size="12" fill="#333" font-weight="bold">② 海蚀洞</text>
+                    <!-- 海蚀拱桥 -->
+                    <path d="M370 80 L370 180 L430 180 L430 140 Q440 120 460 140 L460 180 L500 180 L500 80 L495 70 L475 60 L430 58 L400 60 L385 70 Z" fill="#7b5c3a"/>
+                    <text x="380" y="210" font-size="12" fill="#333" font-weight="bold">③ 海蚀拱桥</text>
+                    <!-- 海蚀柱 -->
+                    <rect x="560" y="140" width="20" height="40" fill="#7b5c3a"/>
+                    <polygon points="555,140 555,135 580,130 585,140" fill="#7b5c3a"/>
+                    <text x="550" y="210" font-size="12" fill="#333" font-weight="bold">④ 海蚀柱</text>
+                    <!-- 海蚀平台 -->
+                    <rect x="0" y="180" width="680" height="6" fill="#5a4427" opacity="0.7"/>
+                    <text x="540" y="230" font-size="12" fill="#333" font-weight="bold">⑤ 海蚀平台（贴海面 / 略高）</text>
+                    <!-- 波浪 -->
+                    <path d="M0 100 Q20 90 40 100 T80 100 T120 100 T160 100 T200 100 T240 100 T280 100 T320 100 T360 100 T400 100 T440 100 T480 100 T520 100 T560 100 T600 100 T640 100 T680 100" stroke="#3b82a6" stroke-width="2" fill="none"/>
+                </svg>
+                <p style="font-size: 12px; color: #6c757d;">海蚀地貌演化：崖 → 洞 → 拱 → 柱（是一个"老化"过程）</p>
+            </div>
+            <div class="artifact-card">
+                <h4>① 海蚀崖</h4>
+                <p>陡直的岩壁，高度从几米到几十米。海浪直接拍打岩石底部，上面的岩体失去支撑掉落，崖面一点点后退。</p>
+            </div>
+            <div class="artifact-card">
+                <h4>② 海蚀洞</h4>
+                <p>岩石中较软的部分先被掏空，形成洞。继续掏下去可能贯穿到另一面。</p>
+            </div>
+            <div class="artifact-card">
+                <h4>③ 海蚀拱桥</h4>
+                <p>当两个方向的海蚀洞"打通"，或者海岸岬角被两面同时掏空，就形成一座<strong>天然石拱桥</strong>。</p>
+            </div>
+            <div class="artifact-card">
+                <h4>④ 海蚀柱</h4>
+                <p>拱桥顶部塌掉，剩下中间孤零零一根——就是海蚀柱。(澳大利亚"十二使徒岩"就是经典例子)</p>
+            </div>
+            <div class="artifact-card">
+                <h4>⑤ 海蚀平台</h4>
+                <p>海蚀崖不断后退，留下的岩石平面。退潮时露出，涨潮时被淹没。</p>
+            </div>
+            <div class="cold-fact">
+                <strong>🧊 冷知识 · 演化顺序</strong>：海蚀地貌的"<strong>生命周期</strong>"是：崖 → 洞 → 拱桥 → 柱 → 最后连柱都被打倒成平台。你在同一段海岸能看到的地貌组合，其实是时间给你上的一堂"侵蚀课"。
+            </div>
+        </div>
+        
+        <!-- 4 沙从哪来 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">4</div><div class="layer-title">🏝️ 沙从哪来？为什么吉兆湾的沙是金黄的</div></div>
+            <div class="artifact-card">
+                <h4>沙的三个来源</h4>
+                <div class="features">
+                    <div class="feature"><strong>① 陆源碎屑</strong>：河流把山上的岩石磨成沙，冲到海里——占大头</div>
+                    <div class="feature"><strong>② 海源碎屑</strong>：海蚀地貌被浪磨碎 → 成沙</div>
+                    <div class="feature"><strong>③ 生物碎屑</strong>：贝壳、珊瑚被磨碎的白沙</div>
+                </div>
+            </div>
+            <div class="artifact-card">
+                <h4>沙的颜色密码</h4>
+                <div class="features">
+                    <div class="feature"><strong>白色</strong>：贝壳 / 珊瑚砂（热带岛屿）</div>
+                    <div class="feature"><strong>金黄</strong>：石英 + 少量长石 + 少量云母（大多数中国东南沙滩 → 吉兆湾就是这种）</div>
+                    <div class="feature"><strong>黑色</strong>：火山玄武岩粉末（海南三亚某段、夏威夷）</div>
+                    <div class="feature"><strong>粉红</strong>：红珊瑚 + 有孔虫壳（巴哈马某些沙滩）</div>
+                </div>
+            </div>
+            <div class="cold-fact">
+                <strong>🧊 冷知识</strong>：吉兆湾的沙含<strong>石英</strong>较高，抓一把沙在阳光下会有细细的亮光——那就是石英反光。用磁铁靠近沙堆，能吸起极少量<strong>磁铁矿</strong>（黑色小颗粒）。
+            </div>
+        </div>
+        
+        <!-- 5 潮汐 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">5</div><div class="layer-title">🌙 潮汐：月亮和太阳的引力游戏</div></div>
+            <div class="artifact-card">
+                <h4>潮汐是怎么来的</h4>
+                <p><strong>月亮的引力</strong>把海水"拉"向自己，那一面形成"<strong>高潮</strong>"。地球自转一圈 24 小时，海水每天会出现两次高潮两次低潮。<strong>太阳的引力</strong>也在参与，但只有月亮的 46%。</p>
+            </div>
+            <div class="artifact-card">
+                <h4>大潮 / 小潮</h4>
+                <div class="features">
+                    <div class="feature"><strong>朔望（农历初一 / 十五）</strong>：太阳 + 月亮"齐心协力"→ 大潮</div>
+                    <div class="feature"><strong>上弦月 / 下弦月（农历初七 / 廿二）</strong>：太阳 / 月亮"互相拖后腿"→ 小潮</div>
+                </div>
+            </div>
+            <div class="analogy">
+                <h4>💭 类比：两个人拔河</h4>
+                <p>🔹 太阳 vs 月亮都在"拔" 地球上的海水</p>
+                <p>🔹 朔望：两人同向拉（水被拉得高）</p>
+                <p>🔹 上下弦：两人垂直方向拉（水被拉得不明显）</p>
+            </div>
+        </div>
+        
+        <!-- 6 粤西海岸地貌 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">6</div><div class="layer-title">🗺️ 粤西海岸地貌：从湛江到阳江</div></div>
+            <div class="artifact-card">
+                <h4>地貌类型分布</h4>
+                <div class="features">
+                    <div class="feature"><strong>湛江段</strong>：以海积地貌为主（沙滩、沙坝、潟湖），海蚀较弱</div>
+                    <div class="feature"><strong>阳江段</strong>：海积与海蚀交替（吉兆湾、海陵岛、闸坡）</div>
+                    <div class="feature"><strong>粤东段（对比）</strong>：海蚀为主，惠东、深圳大鹏半岛多海蚀崖</div>
+                </div>
+            </div>
+            <div class="cold-fact">
+                <strong>🧊 冷知识 · "南海 I 线" / "粤西黄金岸线"</strong>：粤西海岸从湛江硇洲岛到阳江海陵岛一线，沙滩资源极丰富，被誉为"粤西黄金岸线"。吉兆湾是其中的代表之一，和海陵岛十里银滩在风格上接近、但规模不同。
+            </div>
+        </div>
+        
+        <!-- 7 安全玩水 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">7</div><div class="layer-title">⚠️ 海边安全知识（孩子必知）</div></div>
+            <div class="artifact-card">
+                <h4>离岸流识别（每年溺水头号元凶）</h4>
+                <div class="features">
+                    <div class="feature"><strong>特征</strong>：一条狭窄、水色浑浊、没有浪花的"水道"从岸边直冲大海</div>
+                    <div class="feature"><strong>危险</strong>：流速可达每秒 2 米，大人也游不回来</div>
+                    <div class="feature"><strong>避开</strong>：看到"浪花不一致"的条状海水就远离</div>
+                    <div class="feature"><strong>应对</strong>：如果卷进去，<strong>不要正面游回岸</strong>，顺着离岸流方向或平行游出来</div>
+                </div>
+            </div>
+            <div class="artifact-card">
+                <h4>其他安全要点</h4>
+                <div class="features">
+                    <div class="feature">✅ 游泳圈不是救生衣，救生衣才是救生衣</div>
+                    <div class="feature">✅ 儿童永远在家长视线内</div>
+                    <div class="feature">✅ 涨潮期间不要在海蚀崖下停留（掉石头）</div>
+                    <div class="feature">✅ 雷雨天立刻离开沙滩</div>
+                    <div class="feature">✅ 水母季节（6-8月）穿脚套 / 不贴水趴</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 8 现场 + 任务 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">8</div><div class="layer-title">📍 现场观察清单 + 研学任务</div></div>
+            <div class="onsite-list">
+                <h4>📍 现场"五种地貌"找一找</h4>
+                <ul>
+                    <li>找到一段海蚀崖：高 / 陡 / 底部被掏</li>
+                    <li>找到一个海蚀洞（不要进入洞内）</li>
+                    <li>找到一根海蚀柱：孤零零立在水里</li>
+                    <li>退潮时找海蚀平台</li>
+                    <li>观察沙子颜色、粗细，对比不同位置</li>
+                </ul>
+            </div>
+            <div class="task-box">
+                <h4>🏛️ 出发前</h4>
+                <ul class="task-list">
+                    <li>查当天潮汐时间</li>
+                    <li>带：小铲子、放大镜、小瓶子、手机、旧鞋</li>
+                </ul>
+            </div>
+            <div class="task-box">
+                <h4>👀 现场</h4>
+                <ul class="task-list">
+                    <li>取一小瓶沙带回家（标注地点）</li>
+                    <li>找 3 种不同颜色的贝壳</li>
+                    <li>录 30 秒海浪声</li>
+                    <li>画一张"吉兆湾五大地貌位置图"</li>
+                </ul>
+            </div>
+            <div class="task-box">
+                <h4>🏠 回家后</h4>
+                <ul class="task-list">
+                    <li>放大镜看沙子成分，画出单粒沙的形状</li>
+                    <li>用磁铁测沙里有没有磁铁矿</li>
+                    <li>写一个"海浪自传"小故事</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 9 冷知识 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">9</div><div class="layer-title">🧊 10 个冷知识</div></div>
+            <div class="cold-fact">1. "<strong>黄金海岸</strong>"这个词原本指澳大利亚一段金黄沙滩，现在世界上很多类似沙滩都被叫"黄金海岸"。</div>
+            <div class="cold-fact">2. 全球最长的沙滩是孟加拉国的 <strong>Cox's Bazar</strong>（约 120 公里），吉兆湾的 6 公里在亚洲已算相当长。</div>
+            <div class="cold-fact">3. 沙滩会<strong>"唱歌"</strong>——某些干燥石英含量高的沙滩被踩过或风吹过会发出声音（鸣沙），如中国宁夏沙坡头。</div>
+            <div class="cold-fact">4. 海浪冲刷的<strong>"圆石"</strong>是一代代被海浪翻滚磨出来的。一块拳头大的圆石可能已经滚了几万年。</div>
+            <div class="cold-fact">5. 沙滩的"<strong>沙纹</strong>"（那些像鱼骨的细纹）是退潮时水流留下的记录，每条沙纹都是一小段水文史。</div>
+            <div class="cold-fact">6. 海浪看似单调，但它包含<strong>至少 4 种波长不同</strong>的频率，科学家用声学传感器可以分辨出来。</div>
+            <div class="cold-fact">7. 沙滩上"白泡沫"是<strong>浮游生物 + 有机物 + 气泡</strong>的混合物，不是污染——但数量异常时要警惕。</div>
+            <div class="cold-fact">8. 一只成年海龟靠沙滩温度<strong>决定蛋的性别</strong>：沙温高生雌海龟，沙温低生雄海龟。沙滩温度变化直接影响海龟种群。</div>
+            <div class="cold-fact">9. 海岸每年都在<strong>"移动"</strong>——受潮流、风、人为干预影响，有些沙滩每年后退几米，有些前进几米。</div>
+            <div class="cold-fact">10. "<strong>海岸线</strong>"其实是永恒变化的概念——你的脚印在高潮来临前就已经在"历史"里了。</div>
+        </div>
+        
+        <div class="nav-links">
+            <a href="知识树索引页.html">← 返回索引页</a>
+            <a href="金沙湾_斜拉桥原理_知识树.html">上一站：金沙湾</a>
+            <a href="十里银滩_海岛形成_知识树.html">下一站：十里银滩 →</a>
+        </div>
+    </div>
+</body>
+</html>

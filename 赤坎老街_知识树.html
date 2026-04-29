@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>赤坎老街 · 知识树 v2（资料版，此次不访）</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #f7efe4; color: #333; line-height: 1.7; }
+        .header { background: linear-gradient(135deg, #7b3f00 0%, #b87333 100%); color: white; padding: 36px 20px; text-align: center; }
+        .header h1 { font-size: 30px; margin-bottom: 10px; }
+        .header .badge { display: inline-block; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.5); padding: 4px 12px; border-radius: 20px; font-size: 12px; margin-top: 10px; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .intro { background: white; border-radius: 12px; padding: 25px; margin-bottom: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .intro h2 { color: #7b3f00; margin-bottom: 15px; font-size: 22px; }
+        .layer { background: white; border-radius: 12px; padding: 28px; margin-bottom: 26px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .layer-header { display: flex; align-items: center; margin-bottom: 20px; }
+        .layer-num { background: #7b3f00; color: white; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: bold; margin-right: 16px; flex-shrink: 0; }
+        .layer-title { font-size: 22px; color: #7b3f00; font-weight: bold; }
+        .artifact-card { border: 2px solid #b87333; border-radius: 10px; padding: 20px; margin: 16px 0; background: #fdf5e9; }
+        .artifact-card h4 { color: #7b3f00; margin-bottom: 10px; font-size: 18px; }
+        .artifact-card .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+        .artifact-card .feature { background: white; padding: 10px 12px; border-radius: 6px; font-size: 14px; line-height: 1.6; }
+        .img-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 18px 0; }
+        .img-grid figure { margin: 0; }
+        .img-grid img { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+        .img-grid figcaption { font-size: 12px; color: #6c757d; margin-top: 6px; text-align: center; }
+        .cold-fact { background: linear-gradient(135deg, #fff8dc 0%, #f2e8d5 100%); border-left: 5px solid #b87333; border-radius: 6px; padding: 14px 18px; margin: 14px 0; }
+        .cold-fact strong { color: #7b3f00; }
+        .notice { background: #fff3cd; border: 2px solid #ffc107; border-radius: 8px; padding: 18px; margin: 18px 0; }
+        .notice strong { color: #856404; }
+        .nav-links { display: flex; justify-content: space-between; margin: 30px 0; flex-wrap: wrap; gap: 10px; }
+        .nav-links a { background: #7b3f00; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 14px; }
+        h3.sub { color: #7b3f00; margin: 22px 0 14px 0; font-size: 18px; border-bottom: 2px solid #e8d6bc; padding-bottom: 6px; }
+        @media (max-width: 768px) {
+            .header h1 { font-size: 24px; }
+            .layer-num { width: 44px; height: 44px; font-size: 18px; }
+            .layer-title { font-size: 18px; }
+        }
+    
+/* ===== PDF 打印分页保护（自动注入） ===== */
+@media print, screen {
+  .layer, .artifact-card, .cold-fact, .parent-tip, .analogy,
+  .task-box, .onsite-list, .diagram, .ship-structure,
+  .img-grid figure, .comparison-table, .warning, .notice,
+  .image-placeholder, .timeline-item, .card, .intro,
+  figure {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  h1, h2, h3, h3.sub, h4, .layer-title, .layer-header {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+  table, tr, thead, tbody { page-break-inside: avoid !important; break-inside: avoid !important; }
+  img { page-break-inside: avoid !important; break-inside: avoid !important; max-width: 100% !important; }
+  .page {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+  .page:last-child { page-break-after: avoid !important; break-after: avoid !important; }
+}
+/* ===== /PDF 打印分页保护 ===== */
+</style>
+</head>
+<body>
+    <div class="header">
+        <h1>🏘️ 赤坎老街 · 知识树</h1>
+        <p>开平侨乡的骑楼时光机 · 侨汇与电影工厂</p>
+        <span class="badge">📋 本次行程不访 · 保留为资料页</span>
+    </div>
+    <div class="container">
+        <div class="intro">
+            <h2>📌 为什么是资料页？</h2>
+            <p>经过权衡时间和节奏，本次粤西五一自驾<strong>不专门去赤坎老街</strong>。但作为粤西地区一个独特的文化切面，保留这份资料页——未来再访或阅读兴趣都可用。</p>
+        </div>
+        
+        <div class="notice">
+            <strong>⚠️ 路线说明</strong>：本次行程从海陵岛直接返深，不再绕行开平。此页作为背景知识储备。如果下次行程想专门去开平、江门碉楼群，可以把赤坎老街作为一个主点位。
+        </div>
+        
+        <!-- 1 身份卡 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">1</div><div class="layer-title">🏘️ 赤坎老街身份卡</div></div>
+            <div class="artifact-card">
+                <div class="features">
+                    <div class="feature"><strong>位置</strong>：广东江门开平市赤坎镇</div>
+                    <div class="feature"><strong>建成年代</strong>：1920-1930 年代为主</div>
+                    <div class="feature"><strong>长度</strong>：约 3 公里骑楼街市</div>
+                    <div class="feature"><strong>核心建筑</strong>：600 余栋骑楼</div>
+                    <div class="feature"><strong>历史地位</strong>：华侨归国投资建造的代表性商业街区</div>
+                    <div class="feature"><strong>现状</strong>：2017 年后重新整修，2023 年起以"开平赤坎华侨古镇"重新对外</div>
+                </div>
+            </div>
+            <div class="img-grid">
+                <figure>
+                    <img src="images/赤坎老街/chikan_qilou_moon.jpg" alt="赤坎骑楼">
+                    <figcaption>赤坎骑楼 · 月下夜景</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/赤坎老街/chikan_old_town.jpg" alt="赤坎老街">
+                    <figcaption>赤坎老街 · 骑楼街景</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/赤坎老街/chikan_europe_street.jpg" alt="欧陆风街">
+                    <figcaption>欧陆风骑楼墙面</figcaption>
+                </figure>
+            </div>
+        </div>
+        
+        <!-- 2 骑楼建筑 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">2</div><div class="layer-title">🏛️ 骑楼建筑：中西合璧的"海上建筑语言"</div></div>
+            <div class="artifact-card">
+                <h4>骑楼是什么</h4>
+                <p>骑楼是一种<strong>下面有走廊、上面有住宅 / 店面</strong>的街面建筑。底层柱子撑起二楼及以上，形成一条贯通的"走廊街"——即使下雨、烈日，行人也能自由穿行。</p>
+            </div>
+            <div class="artifact-card">
+                <h4>起源</h4>
+                <div class="features">
+                    <div class="feature"><strong>东南亚殖民地</strong>：最早来自 19 世纪英国殖民地新加坡、马来西亚的"shophouse"</div>
+                    <div class="feature"><strong>华南传入</strong>：19 世纪末 - 20 世纪初，华侨把这种形式带回广东、广西沿海</div>
+                    <div class="feature"><strong>分布</strong>：广州、汕头、北海、开平、湛江都有骑楼街区</div>
+                </div>
+            </div>
+            <div class="artifact-card">
+                <h4>赤坎骑楼的特色</h4>
+                <div class="features">
+                    <div class="feature"><strong>① 欧式门面</strong>：山花、罗马柱、拱券，很多华侨照片里"家乡的西方"</div>
+                    <div class="feature"><strong>② 岭南底色</strong>：青砖、灰瓦、木雕窗花</div>
+                    <div class="feature"><strong>③ 仿古雕塑</strong>：人物、花鸟、狮头、文字题刻</div>
+                    <div class="feature"><strong>④ 实用功能</strong>：底层走廊遮雨防晒，是岭南湿热气候的智慧答案</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 3 侨乡故事 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">3</div><div class="layer-title">✈️ 侨乡故事：赤坎从哪来钱？</div></div>
+            <div class="artifact-card">
+                <h4>开平：中国著名侨乡</h4>
+                <div class="features">
+                    <div class="feature"><strong>海外侨胞</strong>：约 <strong>75 万</strong>（本地人口 50 多万）</div>
+                    <div class="feature"><strong>主要移居地</strong>：美国、加拿大、古巴、新加坡、澳大利亚</div>
+                    <div class="feature"><strong>移民高峰</strong>：19 世纪中叶到 20 世纪早期</div>
+                    <div class="feature"><strong>原因</strong>：清末广东战乱、贫困；恰逢北美淘金热、修铁路需要劳工</div>
+                </div>
+            </div>
+            <div class="artifact-card">
+                <h4>侨汇如何变成了赤坎骑楼</h4>
+                <p>华侨在海外辛苦攒钱 → <strong>银信 / 侨汇</strong>寄回家乡 → 家人用钱买地、建楼、开店。赤坎老街的骑楼，大部分都是华侨出钱 + 家人建造的成果。</p>
+                <p>这也解释了为什么骑楼外观很"洋气"：华侨见过西方的楼，希望家乡的楼也有那种气派。</p>
+            </div>
+            <div class="cold-fact">
+                <strong>🧊 冷知识 · "银信"</strong>：开平华侨给家人寄钱时，还要附一封信——这种"钱信合一"的独特文化产物叫"<strong>银信</strong>"。2013 年侨批档案（含银信）被列入<strong>世界记忆遗产名录</strong>。
+            </div>
+        </div>
+        
+        <!-- 4 电影工厂 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">4</div><div class="layer-title">🎬 赤坎也是"电影工厂"</div></div>
+            <div class="artifact-card">
+                <p>赤坎老街原汁原味的骑楼群 + 完整的民国年代感，让它成为众多影视剧的取景地：</p>
+                <div class="features">
+                    <div class="feature">📽️ 周星驰《让子弹飞》</div>
+                    <div class="feature">📽️ 徐克《一代宗师》（部分）</div>
+                    <div class="feature">📽️ 姜文《邪不压正》</div>
+                    <div class="feature">📽️ 《十月围城》</div>
+                    <div class="feature">📽️ TVB 不少民国剧</div>
+                </div>
+                <p style="margin-top: 10px;">每一部电影都会临时"装扮"街道——洒水、挂旗、改店招，拍完再恢复。</p>
+            </div>
+        </div>
+        
+        <!-- 5 开平碉楼 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">5</div><div class="layer-title">🗼 延伸：开平碉楼（世界遗产）</div></div>
+            <div class="artifact-card">
+                <p>赤坎所在的开平市，还有一个更出名的世界级景点——<strong>开平碉楼</strong>：</p>
+                <div class="features">
+                    <div class="feature"><strong>数量</strong>：现存 1833 座</div>
+                    <div class="feature"><strong>年代</strong>：1910 - 1940 年代</div>
+                    <div class="feature"><strong>功能</strong>：集居住 + 防御 + 建筑炫耀为一体</div>
+                    <div class="feature"><strong>建筑风格</strong>：古希腊 / 罗马 / 伊斯兰 / 中国传统 混搭</div>
+                    <div class="feature"><strong>世界地位</strong>：2007 年<strong>列入 UNESCO 世界文化遗产</strong></div>
+                </div>
+                <p style="margin-top: 10px;">碉楼是华侨文化的"硬核"版本——不光要气派，还要能防贼防乱世，所以墙厚、窗小、顶有射击口。</p>
+            </div>
+        </div>
+        
+        <!-- 6 冷知识 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">6</div><div class="layer-title">🧊 赤坎 + 开平侨乡 8 个冷知识</div></div>
+            <div class="cold-fact">1. <strong>"赤坎"</strong>这个名字来自本地方言，"坎"指山坡 / 坡地，"赤坎"即红色的坡地——因土壤含铁量较高而得名。</div>
+            <div class="cold-fact">2. 赤坎骑楼多是<strong>3-4 层楼</strong>——这是华侨汇款能承担的规模。有钱的华侨直接建碉楼。</div>
+            <div class="cold-fact">3. <strong>"金山"</strong>是开平华侨对美国 / 加拿大的昵称（来自淘金热）。开平人去"金山"早期多做修铁路、开洗衣店、开餐馆。</div>
+            <div class="cold-fact">4. 开平话里的一些词汇<strong>影响了北美英语</strong>——比如"stir-fry"（炒）、"chop suey"（杂碎）等中餐词汇多通过开平 / 台山华侨传到西方。</div>
+            <div class="cold-fact">5. 赤坎镇上曾经有<strong>20 多家银号</strong>，专门处理侨汇业务——等于那个年代的"汇丰 + 支付宝"组合。</div>
+            <div class="cold-fact">6. 赤坎老街上还保留着<strong>"司徒氏图书馆""关族图书馆"</strong>——都是华侨集资为家族后代建的，说明侨汇不只是盖房子。</div>
+            <div class="cold-fact">7. 开平碉楼中最豪华的一座叫"<strong>瑞石楼</strong>"，9 层楼高、用青砖钢筋水泥建造，总造价相当于当时 <strong>3 万银元</strong>——约合今天几千万。</div>
+            <div class="cold-fact">8. 赤坎老街在 2017 年因安全等原因整体封闭整修，2023 年以"赤坎华侨古镇"重新开放——门票、节目、游览方式都与老版有差异。</div>
+        </div>
+        
+        <div class="nav-links">
+            <a href="知识树索引页.html">← 返回索引页</a>
+        </div>
+    </div>
+</body>
+</html>

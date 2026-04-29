@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>军事博览园 · 陆空装备区 - 粤西小小探险家</title>
+    <style>
+        * { margin:0; padding:0; box-sizing: border-box; }
+        body { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #f5f5f0; color: #333; line-height:1.7; }
+        .header { background: linear-gradient(135deg, #4a6741 0%, #6b8e23 100%); color: white; padding: 30px 20px; text-align: center; }
+        .header h1 { font-size: 28px; margin-bottom: 10px; }
+        .header p { font-size: 16px; opacity:0.9; }
+        .container { max-width: 1200px; margin:0 auto; padding: 20px; }
+        .intro { background: white; border-radius: 12px; padding: 25px; margin-bottom: 30px; box-shadow:0 2px 8px rgba(0,0,0,0.1); }
+        .intro h2 { color: #4a6741; margin-bottom: 15px; font-size: 22px; }
+        .intro p { margin-bottom: 10px; }
+        .layer { background: white; border-radius: 12px; padding: 25px; margin-bottom: 25px; box-shadow:0 2px 8px rgba(0,0,0,0.1); }
+        .layer-header { display: flex; align-items: center; margin-bottom: 20px; }
+        .layer-num { background: #4a6741; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; margin-right: 15px; flex-shrink:0; }
+        .layer-title { font-size: 22px; color: #4a6741; font-weight: bold; }
+        .equipment-card { border: 2px solid #4a6741; border-radius: 10px; padding: 20px; margin: 15px 0; background: #f8f9fa; }
+        .equipment-card h4 { color: #4a6741; margin-bottom: 10px; font-size: 18px; }
+        .equipment-card .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 10px; }
+        .equipment-card .feature { background: white; padding: 8px 12px; border-radius: 6px; font-size: 14px; }
+        .analogy { background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; padding: 15px; margin: 15px 0; }
+        .analogy h4 { color: #856404; margin-bottom: 8px; }
+        .task-box { background: #d4edda; border: 2px solid #28a745; border-radius: 10px; padding: 20px; margin: 20px 0; }
+        .task-box h4 { color: #155724; margin-bottom: 10px; }
+        .task-list { list-style: none; }
+        .task-list li { padding: 8px 0; padding-left: 25px; position: relative; }
+        .task-list li:before { content: "✅"; position: absolute; left:0; }
+        .img-responsive { max-width: 100%; height: auto; border-radius: 8px; box-shadow:0 2px 8px rgba(0,0,0,0.1); margin: 15px 0; }
+        .img-caption { font-size: 12px; color: #6c757d; margin-top: 8px; text-align: center; }
+        .timeline { position: relative; padding-left: 30px; margin: 20px 0; }
+        .timeline:before { content: ''; position: absolute; left: 10px; top:0; bottom:0; width: 2px; background: #4a6741; }
+        .timeline-item { position: relative; margin-bottom: 20px; }
+        .timeline-item:before { content: ''; position: absolute; left: -24px; top:5px; width: 12px; height: 12px; border-radius: 50%; background: #4a6741; border: 2px solid white; }
+        .timeline-year { font-weight: bold; color: #4a6741; }
+        .comparison-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        .comparison-table th { background: #4a6741; color: white; padding: 12px; text-align: left; }
+        .comparison-table td { padding: 12px; border-bottom: 1px solid #eee; }
+        .comparison-table tr:nth-child(even) { background: #f8f9fa; }
+        .nav-links { display: flex; justify-content: space-between; margin: 30px 0; }
+        .nav-links a { background: #4a6741; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; }
+        .nav-links a:hover { background: #3d5636; }
+        .spec-table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 14px; }
+        .spec-table th { background: #e8f5e9; color: #2e7d32; padding: 8px 12px; text-align: left; border: 1px solid #c8e6c9; }
+        .spec-table td { padding: 8px 12px; border: 1px solid #e0e0e0; }
+        .spec-table tr:nth-child(even) td { background: #fafafa; }
+        .story-box { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 15px; margin: 15px 0; border-radius:0 8px 8px 0; }
+        .story-box h5 { color: #1976d2; margin-bottom: 8px; }
+        .fun-facts { background: #fce4ec; border: 1px solid #f48fb1; border-radius: 8px; padding: 15px; margin: 15px 0; }
+        .fun-facts h5 { color: #c2185b; margin-bottom: 8px; }
+        .fun-facts ul { padding-left: 20px; }
+        .fun-facts li { margin: 5px 0; }
+        .visit-tips { background: #fff8e1; border: 2px solid #ff8f00; border-radius: 8px; padding: 15px; margin: 15px 0; }
+        .visit-tips h5 { color: #e65100; margin-bottom: 8px; }
+        @media (max-width: 768px) {
+            .header h1 { font-size: 24px; }
+            .layer-num { width: 40px; height: 40px; font-size: 16px; }
+            .layer-title { font-size: 18px; }
+        }
+    
+/* ===== PDF 打印分页保护（自动注入） ===== */
+@media print, screen {
+  .layer, .artifact-card, .cold-fact, .parent-tip, .analogy,
+  .task-box, .onsite-list, .diagram, .ship-structure,
+  .img-grid figure, .comparison-table, .warning, .notice,
+  .image-placeholder, .timeline-item, .card, .intro,
+  figure {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  h1, h2, h3, h3.sub, h4, .layer-title, .layer-header {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+  table, tr, thead, tbody { page-break-inside: avoid !important; break-inside: avoid !important; }
+  img { page-break-inside: avoid !important; break-inside: avoid !important; max-width: 100% !important; }
+  .page {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+  .page:last-child { page-break-after: avoid !important; break-after: avoid !important; }
+}
+/* ===== /PDF 打印分页保护 ===== */
+</style>
+</head>
+<body>
+    <div class="header">
+        <h1>🛩️ 军事博览园 · 陆空装备区</h1>
+        <p>24件退役装备 · 近距离观察 · 亲子军事科普</p>
+    </div>
+    
+    <div class="container">
+        <div class="intro">
+            <h2>🎯 本知识树能帮你什么？</h2>
+            <p>✅ <strong>认识装备</strong>：7架飞机、17辆坦克/战车/火炮，分别是什么？</p>
+            <p>✅ <strong>理解原理</strong>：飞机怎么飞？坦克怎么跑？用火柴/风筝就能懂！</p>
+            <p>✅ <strong>了解历史</strong>：中国陆军/空军怎么从"小米加步枪"走到"世界一流"？</p>
+            <p>✅ <strong>中外对比</strong>：中国装备 vs 美国/俄罗斯，谁更强？</p>
+            <p>✅ <strong>研学任务</strong>：带着任务参观，不白来！</p>
+            <p style="margin-top: 15px; padding: 10px; background: #e8f5e9; border-radius: 8px; font-size: 14px; color: #2e7d32;">📌 本知识树共8层，每层都可独立阅读。建议：参观前读一遍 → 现场对照观察 → 回家后复习总结</p>
+        </div>
+        
+        <!-- 第一层：园区身份卡 -->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">1</div>
+                <div class="layer-title">🏛️ 园区身份卡</div>
+            </div>
+            
+            <div class="equipment-card">
+                <h4>📋 基本信息</h4>
+                <div class="features">
+                    <div class="feature"><strong>全称</strong>：湛江军事文化博览园（陆空装备区）</div>
+                    <div class="feature"><strong>位置</strong>：湛江市坡头区奥体中心南侧</div>
+                    <div class="feature"><strong>规模</strong>：24件退役装备（7架飞机+17辆地面装备）</div>
+                    <div class="feature"><strong>开放时间</strong>：周二-周日 09:00-17:30</div>
+                    <div class="feature"><strong>周一</strong>：闭园检修（不要跑空！）</div>
+                    <div class="feature"><strong>门票</strong>：约60元/人（以现场为准）</div>
+                    <div class="feature"><strong>距南海宾馆</strong>：约10分钟车程（超近！）</div>
+                    <div class="feature"><strong>适合年龄</strong>：6岁以上（能听懂讲解）</div>
+                </div>
+            </div>
+            
+            <div class="equipment-card">
+                <h4>🛩️ 装备分类总览</h4>
+                <div class="features">
+                    <div class="feature"><strong>飞机类（7架）</strong>：轰-6、运-8、歼-8、歼-7、歼教-7、歼-6、初教-6</div>
+                    <div class="feature"><strong>坦克装甲类（6辆）</strong>：59式×2、62式×2、63A水陆坦克、63式装甲车</div>
+                    <div class="feature"><strong>火炮类（11门）</strong>：高射炮、加榴炮、加农炮、自行火炮等</div>
+                </div>
+                <p style="margin-top: 10px; color: #666; font-size: 14px;">注：部分装备数量根据公开资料整理，以现场实际展示为准。坦克铭牌"59式轻型"为历史标注，标准制式编号为62式轻型坦克。</p>
+            </div>
+
+            <div class="story-box">
+                <h5>📖 园区小故事</h5>
+                <p>湛江军博园是<strong>广东省首个军事主题公园</strong>，所有装备都是<strong>真家伙</strong>——它们曾在解放军部队里服役，完成使命后才退役到这里，继续发挥国防教育的余热。想一想：这些装备可能参加过演习、守护过蓝天，现在安静地停在这里，等你去发现它们的故事！</p>
+            </div>
+        </div>
+        
+        <!-- 第二层：飞行/坦克/火炮原理适龄版 -->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">2</div>
+                <div class="layer-title">🎭 飞行/坦克/火炮原理适龄版</div>
+            </div>
+            
+            <p style="margin-bottom: 15px;">军事装备看起来复杂，其实原理很简单！用生活中的东西就能懂：</p>
+            
+            <div class="analogy">
+                <h4>💨 类比1：吹纸条（飞机升力原理）</h4>
+                <p>你有没有吹过纸条？<strong>纸条会往上飘</strong>——</p>
+                <p>🔹 飞机翅膀（机翼）就是这个原理：<strong>上面弯、下面平</strong>，气流流过时产生升力</p>
+                <p>🔹 速度越快，升力越大——所以飞机要<strong>加速跑</strong>才能起飞！</p>
+                <p>🔹 适龄解读：<strong>机翼 = 会飞的纸条</strong>！</p>
+                <p style="margin-top: 8px; font-size: 14px; color: #666;">🧪 <strong>回家实验</strong>：撕一条5cm长的纸条，水平拿着，对着纸条上表面吹气——纸条会飘起来！这就是机翼升力的秘密。</p>
+            </div>
+            
+            <div class="analogy">
+                <h4>🚜 类比2：拖拉机（坦克履带原理）</h4>
+                <p>坦克用<strong>履带</strong>走路，就像拖拉机——</p>
+                <p>🔹 履带把重量<strong>分散</strong>到很大面积上，所以不会陷进泥里</p>
+                <p>🔹 就像你穿雪地鞋不会陷进雪里，但穿皮鞋就会</p>
+                <p>🔹 适龄解读：<strong>履带 = 坦克的雪地鞋</strong>！</p>
+                <p style="margin-top: 8px; font-size: 14px; color: #666;">🧪 <strong>回家实验</strong>：找两块积木，一块直接放软泥上（会陷进去），一块下面垫一张大卡片再放（不会陷）。坦克履带就是这个道理！</p>
+            </div>
+            
+            <div class="analogy">
+                <h4>🏹 类比3：弹弓（火炮发射原理）</h4>
+                <p>火炮发射就像<strong>用弹弓射石子</strong>——</p>
+                <p>🔹 弹弓皮筋 = <strong>火炮的炮管+发射药</strong>（提供动力）</p>
+                <p>🔹 石子 = <strong>炮弹</strong>（被射出去的东西）</p>
+                <p>🔹 拉得越开 = <strong>射程越远</strong>（火炮的"拉弓"就是调整仰角）</p>
+                <p>🔹 适龄解读：<strong>火炮 = 超大号弹弓</strong>！</p>
+                <p style="margin-top: 8px; font-size: 14px; color: #666;">🧪 <strong>回家实验</strong>：用弹弓射石子，分别用小力拉（小角度）和大力拉（大角度），看哪个射得远？（注意安全，在空旷地方玩！）</p>
+            </div>
+
+            <div class="analogy">
+                <h4>🌊 类比4：游泳（水陆坦克原理）</h4>
+                <p>63A水陆坦克能在水里开，就像——</p>
+                <p>🔹 它的车身是<strong>密封的</strong>，像一只大水鞋（不会进水）</p>
+                <p>🔹 履带后面有<strong>划水片</strong>，像游泳时用手划水</p>
+                <p>🔹 适龄解读：<strong>水陆坦克 = 会游泳的汽车</strong>！</p>
+            </div>
+            
+            <div class="task-box">
+                <h4>📋 第二层研学任务</h4>
+                <ul class="task-list">
+                    <li>吹纸条实验：用嘴吹水平拿着的纸条，纸条会往上飘吗？为什么？</li>
+                    <li>画一画：飞机机翼上面的气流怎么流？用箭头表示</li>
+                    <li>想一想：坦克为什么要装履带？如果装轮子会怎么样？</li>
+                    <li>弹弓实验：用弹弓射石子（注意安全），比较不同角度的射程</li>
+                    <li>观察任务：军博园里有没有"会游泳"的坦克？它长什么样？</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 第三层：中国陆空装备发展简史 -->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">3</div>
+                <div class="layer-title">📜 中国陆空装备发展简史</div>
+            </div>
+            
+            <h3 style="color: #4a6741; margin: 20px 0 15px 0;">📜 发展三阶段</h3>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">1949-1960年代：引进仿制阶段（"师傅带徒弟"）</div>
+                    <p>✅ 空军：从苏联引进米格-15，仿制出<strong>歼-5</strong>（中国第一架自制喷气战机）</p>
+                    <p>✅ 陆军：从苏联引进T-54A坦克，仿制出<strong>59式坦克</strong>（中国坦克"老将"）</p>
+                    <p>✅ 特点：先学会造别人的，再想自己的——就像你先临摹别人的画，再画自己的！</p>
+                    <p>✅ 背景：新中国刚成立，工业基础薄弱，需要"师傅"带上路</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1970-1990年代：自主研制阶段（"自己吃饭"）</div>
+                    <p>✅ 空军：<strong>歼-8</strong>（高空高速战斗机）、<strong>运-8</strong>（中型运输机）</p>
+                    <p>✅ 陆军：<strong>62式轻型坦克</strong>（适合南方水网）、<strong>83式自行火炮</strong></p>
+                    <p>✅ 特点：不再依赖苏联，能自己设计生产——就像你学会了自己做菜，不用总去饭店！</p>
+                    <p>✅ 背景：国际关系变化，必须走自主创新道路</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2000年代至今：创新发展阶段 🚀（"世界一流"）</div>
+                    <p>✅ 空军：<strong>歼-20</strong>（隐形战机）、<strong>运-20</strong>（大型运输机）、轰-6K（远程轰炸机）</p>
+                    <p>✅ 陆军：<strong>99A主战坦克</strong>（世界顶尖）、<strong>04A步兵战车</strong></p>
+                    <p>✅ 特点：有些领域已经超过俄罗斯，接近美国——就像你从"跟跑"变成了"并跑"甚至"领跑"！</p>
+                    <p>✅ 背景：经济实力增强，科技投入加大，军工产业腾飞</p>
+                </div>
+            </div>
+            
+            <div class="story-box">
+                <h5>📖 为什么中国能发展这么快？</h5>
+                <p>中国从"一无所有"到"世界一流"，只用了<strong>70多年</strong>。原因有很多：</p>
+                <p>① <strong>人多力量大</strong>：工程师、工人、科学家一起努力</p>
+                <p>② <strong>钱够用了</strong>：经济发展了，能投更多钱搞研发</p>
+                <p>③ <strong>不怕困难</strong>：被技术封锁？那就自己搞！（比如歼-20的发动机）</p>
+                <p>④ <strong>年轻人给力</strong>：现在很多军工科学家都是"80后""90后"！</p>
+            </div>
+            
+            <div class="task-box">
+                <h4>📋 第三层研学任务</h4>
+                <ul class="task-list">
+                    <li>画一画：中国装备发展的"三阶段"时间线</li>
+                    <li>比一比：59式坦克（1950年代）和99A坦克（现在）有什么区别？</li>
+                    <li>想一想：为什么中国能这么快从"引进"走到"世界一流"？</li>
+                    <li>查一查：歼-20是什么时候首飞的？（答案：2011年1月11日）</li>
+                    <li>写一写：假如你是军工科学家，你想造一辆什么样的坦克？</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 第四层：飞机类深度下钻（7架）-->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">4</div>
+                <div class="layer-title">🛩️ 飞机类深度下钻（7架）</div>
+            </div>
+            
+            <p style="margin-bottom: 15px;">军事博览园有<strong>7架飞机</strong>！我们一架一架来深入认识：</p>
+            
+            <!-- 4.1 轰-6轰炸机 -->
+            <div class="equipment-card">
+                <img src="images/【战术之旅01】 湛江军博园 旅游图＋兵器谱_7_战术拍档_来自小红书网页版.jpg" alt="轰-6轰炸机实物图" class="img-responsive">
+                <p class="img-caption">轰-6轰炸机（中国空军主力轰炸机，图源：小红书@战术拍档）</p>
+                <h4>💣 4.1 轰-6轰炸机（"远程打击手"）</h4>
+                
+                <table class="spec-table">
+                    <tr><th>项目</th><th>参数</th></tr>
+                    <tr><td><strong>身份</strong></td><td>中国自制的中程轰炸机（参照苏联图-16）</td></tr>
+                    <tr><td><strong>首飞</strong></td><td>1966年（原型机），1969年投产</td></tr>
+                    <tr><td><strong>最大速度</strong></td><td>约1050公里/小时（0.86马赫）</td></tr>
+                    <tr><td><strong>作战半径</strong></td><td>约3000公里（能飞到很远的地方扔炸弹）</td></tr>
+                    <tr><td><strong>载弹量</strong></td><td>约9000公斤（能挂9吨炸弹/导弹！）</td></tr>
+                    <tr><td><strong>乘员</strong></td><td>4人（正副驾驶、领航员、机枪手）</td></tr>
+                    <tr><td><strong>还在生产？</strong></td><td>✅ 是的！轰-6K、轰-6N仍在生产（服役60多年还在改进，世界罕见！）</td></tr>
+                </table>
+
+                <div class="story-box">
+                    <h5>📖 轰-6的故事</h5>
+                    <p>轰-6是中国的"老黄牛"——1960年代开始服役，到现在还在不断改进。最新款的轰-6K能挂<strong>巡航导弹</strong>，能在敌人打不到的地方发射导弹，自己都不用飞到敌人身边！这就叫"防区外打击"。想一想：你爷爷小时候看到的轰-6，和你现在看到的，已经是完全不同的飞机了！</p>
+                </div>
+
+                <div class="fun-facts">
+                    <h5>🤔 趣味知识</h5>
+                    <ul>
+                        <li>轰-6是世界上<strong>服役时间最长</strong>的轰炸机（60多年还在飞！）</li>
+                        <li>轰-6K的雷达能看<strong>1000公里远</strong>（相当于从北京看到上海！）</li>
+                        <li>轰-6N能<strong>空中加油</strong>，加油后能飞得更远（中国唯一的空中加油轰炸机！）</li>
+                        <li>军博园这架是<strong>早期型号</strong>，可以从前起落架处的舱门进入驾驶舱！</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 10px;"><strong>适龄解读</strong>：轰-6就像"空中长跑运动员"——跑得远、带得多、还能不断升级！</p>
+                
+                <div class="visit-tips">
+                    <h5>👀 参观提示</h5>
+                    <p>✅ <strong>可进入驾驶舱！</strong>从前方起落架处的舱门进入（早期型特色，新款轰-6K改成了左侧舱门）</p>
+                    <p>✅ 观察：驾驶舱里有<strong>4副联动油门手柄</strong>（两台发动机，每台两个手柄）</p>
+                    <p>✅ 观察：机腹有<strong>炸弹舱门</strong>，打开后能挂炸弹（现在展览时通常关闭）</p>
+                    <p>✅ 拍照建议：站在机翼下方拍全景，能显得飞机特别大！</p>
+                </div>
+            </div>
+            
+            <!-- 4.2 运-8运输机 -->
+            <div class="equipment-card">
+                <img src="images/【战术之旅01】 湛江军博园 旅游图＋兵器谱_7_战术拍档_来自小红书网页版.jpg" alt="运-8运输机实物图" class="img-responsive">
+                <p class="img-caption">运-8运输机（中国中型运输机，图源：小红书@战术拍档）</p>
+                <h4>✈️ 4.2 运-8运输机（"空中卡车"）</h4>
+                
+                <table class="spec-table">
+                    <tr><th>项目</th><th>参数</th></tr>
+                    <tr><td><strong>身份</strong></td><td>中国自制的中型运输机（参照苏联安-12）</td></tr>
+                    <tr><td><strong>首飞</strong></td><td>1974年12月（01号原型机）</td></tr>
+                    <tr><td><strong>最大速度</strong></td><td>约550公里/小时</td></tr>
+                    <tr><td><strong>航程</strong></td><td>约5000公里（能从北京直飞乌鲁木齐！）</td></tr>
+                    <tr><td><strong>载重量</strong></td><td>约20000公斤（能装2辆卡车或96名全副武装的士兵！）</td></tr>
+                    <tr><td><strong>乘员</strong></td><td>3-5人（正副驾驶、领航员等）</td></tr>
+                    <tr><td><strong>发动机</strong></td><td>4台涡桨发动机（螺旋桨式，省油！）</td></tr>
+                </table>
+
+                <div class="story-box">
+                    <h5>📖 运-8的故事</h5>
+                    <p>运-8是中国的"空中大货车"——它能装很多东西，飞很远。在和平时期，它最常做的事情是<strong>救灾空投</strong>：地震了、洪水了，运-8拉着食物、药品、帐篷飞到灾区，从空中投下去。2008年汶川地震时，运-8就立了大功！想一想：如果你是灾区的小朋友，看到天空中出现运-8投下物资，你会是什么心情？</p>
+                </div>
+
+                <div class="fun-facts">
+                    <h5>🤔 趣味知识</h5>
+                    <ul>
+                        <li>运-8的<strong>货舱很长</strong>（约14米），能装下一整辆公交车！</li>
+                        <li>运-8有<strong>气密型</strong>（增压座舱），高空飞行时人不觉得缺氧</li>
+                        <li>运-8还被改成过<strong>预警机</strong>（空中的"指挥所"，能看很远地方的敌人）</li>
+                        <li>军博园这架的驾驶舱比轰-6<strong>更宽敞</strong>，进去体验感更好！</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 10px;"><strong>适龄解读</strong>：运-8就像"空中大货车"——不扔炸弹，专门运东西。</p>
+                
+                <div class="visit-tips">
+                    <h5>👀 参观提示</h5>
+                    <p>✅ <strong>可进入驾驶舱和货舱！</strong>货舱超宽敞，可以想象空投伞兵的情景</p>
+                    <p>✅ 观察：驾驶舱上方有<strong>电风扇</strong>（像俄制米-24直升机上的那种，中国运输机的特色！）</p>
+                    <p>✅ 观察：4个<strong>螺旋桨</strong>，每个有4片桨叶（呼呼转起来声音很大！）</p>
+                    <p>✅ 体验：坐进驾驶舱，握住<strong>方向盘</strong>（驾驶盘），想象自己在开大飞机！</p>
+                </div>
+            </div>
+            
+            <!-- 4.3 歼-8战斗机 -->
+            <div class="equipment-card">
+                <img src="images/【战术之旅01】 湛江军博园 旅游图＋兵器谱_8_战术拍档_来自小红书网页版.jpg" alt="歼-8战斗机实物图" class="img-responsive">
+                <p class="img-caption">歼-8战斗机（中国高空高速截击机，图源：小红书@战术拍档）</p>
+                <h4>🦅 4.3 歼-8战斗机（"高空快手"）</h4>
+                
+                <table class="spec-table">
+                    <tr><th>项目</th><th>参数</th></tr>
+                    <tr><td><strong>身份</strong></td><td>中国自制的高空高速截击战斗机</td></tr>
+                    <tr><td><strong>首飞</strong></td><td>1969年7月5日（研制历时20多年！）</td></tr>
+                    <tr><td><strong>最大速度</strong></td><td>约2.2马赫（2倍音速，约2330公里/小时！）</td></tr>
+                    <tr><td><strong>升限</strong></td><td>约20000米（能飞到2万米高！普通客机只飞1万米）</td></tr>
+                    <tr><td><strong>武器</strong></td><td>2门30mm机炮 + 可挂2-4枚空空导弹</td></tr>
+                    <tr><td><strong>乘员</strong></td><td>1人（飞行员一个人完成所有事情！）</td></tr>
+                    <tr><td><strong>进气方式</strong></td><td>机头进气（早期型，像把"嘴巴"长在鼻子上的飞机）</td></tr>
+                </table>
+
+                <div class="story-box">
+                    <h5>📖 歼-8的故事</h5>
+                    <p>歼-8的研制非常坎坷——1960年代开始设计，但因为技术困难、政治运动等原因，一直到1980年代才量产。它的任务是<strong>拦截高空侦察机</strong>：敌人派高空侦察机来偷拍，歼-8就飞上去把它拦住！歼-8的特点是很"瘦"，机身细长，像一根"针"——这样飞得快、飞得高。但它有个缺点：机头进气，没法装大雷达（雷达在进气道后面，被挡住了）。后来中国发展了<strong>两侧进气</strong>的歼-8II，才解决了这个问题。</p>
+                </div>
+
+                <div class="fun-facts">
+                    <h5>🤔 趣味知识</h5>
+                    <ul>
+                        <li>歼-8从设计到量产用了<strong>近20年</strong>（这说明造飞机真的很难！）</li>
+                        <li>军博园这架是<strong>机头进气早期型</strong>，现在看到的歼-8II/歼-8F都是两侧进气</li>
+                        <li>歼-8的<strong>升限20000米</strong>，比珠穆朗玛峰（8848米）还高1倍多！</li>
+                        <li>歼-8虽然老了，但中国空军用了很久，是<strong>二代机的王牌</strong></li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 10px;"><strong>适龄解读</strong>：歼-8就像"空中拦截员"——飞得高、跑得快，专门抓"坏人"（敌机）。</p>
+                
+                <div class="visit-tips">
+                    <h5>👀 参观提示</h5>
+                    <p>✅ <strong>可进入驾驶舱！</strong>注意看：机头有一个<strong>大圆洞</strong>（进气道入口，空气从这里进去）</p>
+                    <p>✅ 观察：机翼是<strong>大后掠角三角翼</strong>（看起来像两个大三角！）</p>
+                    <p>✅ 观察：机腹有<strong>机炮</strong>（30mm，能打穿同时代战斗机）</p>
+                    <p>✅ 对比：歼-8（机头进气）和歼-7（机头有圆锥形雷达罩）有什么不同？</p>
+                </div>
+            </div>
+            
+            <!-- 4.4 歼-7战斗机 -->
+            <div class="equipment-card"><h4>🦅 4.4 歼-7战斗机（"轻巧游击队员"）</h4>
+                
+                <table class="spec-table">
+                    <tr><th>项目</th><th>参数</th></tr>
+                    <tr><td><strong>身份</strong></td><td>中国仿制米格-21的轻型超音速战斗机</td></tr>
+                    <tr><td><strong>首飞</strong></td><td>1966年（仿制型号），原型米格-21首飞于1955年</td></tr>
+                    <tr><td><strong>最大速度</strong></td><td>约2.0马赫（两倍音速！）</td></tr>
+                    <tr><td><strong>升限</strong></td><td>约18000米</td></tr>
+                    <tr><td><strong>武器</strong></td><td>1门30mm机炮 + 可挂2枚PL-2/PL-5空空导弹</td></tr>
+                    <tr><td><strong>生产数量</strong></td><td>约2400架（中国造了非常多！还出口到很多国家）</td></tr>
+                    <tr><td><strong>还在服役？</strong></td><td>部分仍在服役，但逐渐被歼-10、歼-11取代</td></tr>
+                </table>
+
+                <div class="story-box">
+                    <h5>📖 歼-7的故事</h5>
+                    <p>歼-7是中国的"万金油"战斗机——它轻巧、灵活、便宜、好维护，造了<strong>2400多架</strong>！在1960-2010年代，中国空军的主力就是歼-7。它还出口到巴基斯坦、孟加拉、尼日利亚等国，在国际上很有名。歼-7的原型是苏联的<strong>米格-21</strong>，这是世界上生产数量最多的超音速战斗机（各版本共造了11000多架！）。想一想：如果你玩过飞行游戏，歼-7那种轻巧灵活的感觉，就是它最大的优势！</p>
+                </div>
+
+                <div class="fun-facts">
+                    <h5>🤔 趣味知识</h5>
+                    <ul>
+                        <li>歼-7的<strong>机头是圆锥形</strong>（里面装雷达或测距仪，和歼-8的"大圆洞"不一样！）</li>
+                        <li>歼-7能<strong>挂2枚导弹</strong>，虽然不多，但打近距离空战够用了</li>
+                        <li>歼-7的<strong>翅膀很小</strong>（三角翼），适合高速飞行，但不适合低速缠斗</li>
+                        <li>军博园这架<strong>暂未开放驾驶舱</strong>，但可以透过座舱盖观察内部</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 10px;"><strong>适龄解读</strong>：歼-7就像"轻骑兵"——个子小、跑得快、打得灵活。</p>
+                
+                <div class="visit-tips">
+                    <h5>👀 参观提示</h5>
+                    <p>❌ <strong>暂未开放驾驶舱</strong>，可透过座舱盖观察内部</p>
+                    <p>✅ 观察：机翼是<strong>三角翼</strong>（没有水平尾翼，和歼-8一样）</p>
+                    <p>✅ 观察：机头有<strong>圆锥形雷达罩</strong>（这是歼-7家族的特征！）</p>
+                    <p>✅ 任务：数一数——机翼下有<strong>几个挂架</strong>？（用来挂导弹/副油箱的地方）</p>
+                </div>
+            </div>
+            
+            <!-- 4.5 歼教-7教练机 -->
+            <div class="equipment-card"><h4>🦅 4.5 歼教-7教练机（"飞行员教官"）</h4>
+                
+                <table class="spec-table">
+                    <tr><th>项目</th><th>参数</th></tr>
+                    <tr><td><strong>身份</strong></td><td>在歼-7基础上改装的<strong>双座教练机</strong></td></tr>
+                    <tr><td><strong>首飞</strong></td><td>1980年代</td></tr>
+                    <tr><td><strong>最大速度</strong></td><td>约2.0马赫（和歼-7一样快！）</td></tr>
+                    <tr><td><strong>乘员</strong></td><td>2人（前座：学员；后座：教官，能一起飞！）</td></tr>
+                    <tr><td><strong>武器</strong></td><td>比歼-7少1门30mm机炮（减轻重量，教练机不需要太多武器）</td></tr>
+                    <tr><td><strong>任务</strong></td><td>培养新飞行员——让他们先在歼教-7上练，再去飞歼-7战斗机</td></tr>
+                </table>
+
+                <div class="story-box">
+                    <h5>📖 歼教-7的故事</h5>
+                    <p>歼教-7是"老师版歼-7"——它和歼-7几乎一样，但<strong>座舱变成两个</strong>（前后排列）。前面坐学员（正在学飞行），后面坐教官（有经验的飞行员）。如果学员犯了错，教官能马上接手操纵！这就像你学自行车时，爸爸在后面扶着——安全！歼教-7为中国培养了<strong>几千名飞行员</strong>，是空军飞行员的"摇篮"。</p>
+                </div>
+
+                <div class="fun-facts">
+                    <h5>🤔 趣味知识</h5>
+                    <ul>
+                        <li>歼教-7的<strong>两个座舱盖是连在一起的</strong>（一长条透明罩，很酷！）</li>
+                        <li>后座教官的<strong>视野更好</strong>（座位比前座高一点，能看清前面的情况）</li>
+                        <li>歼教-7比歼-7<strong>少1门炮</strong>，因为教练机不需要猛烈火力</li>
+                        <li>军博园这架也<strong>暂未开放驾驶舱</strong>，注意看"双座"特征！</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 10px;"><strong>适龄解读</strong>：歼教-7就像"教练车"——有教官坐在后面教你开！</p>
+                
+                <div class="visit-tips">
+                    <h5>👀 参观提示</h5>
+                    <p>❌ <strong>暂未开放驾驶舱</strong>，注意看"双座"特征（两个座舱盖连在一起）</p>
+                    <p>✅ 观察：和歼-7并排站在一起，比较它们——歼教-7的<strong>脊背更高</strong>（因为多了一个座舱）</p>
+                    <p>✅ 想一想：如果你是飞行学员，你希望教官严厉一点还是温柔一点？</p>
+                </div>
+            </div>
+            
+            <!-- 4.6 歼-6战斗机 -->
+            <div class="equipment-card"><h4>🦅 4.6 歼-6战斗机（"第一代超音速战士"）</h4>
+                
+                <table class="spec-table">
+                    <tr><th>项目</th><th>参数</th></tr>
+                    <tr><td><strong>身份</strong></td><td>中国第一代<strong>超音速</strong>战斗机（仿制米格-19）</td></tr>
+                    <tr><td><strong>首飞</strong></td><td>1958年（原型机），1960年代量产</td></tr>
+                    <tr><td><strong>最大速度</strong></td><td>约1.3马赫（中国第一款能超音速飞行的战斗机！）</td></tr>
+                    <tr><td><strong>武器</strong></td><td>3门30mm机炮（火力很猛！）</td></tr>
+                    <tr><td><strong>生产数量</strong></td><td>约5200架（造了超多！）</td></tr>
+                    <tr><td><strong>实战记录</strong></td><td>1960-1970年代，击落过美军飞机（有功勋！）</td></tr>
+                    <tr><td><strong>已退役</strong></td><td>2000年代逐步退役，被歼-7、歼-8、歼-10取代</td></tr>
+                </table>
+
+                <div class="story-box">
+                    <h5>📖 歼-6的故事</h5>
+                    <p>歼-6是中国的"第一代超音速战士"——在它出现之前，中国空军的飞机都飞不到音速（声音的速度，约1225公里/小时）。歼-6出现后，中国终于有了能<strong>超音速飞行</strong>的战斗机！它在1960-1970年代立过功：美国侦察机来偷拍，歼-6起飞拦截，把敌人赶跑。现在歼-6已经退役了，但它是中国航空工业的"开路先锋"——没有歼-6，就没有后来的歼-7、歼-8、歼-10……</p>
+                </div>
+
+                <div class="fun-facts">
+                    <h5>🤔 趣味知识</h5>
+                    <ul>
+                        <li>歼-6的<strong>机翼是后掠翼</strong>（不像歼-7/歼-8的三角翼），有两片<strong>水平尾翼</strong>（在尾巴上）</li>
+                        <li>歼-6有<strong>3门机炮</strong>（火力比歼-7还猛！），但炮弹数量有限，不能打太久</li>
+                        <li>歼-6已经<strong>全部退役</strong>，现在只能在博物馆里看到了（军博园这架就是"退休老兵"！）</li>
+                        <li>有些歼-6被改成了<strong>靶机</strong>（无人驾驶，用来给新导弹打靶），继续发挥作用！</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 10px;"><strong>适龄解读</strong>：歼-6就像"老兵"——虽然老了，但当年立过功！</p>
+                
+                <div class="visit-tips">
+                    <h5>👀 参观提示</h5>
+                    <p>❌ <strong>暂未开放驾驶舱</strong>，可观察机翼形状（后掠翼+水平尾翼，和歼-7/歼-8很不一样！）</p>
+                    <p>✅ 观察：歼-6的<strong>机头是圆的</strong>（没有圆锥形雷达罩，因为早期型没有雷达！）</p>
+                    <p>✅ 任务：找一找——军博园里最"老"的飞机是哪架？（提示：歼-6是1960年代的老将！）</p>
+                </div>
+            </div>
+            
+            <!-- 4.7 初教-6教练机 -->
+            <div class="equipment-card"><h4>🦅 4.7 初教-6教练机（"飞行员第一课"）</h4>
+                
+                <table class="spec-table">
+                    <tr><th>项目</th><th>参数</th></tr>
+                    <tr><td><strong>身份</strong></td><td>中国自制的<strong>初级教练机</strong>（螺旋桨式）</td></tr>
+                    <tr><td><strong>首飞</strong></td><td>1958年（至今还在生产，生产了60多年！）</td></tr>
+                    <tr><td><strong>最大速度</strong></td><td>约300公里/小时（比喷气式飞机慢很多，但很稳定！）</td></tr>
+                    <tr><td><strong>发动机</strong></td><td>活塞式螺旋桨发动机（像小飞机一样"嗡嗡"转！）</td></tr>
+                    <tr><td><strong>乘员</strong></td><td>2人（前座：学员；后座：教官）</td></tr>
+                    <tr><td><strong>生产数量</strong></td><td>约2000架（中国生产时间最长的飞机！）</td></tr>
+                    <tr><td><strong>还在用？</strong></td><td>✅ 是的！有些航校还在用初教-6训练新飞行员</td></tr>
+                </table>
+
+                <div class="story-box">
+                    <h5>📖 初教-6的故事</h5>
+                    <p>初教-6是"飞行员的第一课"——所有中国空军飞行员，第一步都是先飞初教-6！为什么？因为它<strong>很稳定、不容易失控</strong>，适合新手学习。初教-6是<strong>完全由中国自主设计</strong>的（没抄别人的！），这一点非常了不起。它生产了60多年，到现在还在飞——这世界上除了初教-6，恐怕只有美国的C-130运输机（生产60多年）能比！想一想：你爷爷年轻时，初教-6就在飞；你现在看到的，还是同一款飞机！</p>
+                </div>
+
+                <div class="fun-facts">
+                    <h5>🤔 趣味知识</h5>
+                    <ul>
+                        <li>初教-6是<strong>螺旋桨飞机</strong>（不是喷气机），飞起来声音"嗡嗡"的，很温柔</li>
+                        <li>初教-6的<strong>翅膀是直的</strong>（不是后掠翼），看起来像一只大鸟！</li>
+                        <li>初教-6<strong>不用跑道</strong>也能降落（在平整的草地上就能落，很皮实！）</li>
+                        <li>有些民间飞行爱好者也买初教-6来飞（它在国外也有粉丝！）</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 10px;"><strong>适龄解读</strong>：初教-6就像"学自行车的辅助轮"——先学这个，再学真正的战斗机！</p>
+                
+                <div class="visit-tips">
+                    <h5>👀 参观提示</h5>
+                    <p>❌ <strong>暂未开放驾驶舱</strong>，注意看螺旋桨和直翼形状</p>
+                    <p>✅ 观察：初教-6的<strong>起落架是固定的</strong>（飞的时候也不收起来，像自行车轮子一直露在外面！）</p>
+                    <p>✅ 对比：初教-6（螺旋桨+直翼）和歼-7（喷气式+三角翼）有什么不同？</p>
+                    <p>✅ 想一想：为什么学飞行要先飞螺旋桨飞机，再飞喷气式飞机？（提示：螺旋桨飞机更稳定、更安全！）</p>
+                </div>
+            </div>
+            
+            <div class="task-box">
+                <h4>📋 第四层研学任务</h4>
+                <ul class="task-list">
+                    <li><strong>飞机剪影绘图</strong>：画下7架飞机的形状（侧面剪影）</li>
+                    <li><strong>识别挑战</strong>：哪架飞机有"尖尖的机头进气口"？（答案：歼-8早期型）</li>
+                    <li><strong>想一想</strong>：轰炸机和战斗机有什么不同？（提示：一个扔炸弹，一个打飞机）</li>
+                    <li><strong>观察记录</strong>：哪几架可以进驾驶舱？把它们列出来</li>
+                    <li><strong>比较任务</strong>：哪架飞机"年纪最大"？（提示：看首飞年份）</li>
+                    <li><strong>画一画</strong>：如果你设计一架未来的飞机，它长什么样？（可以画在手册末尾！）</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 第五层：坦克装甲类深度下钻 -->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">5</div>
+                <div class="layer-title">🛡️ 坦克装甲类深度下钻（6辆）</div>
+            </div>
+            
+            <p style="margin-bottom: 15px;">坦克装甲车辆是<strong>陆战主力</strong>！我们来深入认识：</p>
+            
+            <!-- 5.1 59式中型坦克 -->
+            <div class="equipment-card">
+                <img src="images/【战术之旅01】 湛江军博园 旅游图＋兵器谱_11_战术拍档_来自小红书网页版.jpg" alt="59式中型坦克实物图" class="img-responsive">
+                <p class="img-caption">59式中型坦克（中国第一代主战坦克，图源：小红书@战术拍档）</p>
+                <h4>🛡️ 5.1 59式中型坦克（"老将"，共2辆）</h4>
+                
+                <table class="spec-table">
+                    <tr><th>项目</th><th>参数</th></tr>
+                    <tr><td><strong>身份</strong></td><td>中国第一款自制中型坦克（参照苏联T-54A）</td></tr>
+                    <tr><td><strong>研制年代</strong></td><td>1950年代末（1958年决定自行研制）</td></tr>
+                    <tr><td><strong>战斗全重</strong></td><td>约36吨</td></tr>
+                    <tr><td><strong>乘员</strong></td><td>4人（车长、炮手、装填手、驾驶员）</td></tr>
+                    <tr><td><strong>主武器</strong></td><td>100mm线膛炮（能打穿同时代坦克的正面装甲）</td></tr>
+                    <tr><td><strong>辅助武器</strong></td><td>2挺7.62mm机枪 + 1挺12.7mm高射机枪</td></tr>
+                    <tr><td><strong>生产数量</strong></td><td>超过10000辆（世界上有名的"万辆俱乐部"成员！）</td></tr>
+                    <tr><td><strong>还在用？</strong></td><td>已基本退役，但有些国家还在用（出口版）</td></tr>
+                </table>
+
+                <div class="story-box">
+                    <h5>📖 59式坦克的故事</h5>
+                    <p>59式坦克是中国的"老黄牛"——它参照苏联的T-54A坦克设计，1959年定型（所以叫"59式"）。59式造了<strong>上万辆</strong>，装备了中国陆军几十年。它参加过<strong>对越自卫反击战</strong>（1979年），表现不错。59式还有很多改进型：59-1式（加了激光测距仪）、59-2式（换了105mm炮）……就像你给老手机不断升级软件，让它不落伍！现在59式已经基本退役了，但它是中国坦克工业的"开山之作"。</p>
+                </div>
+
+                <div class="fun-facts">
+                    <h5>🤔 趣味知识</h5>
+                    <ul>
+                        <li>59式坦克的名字来源于<strong>1959年定型</strong>（中国武器命名规则：年份+"式"）</li>
+                        <li>59式有个外号叫"<strong>五对轮</strong>"——因为它的负重轮（走路的轮子）是5对（数一数！）</li>
+                        <li>59式造了<strong>上万辆</strong>，是世界上生产数量最多的坦克之一！</li>
+                        <li>军博园有<strong>2辆59式</strong>，可以比较它们是不是完全一样（可能有改进型差异！）</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 10px;"><strong>适龄解读</strong>：59式就像"老兵"——虽然老了，但依然可靠！</p>
+                
+                <div class="visit-tips">
+                    <h5>👀 参观提示</h5>
+                    <p>✅ 观察：数一数——59式有<strong>几对负重轮</strong>？（答案：5对，"五对轮"外号的由来！）</p>
+                    <p>✅ 观察：炮塔是<strong>圆形的</strong>（流线型，子弹/炮弹容易弹开！）</p>
+                    <p>✅ 观察：车头有<strong>倾斜装甲</strong>（不是垂直的，而是斜的——这样炮弹容易弹开！）</p>
+                    <p>✅ 任务：比较2辆59式——它们完全一样吗？（提示：可能一辆是基本型，另一辆是改进型！）</p>
+                </div>
+            </div>
+            
+            <!-- 5.2 62式轻型坦克 -->
+            <div class="equipment-card"><h4>🛡️ 5.2 62式轻型坦克（"水网轻骑兵"，共2辆）</h4>
+                
+                <table class="spec-table">
+                    <tr><th>项目</th><th>参数</th></tr>
+                    <tr><td><strong>身份</strong></td><td>专门为中国南方<strong>水网稻田</strong>设计的轻型坦克</td></tr>
+                    <tr><td><strong>研制年代</strong></td><td>1960年代（1962年决定研制，所以叫"62式"）</td></tr>
+                    <tr><td><strong>战斗全重</strong></td><td>约21吨（比59式轻了15吨！）</td></tr>
+                    <tr><td><strong>乘员</strong></td><td>4人</td></tr>
+                    <tr><td><strong>主武器</strong></td><td>85mm线膛炮（比59式的100mm炮小一点，但够用了！）</td></tr>
+                    <tr><td><strong>特点</strong></td><td>体重轻、个子矮、压强大——适合软土地面和水田</td></tr>
+                    <tr><td><strong>生产数量</strong></td><td>约800辆（比59式少很多，因为用途更专门）</td></tr>
+                    <tr><td><strong>备注</strong></td><td>有些铭牌写为"59式轻型坦克"，标准制式编号为62式</td></tr>
+                </table>
+
+                <div class="story-box">
+                    <h5>📖 62式坦克的故事</h5>
+                    <p>62式坦克是"南方专用坦克"——中国南方有很多<strong>水田、沼泽、软土地</strong>，59式坦克（36吨）开过去会陷进去！所以中国专门设计了62式轻型坦克（21吨），让它能在南方水网地带自由行动。62式的火炮（85mm）比59式（100mm）小，但它的任务是<strong>支援步兵</strong>（打敌方工事、打轻装甲车辆），不是和敌人坦克硬碰硬。想一想：如果你去南方水田里走路，你会穿大皮鞋（59式）还是穿轻便运动鞋（62式）？当然是轻便的！</p>
+                </div>
+
+                <div class="fun-facts">
+                    <h5>🤔 趣味知识</h5>
+                    <ul>
+                        <li>62式坦克只有<strong>21吨</strong>（比59式轻了15吨！），所以它的<strong>履带很宽</strong>（分散重量，不陷进泥里）</li>
+                        <li>62式的<strong>车高只有2.25米</strong>（59式有2.59米），个子小，不容易被敌人发现</li>
+                        <li>62式有<strong>2辆在军博园</strong>！可以比较它们是不是完全一样</li>
+                        <li>有些62式被改成过<strong>装甲指挥车</strong>（把炮塔拆了，加装通信设备，变成"战场大脑"！）</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 10px;"><strong>适龄解读</strong>：62式就像"轻骑兵"——个子小、跑得快、专门走难走的路！</p>
+                
+                <div class="visit-tips">
+                    <h5>👀 参观提示</h5>
+                    <p>✅ 观察：62式和59式站在一起，哪个<strong>个子小</strong>？（答案：62式！）</p>
+                    <p>✅ 观察：62式的炮管比59式<strong>细一点</strong>（85mm vs 100mm，看得出来吗？）</p>
+                    <p>✅ 任务：用脚步量一量——62式和59式，哪个车身<strong>更短</strong>？（轻型坦克通常更短！）</p>
+                    <p>✅ 注意：铭牌可能写"59式轻型"，但标准编号是<strong>62式轻型坦克</strong>（不要被铭牌误导！）</p>
+                </div>
+            </div>
+            
+            <!-- 5.3 63A式水陆坦克 -->
+            <div class="equipment-card">
+                <img src="images/【战术之旅01】 湛江军博园 旅游图＋兵器谱_12_战术拍档_来自小红书网页版.jpg" alt="63A式水陆坦克实物图" class="img-responsive">
+                <p class="img-caption">63A式水陆坦克（中国两栖坦克，能游泳！图源：小红书@战术拍档）</p>
+                <h4>🛡️ 5.3 63A式水陆坦克（"会游泳的坦克"）</h4>
+                
+                <table class="spec-table">
+                    <tr><th>项目</th><th>参数</th></tr>
+                    <tr><td><strong>身份</strong></td><td>能在<strong>水里游泳</strong>的坦克！</td></tr>
+                    <tr><td><strong>研制年代</strong></td><td>1960年代研制63式，63A是改进型</td></tr>
+                    <tr><td><strong>战斗全重</strong></td><td>约18吨（比62式还轻！）</td></tr>
+                    <tr><td><strong>乘员</strong></td><td>4人</td></tr>
+                    <tr><td><strong>主武器</strong></td><td>105mm线膛炮（63A改进型，火力很强！）</td></tr>
+                    <tr><td><strong>水上速度</strong></td><td>约6公里/小时（在水里开不快，但能横渡江河！）</td></tr>
+                    <tr><td><strong>特点</strong></td><td>车身密封、履带上有划水片——像"会游泳的汽车"！</td></tr>
+                </table>
+
+                <div class="story-box">
+                    <h5>📖 63A式坦克的故事</h5>
+                    <p>63A式是"会游泳的坦克"——普通坦克一下水就会沉底（因为不是密封的），但63A式的车身是<strong>完全密封</strong>的，就像一只大水鞋，能浮在水面上！它的履带上有<strong>划水片</strong>（像鸭掌一样），转动履带时就能划水前进。63A式的主要任务是<strong>抢滩登陆</strong>：打仗时，两栖坦克从登陆舰上开下来，在水里游到岸边，然后直接开上岸打仗！想一想：这和动画片里的"两栖战车"是不是很像？</p>
+                </div>
+
+                <div class="fun-facts">
+                    <h5>🤔 趣味知识</h5>
+                    <ul>
+                        <li>63A式的<strong>车身特别长</strong>（比普通坦克长），为了增加浮力（像长条形面包比圆面包更能浮起来！）</li>
+                        <li>63A式在<strong>水里能开6公里/小时</strong>（比人跑步慢一点，但在水里算快了！）</li>
+                        <li>63A式的<strong>炮塔是焊接的</strong>（不是铸件的），看起来有棱有角（像"脸上有骨头"一样！）</li>
+                        <li>中国有两栖坦克，美国有"两栖战车"（EFV），大家的实现方式不一样！</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 10px;"><strong>适龄解读</strong>：63A式就像"会游泳的坦克"——路上能跑，水里能游！</p>
+                
+                <div class="visit-tips">
+                    <h5>👀 参观提示</h5>
+                    <p>✅ 观察：63A式的车身<strong>特别长</strong>（比59式、62式都长），这就是为什么它能浮起来！</p>
+                    <p>✅ 观察：履带上有<strong>划水片</strong>（像鸭掌一样的结构），仔细看！</p>
+                    <p>✅ 想一想：如果让你设计一辆"会游泳的坦克"，你会怎么设计？（提示：密封车身+划水装置+……）</p>
+                </div>
+            </div>
+            
+            <!-- 5.4 63式装甲运输车 -->
+            <div class="equipment-card"><h4>🚙 5.4 63式装甲运输车（"战场出租车"）</h4>
+                
+                <table class="spec-table">
+                    <tr><th>项目</th><th>参数</th></tr>
+                    <tr><td><strong>身份</strong></td><td>中国自制的第一款<strong>装甲运兵车</strong></td></tr>
+                    <tr><td><strong>研制年代</strong></td><td>1960年代</td></tr>
+                    <tr><td><strong>战斗全重</strong></td><td>约12.6吨</td></tr>
+                    <tr><td><strong>乘员+载员</strong></td><td>2名乘员 + 11名全副武装的士兵（能拉一个班！）</td></tr>
+                    <tr><td><strong>武器</strong></td><td>1挺12.7mm高射机枪（自卫用，不是主战武器）</td></tr>
+                    <tr><td><strong>特点</strong></td><td>有装甲保护、能水路两栖（能在水上浮渡！）</td></tr>
+                    <tr><td><strong>任务</strong></td><td>把士兵送到前线，然后让他们下车打仗（自己不打架，专门"跑滴滴"！）</td></tr>
+                </table>
+
+                <div class="story-box">
+                    <h5>📖 63式装甲车的故事</h5>
+                    <p>63式装甲车是"战场出租车"——它不跟敌人硬碰硬，它的任务是<strong>把士兵安全地送到前线</strong>。想象一下：步兵在后面走着去前线，会被敌人的炮弹炸到；但如果坐在63式装甲车里面，装甲能挡住子弹和炮弹碎片，士兵就安全多了！到了前线后，士兵从后门跳下去，开始打仗，63式装甲车就开到后面等着。打仗结束了，再用63式把士兵接回来——这就是"战场出租车"！</p>
+                </div>
+
+                <div class="fun-facts">
+                    <h5>🤔 趣味知识</h5>
+                    <ul>
+                        <li>63式能装<strong>11名全副武装的士兵</strong>（加上2名驾驶员，一共13人！挤一挤也能坐！）</li>
+                        <li>63式也能<strong>在水上开</strong>（比63A坦克慢，但能横渡江河！）</li>
+                        <li>63式的<strong>车头是船型的</strong>（像小船一样，减少水中阻力！）</li>
+                        <li>63式造了几千辆，出口到很多国家——"中国制装甲出租车"走向世界！</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 10px;"><strong>适龄解读</strong>：装甲运输车就像"战场出租车"——不打架，专门拉士兵上前线！</p>
+                
+                <div class="visit-tips">
+                    <h5>👀 参观提示</h5>
+                    <p>✅ 观察：63式有<strong>后门</strong>（士兵从这里上下车，像公交车后门一样！）</p>
+                    <p>✅ 观察：车顶有<strong>舱盖</strong>（士兵能从这里探出头开枪！）</p>
+                    <p>✅ 任务：数一数——63式有<strong>几个轮子</strong>？（提示：每边4个，一共8个！）</p>
+                </div>
+            </div>
+            
+            <div class="task-box">
+                <h4>📋 第五层研学任务</h4>
+                <ul class="task-list">
+                    <li><strong>坦克剪影绘图</strong>：画下每辆坦克的形状（侧面）</li>
+                    <li><strong>比一比</strong>：59式和62式有什么不同？（提示：体重、个子、用途）</li>
+                    <li><strong>想一想</strong>：为什么63A坦克能"游泳"？（提示：密闭车身+履带划水）</li>
+                    <li><strong>数轮子</strong>：59式有5对负重轮，62式、63A式、63式各有几对？（现场数一数！）</li>
+                    <li><strong>模拟指挥官</strong>：如果让你指挥这些坦克和装甲车，你怎么排兵布阵？（写在笔记本上！）</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 第六层：火炮类深度下钻 -->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">6</div>
+                <div class="layer-title">💥 火炮类深度下钻（11门）</div>
+            </div>
+            
+            <p style="margin-bottom: 15px;">火炮是<strong>远程打击力量</strong>！我们来深入认识：</p>
+            
+            <!-- 6.1 89式120mm自行反坦克炮 -->
+            <div class="equipment-card">
+                <img src="images/【战术之旅01】 湛江军博园 旅游图＋兵器谱_13_战术拍档_来自小红书网页版.jpg" alt="89式120mm自行反坦克炮实物图" class="img-responsive">
+                <p class="img-caption">89式120mm自行反坦克炮（中国坦克杀手，图源：小红书@战术拍档）</p>
+                <h4>💥 6.1 89式120mm自行反坦克炮（"坦克杀手"）</h4>
+                
+                <table class="spec-table">
+                    <tr><th>项目</th><th>参数</th></tr>
+                    <tr><td><strong>身份</strong></td><td>专门<strong>打坦克</strong>的自行火炮！</td></tr>
+                    <tr><td><strong>研制年代</strong></td><td>1980年代研制，1990年代服役</td></tr>
+                    <tr><td><strong>底盘</strong></td><td>履带式（能跟着坦克一起冲锋！）</td></tr>
+                    <tr><td><strong>主武器</strong></td><td>120mm滑膛炮（能打穿世界上大部分坦克！）</td></tr>
+                    <tr><td><strong>射速</strong></td><td>自动装弹，每分钟约8发（打得很快！）</td></tr>
+                    <tr><td><strong>任务</strong></td><td>别的火炮打步兵，它专门躲在隐蔽处打敌人坦克！</td></tr>
+                </table>
+
+                <div class="story-box">
+                    <h5>📖 89式反坦克炮的故事</h5>
+                    <p>89式是"坦克猎人"——它的唯一任务就是<strong>打坦克</strong>。它有个很大的优势：<strong>自行式</strong>（有履带底盘，能自己跑），所以能跟着坦克部队一起冲锋。当敌人的坦克出现时，89式就躲在树林里或土坡后面，等敌人靠近了突然开火——轰！敌人坦克就被打穿了！89式的120mm炮管能打穿大部分同时代坦克的正面装甲，是个"坦克杀手"。但要注意：它自己也很脆弱，不能被敌人发现了！</p>
+                </div>
+
+                <div class="fun-facts">
+                    <h5>🤔 趣味知识</h5>
+                    <ul>
+                        <li>89式是<strong>自行式</strong>（有发动机、有履带），打完一炮能马上换个地方（"打一枪换一个地方"！）</li>
+                        <li>89式的炮管<strong>很长</strong>（滑膛炮的特点），远远就能认出来！</li>
+                        <li>反坦克炮的炮弹是<strong>穿甲弹</strong>（像一根铁棍，靠高速穿透装甲，不是靠爆炸！）</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 10px;"><strong>适龄解读</strong>：89式就像"坦克猎人"——别的炮打不了坦克，它能！</p>
+            </div>
+            
+            <!-- 6.2 59式100mm高射炮 -->
+            <div class="equipment-card"><h4>💥 6.2 59式100mm高射炮（"空中盾牌"）</h4>
+                
+                <table class="spec-table">
+                    <tr><th>项目</th><th>参数</th></tr>
+                    <tr><td><strong>身份</strong></td><td>专门打<strong>飞机</strong>的火炮！</td></tr>
+                    <tr><td><strong>研制年代</strong></td><td>1950年代（参照苏联KC-19高射炮）</td></tr>
+                    <tr><td><strong>口径</strong></td><td>100mm（炮弹像西瓜那么大！）</td></tr>
+                    <tr><td><strong>射高</strong></td><td>约12000米（12公里高！普通客机飞行高度约10000米，它能打得到！）</td></tr>
+                    <tr><td><strong>仰角</strong></td><td>能抬高到85度（几乎指向天空！）</td></tr>
+                    <tr><td><strong>特点</strong></td><td>半自动装填——打完后，炮管会自动回平，方便装下一发</td></tr>
+                </table>
+
+                <div class="story-box">
+                    <h5>📖 59式100mm高射炮的故事</h5>
+                    <p>59式100mm高射炮是"空中盾牌"——它的任务是<strong>保护地面部队不被敌人飞机炸</strong>。想象一下：敌人飞机飞来炸我们的士兵，59式高射炮就"砰砰砰"往天上打，飞机就不敢低飞了！59式高射炮在1960-1980年代是中国防空的主力，很多空军高射炮兵部队都装备它。现在它已经比较老了，被防空导弹取代，但在博物馆里看到它，依然能感受到当年"万炮齐发"的壮观场面！</p>
+                </div>
+
+                <div class="fun-facts">
+                    <h5>🤔 趣味知识</h5>
+                    <ul>
+                        <li>59式100mm高射炮的<strong>炮管能抬到85度</strong>（几乎指向天空！你站在炮口下面看，会觉得很震撼！）</li>
+                        <li>它的<strong>炮弹在空中会爆炸</strong>（用引信定时，飞到敌机附近就炸开，用破片打飞机！）</li>
+                        <li>59式高射炮是<strong>牵引式</strong>（需要用卡车拉着走），不是自行式</li>
+                        <li>军博园里还有<strong>59式57mm高射炮</strong>（小口径、射速更快，专门打低空目标！）</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 10px;"><strong>适龄解读</strong>：高射炮就像"指天打"的大弹弓——专打天上的飞机！</p>
+                
+                <div class="visit-tips">
+                    <h5>👀 参观提示</h5>
+                    <p>✅ 观察：转动炮管俯仰机构，看它能<strong>抬多高</strong>（几乎指向天空！）</p>
+                    <p>✅ 观察：炮管根部有<strong>半自动装填机构</strong>（打完后炮管会自动回平，方便装弹！）</p>
+                    <p>✅ 任务：用脚步量一量——炮管有多长？（1步≈0.7米，量一量！）</p>
+                </div>
+            </div>
+            
+            <!-- 6.3 59式57mm高射炮 -->
+            <div class="equipment-card"><h4>💥 6.3 59式57mm高射炮（"低空防护网"）</h4>
+                
+                <table class="spec-table">
+                    <tr><th>项目</th><th>参数</th></tr>
+                    <tr><td><strong>身份</strong></td><td><strong>中低空</strong>防空火炮（打低飞的飞机/直升机）</td></tr>
+                    <tr><td><strong>研制年代</strong></td><td>1950年代（参照苏联ZSU-57-2，但中国是单管牵引式）</td></tr>
+                    <tr><td><strong>口径</strong></td><td>57mm（比100mm小，但射速更快！）</td></tr>
+                    <tr><td><strong>射速</strong></td><td>每分钟约120发（是100mm高炮的好几倍！）</td></tr>
+                    <tr><td><strong>特点</strong></td><td>射速快、弹道平直、适合打近距离快速目标</td></tr>
+                    <tr><td><strong>牵引方式</strong></td><td>有轮子，能用卡车或吉普车拉着跑</td></tr>
+                </table>
+
+                <div class="story-box">
+                    <h5>📖 57mm高射炮的故事</h5>
+                    <p>57mm高射炮是"快速防护网"——它的口径比100mm小，但<strong>射速快得多</strong>（每分钟120发！）。它专门打<strong>低空快速目标</strong>：敌人飞机低飞偷袭，100mm高炮反应不过来（装弹慢），但57mm高炮能"砰砰砰砰砰"连续射击，形成一道"弹幕"（像一道墙一样），敌机就很难躲开了！现代的近防炮（舰载武器）就是这个原理的延续——射速超快，形成弹幕挡住敌人导弹。</p>
+                </div>
+
+                <div class="fun-facts">
+                    <h5>🤔 趣味知识</h5>
+                    <ul>
+                        <li>57mm高射炮的<strong>炮弹比100mm小</strong>，但打得更密（每分钟120发 vs 每分钟15发！）</li>
+                        <li>它有<strong>4个轮子</strong>（看起来像一门小炮装在手推车上，能快速移动！）</li>
+                        <li>它的任务是<strong>保护地面部队</strong>：步兵进攻时，它在后面打敌机，不让敌人飞机炸我们的士兵</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 10px;"><strong>适龄解读</strong>：57mm高炮就像"快速弹弓"——虽然打得近，但射得很快！</p>
+            </div>
+            
+            <!-- 6.4 83式122mm自行榴弹炮 -->
+            <div class="equipment-card"><h4>💥 6.4 83式122mm自行榴弹炮（"自行火炮"）</h4>
+                
+                <table class="spec-table">
+                    <tr><th>项目</th><th>参数</th></tr>
+                    <tr><td><strong>身份</strong></td><td><strong>自己会跑</strong>的中口径火炮！</td></tr>
+                    <tr><td><strong>研制年代</strong></td><td>1980年代</td></tr>
+                    <tr><td><strong>口径</strong></td><td>122mm（中等口径，威力够用又不难造）</td></tr>
+                    <tr><td><strong>底盘</strong></td><td>履带式（能跟着坦克一起冲锋！）</td></tr>
+                    <tr><td><strong>最大射程</strong></td><td>约15-20公里（能打得很远！）</td></tr>
+                    <tr><td><strong>特点</strong></td><td>打完就跑，敌人找不到——"打一枪换一个地方"！</td></tr>
+                </table>
+
+                <div class="story-box">
+                    <h5>📖 83式自行榴弹炮的故事</h5>
+                    <p>83式是"会自己跑的大炮"——它和牵引式火炮（需要车拉）不一样，自己有<strong>发动机和履带</strong>，能自己开到战场上。这样做有什么好处？① <strong>反应快</strong>：接到命令就能开火，不用等牵引车来拉；② <strong>打完就跑</strong>：敌人发现你的位置，向你开炮，你早就开到别的地方了！这就是"机动性"——现代火炮都很重视这个，因为"生存才能输出"（活着才能继续打！）。</p>
+                </div>
+
+                <div class="fun-facts">
+                    <h5>🤔 趣味知识</h5>
+                    <ul>
+                        <li>83式是<strong>自行式</strong>（有履带底盘），和59式/66式（牵引式）站在一起，一眼就能看出不同！</li>
+                        <li>122mm炮弹的威力：能炸毁一栋<strong>小楼房</strong>（想象一下有多猛！）</li>
+                        <li>军博园里还有<strong>60式152mm</strong>和<strong>66式152mm</strong>牵引式榴弹炮（需要车拉），和83式形成对比！</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 10px;"><strong>适龄解读</strong>：自行火炮就像"会自己跑的大炮"——打完就跑，敌人找不到！</p>
+            </div>
+            
+            <!-- 6.5 60式152mm加榴炮 -->
+            <div class="equipment-card"><h4>💥 6.5 60式152mm加榴炮（"重型火力"）</h4>
+                
+                <table class="spec-table">
+                    <tr><th>项目</th><th>参数</th></tr>
+                    <tr><td><strong>身份</strong></td><td><strong>牵引式</strong>大口径火炮（需要车拉）</td></tr>
+                    <tr><td><strong>研制年代</strong></td><td>1960年代</td></tr>
+                    <tr><td><strong>口径</strong></td><td>152mm（大口径！炮弹像小西瓜那么大！）</td></tr>
+                    <tr><td><strong>最大射程</strong></td><td>约17公里</td></tr>
+                    <tr><td><strong>特点</strong></td><td>威力巨大——152mm炮弹能炸毁敌人工事、炸塌楼房！</td></tr>
+                    <tr><td><strong>缺点</strong></td><td>需要牵引车拉着走，反应慢（打完一炮，要等车来拉才能换地方）</td></tr>
+                </table>
+
+                <div class="story-box">
+                    <h5>📖 60式152mm加榴炮的故事</h5>
+                    <p>60式是"老大哥炮"——它的口径大（152mm），威力猛，但<strong>需要别的车拉着走</strong>。这就有一个问题：如果敌人发现了你的位置，向你开炮，你还要等牵引车来把你拉走——这就慢了！所以现代军队更喜欢<strong>自行火炮</strong>（自己会跑）。但牵引式火炮也有优点：<strong>便宜、结构简单、容易维修</strong>。就像你自己有车（自行式）和打滴滴（牵引式）——自己有车方便，但养车贵；打滴滴便宜，但要用的时候得等。</p>
+                </div>
+
+                <div class="fun-facts">
+                    <h5>🤔 趣味知识</h5>
+                    <ul>
+                        <li>152mm炮弹的弹头比<strong>可乐罐还大</strong>（想象一下被打中会怎么样！）</li>
+                        <li>60式是<strong>师级部队</strong>的支援火炮（每个步兵师都有一批152mm炮，进攻时先让火炮炸一遍敌人！）</li>
+                        <li>它的炮管<strong>很长</strong>（为了打得远），远远就能认出来！</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 10px;"><strong>适龄解读</strong>：牵引式火炮就像"大炮要别人背"——虽然麻烦点，但火力不差！</p>
+            </div>
+            
+            <!-- 6.6 66式152mm榴弹炮 -->
+            <div class="equipment-card"><h4>💥 6.6 66式152mm榴弹炮（"师级重炮"）</h4>
+                
+                <table class="spec-table">
+                    <tr><th>项目</th><th>参数</th></tr>
+                    <tr><td><strong>身份</strong></td><td><strong>师属</strong>大口径榴弹炮（每个步兵师都有）</td></tr>
+                    <tr><td><strong>研制年代</strong></td><td>1960年代</td></tr>
+                    <tr><td><strong>口径</strong></td><td>152mm（和60式一样大！）</td></tr>
+                    <tr><td><strong>最大射程</strong></td><td>约17公里</td></tr>
+                    <tr><td><strong>特点</strong></td><td>产量大、可靠性高、是中国陆军师级部队的标准装备</td></tr>
+                    <tr><td><strong>和60式的区别</strong></td><td>66式是<strong>榴弹炮</strong>（弹道弯曲，适合打隐蔽目标），60式是<strong>加榴炮</strong>（兼具加农炮和榴弹炮特点）</td></tr>
+                </table>
+
+                <div class="story-box">
+                    <h5>📖 66式榴弹炮的故事</h5>
+                    <p>66式是"师级重炮"——在中国陆军的编制里，每个<strong>步兵师</strong>都有一批152mm榴弹炮。进攻前，先让火炮炸一遍敌人的阵地（这叫"火力准备"），把敌人的工事、碉堡、机枪阵地都炸烂，然后步兵才冲上去。这样步兵的伤亡就小多了！66式榴弹炮生产了很多，是中国陆军的"老伙计"。它和60式加榴炮的区别是：66式的<strong>弹道更弯曲</strong>（像抛弧线一样飞过去），能打中躲在山后面的敌人！</p>
+                </div>
+
+                <div class="fun-facts">
+                    <h5>🤔 趣味知识</h5>
+                    <ul>
+                        <li>66式的<strong>炮轮是钢制的</strong>（看起来像小火车轮子！），能用卡车快速牵引转移</li>
+                        <li>它的<strong>炮口有制退器</strong>（像一朵花一样绽放在炮口，用来减少后坐力！）</li>
+                        <li>152mm榴弹炮的<strong>弹头里有引信</strong>（打到目标后延迟爆炸，能炸出更多破片！）</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 10px;"><strong>适龄解读</strong>：66式就像"老大哥炮"——个子大、威力大、部队的依靠！</p>
+            </div>
+            
+            <!-- 6.7 59式130mm加农炮 -->
+            <div class="equipment-card"><h4>💥 6.7 59式130mm加农炮（"远程狙击手"）</h4>
+                
+                <table class="spec-table">
+                    <tr><th>项目</th><th>参数</th></tr>
+                    <tr><td><strong>身份</strong></td><td><strong>加农炮</strong>（炮管长、射程远、弹道平直）</td></tr>
+                    <tr><td><strong>研制年代</strong></td><td>1950年代</td></tr>
+                    <tr><td><strong>口径</strong></td><td>130mm</td></tr>
+                    <tr><td><strong>最大射程</strong></td><td>约27公里（比152mm榴弹炮还远！）</td></tr>
+                    <tr><td><strong>特点</strong></td><td>射程远、弹道平直（像"直射"一样，打得准！）</td></tr>
+                    <tr><td><strong>缺点</strong></td><td>炮管太长，容易被敌人发现（要好好伪装！）</td></tr>
+                </table>
+
+                <div class="story-box">
+                    <h5>📖 59式130mm加农炮的故事</h5>
+                    <p>59式130mm加农炮是"远程狙击手"——它的炮管特别长（为了把炮弹"推"得更远），能打27公里！这比152mm榴弹炮（17公里）远了10公里。它的弹道很平直（不像榴弹炮那样抛弧线），所以打得准——就像用<strong>狙击枪</strong>打靶，而不是用<strong>散弹枪</strong>。但它的炮管太长，在战场上不容易隐蔽（远远就能看到一根长管子竖在那里！），所以要用伪装网盖起来，或者躲在树林里。</p>
+                </div>
+
+                <div class="fun-facts">
+                    <h5>🤔 趣味知识</h5>
+                    <ul>
+                        <li>59式130mm加农炮的<strong>炮管特别长</strong>（是所有火炮里最长的之一！），远远就能认出来</li>
+                        <li>它的任务是<strong>打远距离目标</strong>：敌人还在20多公里外，就能打得到！</li>
+                        <li>"加农炮"和"榴弹炮"的区别：加农炮<strong>炮管长、弹道平直</strong>（像直射）；榴弹炮<strong>炮管短一点、弹道弯曲</strong>（像抛弧线）</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 10px;"><strong>适龄解读</strong>：加农炮就像"远程狙击枪"——打得远、打得准，但要找到好位置！</p>
+            </div>
+            
+            <div class="task-box">
+                <h4>📋 第六层研学任务</h4>
+                <ul class="task-list">
+                    <li><strong>火炮分类</strong>：哪些火炮是"自己会跑"的？哪些是"要车拉"的？</li>
+                    <li><strong>比一比</strong>：高射炮和普通火炮有什么不同？（提示：仰角、射高、用途）</li>
+                    <li><strong>想一想</strong>：为什么要有"自行火炮"和"牵引火炮"两种？（提示：成本 vs 机动性）</li>
+                    <li><strong>量一量</strong>：用脚步量一量——哪种火炮的炮管最长？（提示：59式130mm加农炮！）</li>
+                    <li><strong>画一画</strong>：画一张"火炮家族图"——把高射炮、榴弹炮、加农炮、自行火炮都画进去！</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 第七层：世界主力装备对比 -->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">7</div>
+                <div class="layer-title">🌍 世界主力装备对比</div>
+            </div>
+            
+            <p style="margin-bottom: 15px;">了解中国装备，也要看看<strong>世界其他国家</strong>的水平：</p>
+            
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>对比项目</th>
+                        <th>🇨🇳 中国</th>
+                        <th>🇺🇸 美国</th>
+                        <th>🇷🇺 俄罗斯</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>主力战斗机</strong></td>
+                        <td>歼-20（隐形）、歼-16、歼-10C</td>
+                        <td>F-22、F-35（都是隐形）</td>
+                        <td>Su-57（隐形）、Su-35</td>
+                    </tr>
+                    <tr>
+                        <td><strong>主力运输机</strong></td>
+                        <td>运-20（大型，200吨级）</td>
+                        <td>C-5M（超大）、C-17（大型）</td>
+                        <td>Il-76（大型）、Il-78（加油机）</td>
+                    </tr>
+                    <tr>
+                        <td><strong>主力坦克</strong></td>
+                        <td>99A（世界顶尖）、96B</td>
+                        <td>M1A2（很重、很贵）</td>
+                        <td>T-14（新式）、T-90M</td>
+                    </tr>
+                    <tr>
+                        <td><strong>主力火炮</strong></td>
+                        <td>PCL-181（卡车炮，世界级！）</td>
+                        <td>M777（轻量化）、M109</td>
+                        <td>2S35（联盟-SV）、2S19</td>
+                    </tr>
+                    <tr>
+                        <td><strong>特点总结</strong></td>
+                        <td>发展最快，近10年"下饺子"</td>
+                        <td>全球部署，技术最强</td>
+                        <td>继承苏联家底，火力猛</td>
+                    </tr>
+                    <tr>
+                        <td><strong>中国差距/优势</strong></td>
+                        <td>—（自己）</td>
+                        <td>发动机仍有一定差距，但差距在缩小</td>
+                        <td>火力已接近或局部超过</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="story-box">
+                <h5>📖 为什么美国战机都是"隐形"的？</h5>
+                <p>"隐形"不是让你看不见飞机，而是让<strong>雷达看不到</strong>。雷达就像"无线电眼睛"——它发出无线电波，碰到飞机就会反弹回来，从而发现飞机。隐形飞机把机身设计成<strong>特殊形状</strong>（棱棱角角），让无线电波<strong>反射到别的方向</strong>（不弹回雷达），雷达就收不到回波，发现不了飞机！中国的歼-20也是隐形战机——想一想：如果打仗时，敌人看不到你的飞机，但你能看到敌人的飞机，是不是很占便宜？</p>
+            </div>
+            
+            <div class="task-box">
+                <h4>📋 第七层研学任务</h4>
+                <ul class="task-list">
+                    <li><strong>画对比表</strong>：中国、美国、俄罗斯的主力装备，你更喜欢哪个？为什么？</li>
+                    <li><strong>想一想</strong>：为什么美国战机都是"隐形"的？（提示：隐形 = 不容易被雷达发现）</li>
+                    <li><strong>查一查</strong>：歼-20是什么时候首飞的？（答案：2011年）</li>
+                    <li><strong>写一写</strong>：如果让你当一天"装备部长"，你会给中国军队买什么新装备？（发挥想象力！）</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 第八层：湛江军港 + 中国海军发展 -->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">8</div>
+                <div class="layer-title">⚓ 湛江军港：为什么军博园建在这里</div>
+            </div>
+            
+            <div class="layer-content" style="background: #f4ead8; border-radius: 8px; padding: 20px; margin: 15px 0;">
+                <h4 style="color: #4a6741; margin-bottom: 10px;">🌊 湛江为什么是海军重镇</h4>
+                <p style="margin-bottom: 10px;">军博园不是"随便"建在湛江的。湛江是<strong>中国人民解放军南部战区海军</strong>（原南海舰队）的大本营：</p>
+                <ul style="padding-left: 20px; line-height: 2;">
+                    <li><strong>天然良港</strong>：湛江湾水深避风、口窄便守</li>
+                    <li><strong>战略位置</strong>：正对南海、控制西太平洋海上通道</li>
+                    <li><strong>历史积累</strong>：1955 年南海舰队在此成立；2016 年改称"南部战区海军"</li>
+                    <li><strong>军民融合</strong>：军人 / 军属在城市人口占比较高，军博园就是"家门口"的军事科普</li>
+                </ul>
+            </div>
+            
+            <div class="layer-content" style="background: #f4ead8; border-radius: 8px; padding: 20px; margin: 15px 0;">
+                <h4 style="color: #4a6741; margin-bottom: 10px;">📅 中国海军 70 年简史（附对照）</h4>
+                <ul style="padding-left: 20px; line-height: 1.9;">
+                    <li><strong>1949</strong>：人民海军成立（"华东军区海军"）——几乎没有大舰</li>
+                    <li><strong>1950s</strong>：苏联技术援助，开始有了驱逐舰、护卫舰雏形</li>
+                    <li><strong>1960s-70s</strong>：自力更生造船，051 型驱逐舰"鞍山"号试航，初步形成远洋能力</li>
+                    <li><strong>1980s-90s</strong>：现代化改装起步，引进 "现代级" 驱逐舰</li>
+                    <li><strong>2000s</strong>：052B/C 驱逐舰下水，首次拥有相控阵雷达</li>
+                    <li><strong>2010s</strong>：航母"辽宁"号、国产航母"山东"号相继服役，052D、055 型驱逐舰批量建造</li>
+                    <li><strong>2020s</strong>：003 型航母（福建号）电磁弹射、076 型两栖攻击舰、东风快递 —— 成为全球最大规模海军之一</li>
+                </ul>
+            </div>
+            
+            <div class="layer-content" style="background: #faf2e0; border-radius: 8px; padding: 20px; margin: 15px 0;">
+                <h4 style="color: #856404; margin-bottom: 10px;">👨‍👩‍👧 家长讲解话术合集</h4>
+                
+                <div style="background: white; border-radius: 6px; padding: 12px; margin: 10px 0; font-size: 14px;">
+                    <strong>💬 看到 59 式坦克时</strong>：<br>
+                    "59 式坦克是 1959 年国庆 10 周年献礼装备，仿苏联 T-54A，生产了 1 万多辆。它是整整一代中国军人眼里'坦克'的定义，到现在还有部分在训练部队服役。"
+                </div>
+                
+                <div style="background: white; border-radius: 6px; padding: 12px; margin: 10px 0; font-size: 14px;">
+                    <strong>💬 看到飞机类时</strong>：<br>
+                    "这些飞机背后，是从歼-5（1956）到歼-20（2017）几十年的追赶。当年我们连自己的发动机都造不出来，现在的歼-20 已经是世界顶尖水平。"
+                </div>
+                
+                <div style="background: white; border-radius: 6px; padding: 12px; margin: 10px 0; font-size: 14px;">
+                    <strong>💬 看到火炮类时</strong>：<br>
+                    "看炮管有多长、炮弹口径有多大——这是一门炮'能打多远、打多准'的基本参数。陆军火炮从'抬着打'到现在'自行火炮+卫星定位'，就是一部中国工业史。"
+                </div>
+                
+                <div style="background: white; border-radius: 6px; padding: 12px; margin: 10px 0; font-size: 14px;">
+                    <strong>💬 谈"和平"时</strong>：<br>
+                    "我们看这些武器不是为了好战。正因为我们有自己强大的装备，才能保卫和平、让别国不敢欺负我们。能用它们的国家，才有资格选择不用它们。"
+                </div>
+            </div>
+        </div>
+        
+        <!-- 第九层：冷知识合集 -->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">9</div>
+                <div class="layer-title">🧊 军博园 15 个冷知识</div>
+            </div>
+            
+            <div style="background: linear-gradient(135deg, #fff8dc 0%, #f2e8d5 100%); border-left: 5px solid #4a6741; border-radius: 6px; padding: 14px 18px; margin: 10px 0;">1. <strong>59 式坦克</strong>服役时间超过 <strong>60 年</strong>，是全世界"服役最久"的主战坦克之一。</div>
+            <div style="background: linear-gradient(135deg, #fff8dc 0%, #f2e8d5 100%); border-left: 5px solid #4a6741; border-radius: 6px; padding: 14px 18px; margin: 10px 0;">2. <strong>歼-6</strong>是中国空军有史以来装备数量最多的一款战斗机，总产量超过 5000 架。</div>
+            <div style="background: linear-gradient(135deg, #fff8dc 0%, #f2e8d5 100%); border-left: 5px solid #4a6741; border-radius: 6px; padding: 14px 18px; margin: 10px 0;">3. <strong>运-8</strong>的机尾有一个独特的"大门"，是空投装备用的——空中直接推出大件。</div>
+            <div style="background: linear-gradient(135deg, #fff8dc 0%, #f2e8d5 100%); border-left: 5px solid #4a6741; border-radius: 6px; padding: 14px 18px; margin: 10px 0;">4. 火炮的"<strong>口径</strong>"（如 122mm）指炮管内壁直径——越大威力越大、炮弹越贵。</div>
+            <div style="background: linear-gradient(135deg, #fff8dc 0%, #f2e8d5 100%); border-left: 5px solid #4a6741; border-radius: 6px; padding: 14px 18px; margin: 10px 0;">5. <strong>63A 式水陆坦克</strong>是少数能从军舰上直接下水冲滩的坦克，浮渡靠船体本身+喷水推进。</div>
+            <div style="background: linear-gradient(135deg, #fff8dc 0%, #f2e8d5 100%); border-left: 5px solid #4a6741; border-radius: 6px; padding: 14px 18px; margin: 10px 0;">6. <strong>轰-6</strong>是中国战略轰炸机的主力，仿自苏联图-16，但国产已改进到"轰-6K"能打远程巡航导弹。</div>
+            <div style="background: linear-gradient(135deg, #fff8dc 0%, #f2e8d5 100%); border-left: 5px solid #4a6741; border-radius: 6px; padding: 14px 18px; margin: 10px 0;">7. 一辆 59 式坦克重约 <strong>36 吨</strong>——相当于 36 辆普通轿车。</div>
+            <div style="background: linear-gradient(135deg, #fff8dc 0%, #f2e8d5 100%); border-left: 5px solid #4a6741; border-radius: 6px; padding: 14px 18px; margin: 10px 0;">8. 坦克的"<strong>履带</strong>"每行驶 3000-5000 公里需要大修；一条履带由上百块"履带板"拼成。</div>
+            <div style="background: linear-gradient(135deg, #fff8dc 0%, #f2e8d5 100%); border-left: 5px solid #4a6741; border-radius: 6px; padding: 14px 18px; margin: 10px 0;">9. 战斗机飞行员 G 力训练可承受 <strong>9G</strong>（相当于体重的 9 倍压在身上）——普通人 3G 就晕了。</div>
+            <div style="background: linear-gradient(135deg, #fff8dc 0%, #f2e8d5 100%); border-left: 5px solid #4a6741; border-radius: 6px; padding: 14px 18px; margin: 10px 0;">10. <strong>57mm 高射炮</strong>的有效射高约 5000-6000 米，射速每门每分钟 60 发——专打低空飞机。</div>
+            <div style="background: linear-gradient(135deg, #fff8dc 0%, #f2e8d5 100%); border-left: 5px solid #4a6741; border-radius: 6px; padding: 14px 18px; margin: 10px 0;">11. <strong>83 式自行加榴炮</strong>（152mm）射程达 30 公里——从湛江可以打到 30 公里外的某个点。</div>
+            <div style="background: linear-gradient(135deg, #fff8dc 0%, #f2e8d5 100%); border-left: 5px solid #4a6741; border-radius: 6px; padding: 14px 18px; margin: 10px 0;">12. 军博园部分装备是<strong>退役后运输过来</strong>的，车身上还能看到战术编号、使用痕迹。</div>
+            <div style="background: linear-gradient(135deg, #fff8dc 0%, #f2e8d5 100%); border-left: 5px solid #4a6741; border-radius: 6px; padding: 14px 18px; margin: 10px 0;">13. 军博园海上装备区有退役<strong>潜艇</strong>可以上舰参观——全国屈指可数。</div>
+            <div style="background: linear-gradient(135deg, #fff8dc 0%, #f2e8d5 100%); border-left: 5px solid #4a6741; border-radius: 6px; padding: 14px 18px; margin: 10px 0;">14. 军博园建成于 <strong>2006 年</strong>，是中国南方最大的综合性军事主题公园。</div>
+            <div style="background: linear-gradient(135deg, #fff8dc 0%, #f2e8d5 100%); border-left: 5px solid #4a6741; border-radius: 6px; padding: 14px 18px; margin: 10px 0;">15. 每年 <strong>4 月 23 日人民海军节</strong>，湛江军港会向社会开放部分舰艇供参观——是全国最近距离看真军舰的机会之一。</div>
+        </div>
+        
+        <!-- 第十层：研学任务总汇 -->
+        <div class="layer">
+            <div class="layer-header">
+                <div class="layer-num">10</div>
+                <div class="layer-title">📝 研学任务总汇</div>
+            </div>
+            
+            <div class="task-box">
+                <h4>🎒 出发前任务（在家里准备）</h4>
+                <ul class="task-list">
+                    <li>复习装备知识：飞机类/坦克类/火炮类，分别有什么特点？</li>
+                    <li>准备观察工具：笔记本、铅笔、照相机（手机）</li>
+                    <li>预习原理类比：吹纸条（飞机）、拖拉机（坦克）、弹弓（火炮）</li>
+                    <li>查一查：你最想看哪件装备？为什么？（写在笔记本上，到了现场先找它！）</li>
+                </ul>
+            </div>
+            
+            <div class="task-box">
+                <h4>👀 博览园内任务（现场观察）</h4>
+                <ul class="task-list">
+                    <li><strong>飞机剪影绘图</strong>：画下每架飞机的形状（侧面）</li>
+                    <li><strong>坦克观察</strong>：数一数：59式有几对负重轮？（答案：5对！）</li>
+                    <li><strong>火炮测量</strong>：用脚步量一量：哪种火炮的炮管最长？</li>
+                    <li><strong>模拟指挥官</strong>：如果让你指挥这些装备，你怎么排兵布阵？</li>
+                    <li><strong>拍照记录</strong>：和你最喜欢的装备合个影！回家后给爸爸妈妈介绍它</li>
+                </ul>
+            </div>
+            
+            <div class="task-box">
+                <h4>🏠 回家后任务（总结收获）</h4>
+                <ul class="task-list">
+                    <li><strong>画装备册</strong>：画一画你最喜欢的3件装备，标注它们的特点</li>
+                    <li><strong>写观察日记</strong>：假如你是指挥官，你怎么使用这些装备？</li>
+                    <li><strong>比较现代</strong>：现在的中国装备和1950年代比，进步有多大？</li>
+                    <li><strong>分享给同学</strong>：把你在军博园看到的东西，讲给班里的同学听！</li>
+                </ul>
+            </div>
+
+            <div class="story-box">
+                <h5>📖 写给小朋友的话</h5>
+                <p>军事装备看起来"冷冰冰"，但其实它们背后有很多<strong>人的故事</strong>——设计它们的工程师、制造它们的工人、操作它们的士兵……每一件装备都凝聚了很多人的心血。参观时，不要只看到"铁疙瘩"，要想到：这背后是<strong>一个国家从弱到强的历史</strong>。希望你能从中学到：做事要<strong>认真、坚持、不怕困难</strong>——就像中国军工科学家那样！</p>
+            </div>
+        </div>
+        
+        <div class="nav-links">
+            <a href="南海一号博物馆_知识树.html">← 上一站：南海一号博物馆</a>
+            <a href="粤西小小探险家_研学手册.html">返回：研学手册目录 →</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>粤西小小探险家 · 家长引导手册</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #FAFBFC; color: #2D3748;
+    line-height: 1.75;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    font-size: 14px;
+  }
+
+  /* ===== A4 Page Container ===== */
+  .page {
+    width: 210mm; min-height: 297mm; margin: 0 auto 20px auto;
+    background: #fff; position: relative; overflow: hidden;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.08); page-break-after: always;
+    page-break-inside: avoid;
+  }
+  .page:last-child { page-break-after: avoid; margin-bottom: 40px; }
+  .page-inner { padding: 16mm 18mm; height: 100%; position: relative; }
+
+  /* ========== 封面 ========== */
+  .cover-parent {
+    background: linear-gradient(145deg, #1A365D 0%, #2B6CB0 40%, #3182CE 70%, #4299E1 100%);
+    color: white; display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; position: relative; min-height: 297mm;
+  }
+  .cover-parent::before {
+    content:''; position:absolute; top:-80px; right:-100px; width:320px; height:320px;
+    border-radius:50%; background:rgba(255,255,255,0.04);
+  }
+  .cover-parent::after {
+    content:''; position:absolute; bottom:-60px; left:-80px; width:240px; height:240px;
+    border-radius:50%; background:rgba(255,214,0,0.06);
+  }
+  .cp-badge {
+    display:inline-block; background:#FFD600; color:#1A365D; font-size:12px;
+    padding:5px 20px; border-radius:20px; font-weight:800; letter-spacing:3px;
+    margin-bottom:20px; text-transform:uppercase;
+  }
+  .cp h1 { font-size:34px; font-weight:900; line-height:1.3; margin-bottom:8px;
+    text-shadow: 0 3px 16px rgba(0,0,0,.25); letter-spacing:3px; }
+  .cp h2 { font-size:17px; font-weight:400; opacity:.85; margin-bottom:24px; letter-spacing:1px; }
+  .cp-sub { font-size:13px; opacity:.65; margin-top:8px; }
+  .cp-icon-row { display:flex; gap:24px; margin-top:28px; justify-content:center; }
+  .cp-icon-item { display:flex;flex-direction:column;align-items:center;gap:6px; }
+  .cp-emoji { font-size:32px; }
+  .cp-label { font-size:11px; opacity:.7; }
+
+  /* ===== 内页通用 ===== */
+  .ph-blue {
+    display:flex; justify-content:space-between; align-items:flex-end;
+    border-bottom:3px solid #4299E1; padding-bottom:8px; margin-bottom:14px;
+  }
+  .ph-blue h3 { font-size:19px; font-weight:800; color:#1A365D; }
+  .ph-blue p { font-size:11px; color:#888; margin-top:1px; }
+  .ph-num {
+    display:inline-block; background:#2B6CB0; color:white; font-size:22px; font-weight:900;
+    width:42px; height:42px; border-radius:50%; line-height:42px; text-align:center;
+  }
+
+  /* ===== 章节卡片 ===== */
+  .section-card {
+    background:#EBF8FF; border-left:4px solid #3182CE; border-radius:0 10px 10px 0;
+    padding:12px 16px; margin-bottom:12px;
+  }
+  .sec-title { font-size:15px; font-weight:700; color:#2B6CB0; margin-bottom:6px; display:flex;align-items:center;gap:6px; }
+  .sec-body { font-size:13px; color:#444; line-height:1.8; }
+
+  /* ===== 对话框样式 ===== */
+  .dialogue-box {
+    background:#FFFDE7; border:2px solid #FFE082; border-radius:12px;
+    padding:12px 16px; margin-bottom:12px; position:relative;
+  }
+  .dialogue-box::before {
+    content:'💬'; position:absolute; top:-12px; left:16px; background:#fff;
+    padding:0 6px; font-size:16px;
+  }
+  .dlg-title { font-size:14px; font-weight:700; color:#F57F17; margin-bottom:6px; }
+  .dlg-text { font-size:13px; color:#555; line-height:1.85; }
+  .dlg-hint { font-size:12px; color:#888; font-style:italic; margin-top:6px; border-top:1px dashed #E0E0E0; padding-top:6px; }
+
+  /* ===== 知识拓展框 ===== */
+  .knowledge-box {
+    background:#F3EFFF; border:1px solid #C4B5FD; border-radius:10px;
+    padding:12px 14px; margin-bottom:12px;
+  }
+  .kb-title { font-size:14px; font-weight:700; color:#6D28D9; margin-bottom:6px; display:flex;align-items:center;gap:6px; }
+  .kb-body { font-size:12.5px; color:#555; line-height:1.8; }
+
+  /* ===== 安全提示框（醒目）===== */
+  .safety-box {
+    background:#FEF2F2; border:2px solid #FCA5A5; border-radius:10px;
+    padding:12px 14px; margin-bottom:12px;
+  }
+  .sb-title { font-size:14px; font-weight:700; color:#DC2626; margin-bottom:6px; display:flex;align-items:center;gap:6px; }
+  .sb-body { font-size:12.5px; color:#555; line-height:1.8; }
+  .sb-list { padding-left:16px; margin:6px 0 0 0; }
+  .sb-list li { margin-bottom:3px; color:#666; }
+
+  /* ===== 任务引导框 ===== */
+  .task-guide {
+    background:#F0FDF4; border:1px solid #86EFAC; border-radius:10px;
+    padding:12px 14px; margin-bottom:12px;
+  }
+  .tg-title { font-size:14px; font-weight:700; color:#166534; margin-bottom:6px; display:flex;align-items:center;gap:6px; }
+  .tg-body { font-size:13px; color:#444; line-height:1.8; }
+
+  /* ===== 时间线提示 ===== */
+  .time-tip {
+    background:#FEF3C7; border-radius:8px; padding:8px 12px; margin-bottom:10px;
+    display:flex; align-items:center; gap:8px; font-size:13px; color:#92400E;
+  }
+
+  /* ===== 标签 ===== */
+  .tag-red { background:#FEE2E2;color:#DC2626;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;}
+  .tag-green { background:#DCFCE7;color:#166534;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;}
+  .tag-blue { background:#DBEAFE;color:#1D4ED8;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;}
+  .tag-yellow { background:#FEF9C3;color:#854D0E;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;}
+
+  /* ===== 两列布局 ===== */
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .col-card { background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:12px; }
+  .cc-title { font-size:13px; font-weight:700; color:#334155; margin-bottom:6px; }
+  .cc-body { font-size:12.5px; color:#555; line-height:1.7; }
+
+  /* ===== 打印控制 ===== */
+  @media print {
+    body { background: #fff; }
+    .page { box-shadow:none; margin:0; page-break-after: always; }
+    .page:last-child { page-break-after: avoid; }
+  }
+
+  /* 装饰线 */
+  .wave-line { height:4px; background:repeating-linear-gradient(90deg, #3182CE 0, #3182CE 10px, transparent 10px, transparent 16px); opacity:.15; border-radius:2px; margin:10px 0; }
+
+  /* 图片引用区 */
+  .img-ref { text-align:center;margin:10px 0;background:#F8FAFC;border:1px dashed #CBD5E1;border-radius:8px;padding:8px; }
+  .img-ref img { max-width:100%;border-radius:6px;border:1px solid #E2E8F0;max-height:120px;object-fit:cover;}
+  .img-ref p { font-size:10px;color:#94A3B8;margin-top:4px; }
+
+/* ===== PDF 打印分页保护（自动注入） ===== */
+@media print, screen {
+  .layer, .artifact-card, .cold-fact, .parent-tip, .analogy,
+  .task-box, .onsite-list, .diagram, .ship-structure,
+  .img-grid figure, .comparison-table, .warning, .notice,
+  .image-placeholder, .timeline-item, .card, .intro,
+  figure {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  h1, h2, h3, h3.sub, h4, .layer-title, .layer-header {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+  table, tr, thead, tbody { page-break-inside: avoid !important; break-inside: avoid !important; }
+  img { page-break-inside: avoid !important; break-inside: avoid !important; max-width: 100% !important; }
+  .page {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+  .page:last-child { page-break-after: avoid !important; break-after: avoid !important; }
+}
+/* ===== /PDF 打印分页保护 ===== */
+</style>
+</head>
+<body>
+
+
+<!-- ============================================================ -->
+<!-- P1：封面 -->
+<!-- ============================================================ -->
+<div class="page cover-parent cp">
+  <div class="cp-badge">📋 家长专用 · 引导手册</div>
+  <h1>粤西小小探险家<br>家长引导手册</h1>
+  <h2>深圳 → 湛江 → 阳江 · 五天四夜自驾研学</h2>
+
+  <p style="font-size:15px;opacity:.8;line-height:1.8;max-width:420px;">
+    帮助你把一次家庭旅行变成孩子的<strong>沉浸式学习体验</strong><br>
+    每一站都有引导话术、知识储备和安全预案
+  </p>
+
+  <div style="background:rgba(255,255,255,.1);border-radius:14px;padding:16px 24px;margin-top:20px;text-align:left;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.15);max-width:400px;">
+    <p style="font-size:13px;opacity:.85;margin-bottom:6px;"><strong>👶 适用对象：</strong>小学低年级学生 · ________ 小学 ______ 年级</p>
+    <p style="font-size:13px;opacity:.85;margin-bottom:6px;"><strong>📅 出发日期：</strong>_____年 _____月 _____日 至 _____月 _____日（参考行程：2026年5月1日—5月5日）</p>
+    <p style="font-size:13px;opacity:.85;"><strong>🎯 设计目标：</strong>观察力·表达力·好奇心·文化认知</p>
+  </div>
+
+  <div class="cp-icon-row">
+    <div class="cp-icon-item"><span class="cp-emoji">🗣️</span><span class="cp-label">引导话术</span></div>
+    <div class="cp-icon-item"><span class="cp-emoji">🧠</span><span class="cp-label">知识拓展</span></div>
+    <div class="cp-icon-item"><span class="cp-emoji">🛡️</span><span class="cp-label">安全预案</span></div>
+    <div class="cp-icon-item"><span class="cp-emoji">✍️</span><span class="cp-label">复盘方法</span></div>
+  </div>
+
+  <p class="cp-sub">🌿 拾风出品 · 配合《粤西小小探险家研学任务册》使用</p>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- P2：总览 + 使用指南 + D1赤坎老街 -->
+<!-- ============================================================ -->
+<div class="page">
+  <div class="page-inner">
+
+    <!-- 总览 -->
+    <div class="ph-blue">
+      <div><h3>📖 手册使用总览</h3><p>怎么用好这本家长指南</p></div>
+      <div class="ph-num">📋</div>
+    </div>
+    <div class="wave-line"></div>
+
+    <!-- 三大原则 -->
+    <div class="two-col" style="margin-bottom:14px;">
+      <div class="col-card">
+        <div class="cc-title">🎯 核心原则一：提问 > 告知</div>
+        <div class="cc-body">孩子问你"这是什么？"的时候，<strong>先反问"你觉得呢？"</strong>，等他猜一轮再给出答案。保护他的好奇心比给他正确答案更重要。</div>
+      </div>
+      <div class="col-card">
+        <div class="cc-title">🎯 核心原则二：体验 > 书写</div>
+        <div class="cc-body">研学手册里的书写任务是辅助工具，<strong>不是考试卷</strong>。孩子不想写就别强迫，口头讨论一样有效。画画比写字更重要。</div>
+      </div>
+      <div class="col-card">
+        <div class="cc-title">🎯 核心原则三：发现 > 走马观花</div>
+        <div class="cc-body">与其赶着走完所有景点，不如在一个地方停下来，让孩子多看两分钟、多问一个问题。<strong>慢下来才有深度。</strong></div>
+      </div>
+      <div class="col-card">
+        <div class="cc-title">⏰ 最佳节奏建议</div>
+        <div class="cc-body">每站预留<strong>比攻略多30%</strong>的弹性时间。孩子对某个东西特别感兴趣时，允许临时加时。每天至少留1小时自由探索时间。</div>
+      </div>
+    </div>
+
+    <!-- 每日流程模板 -->
+    <div class="section-card">
+      <div class="sec-title">🔄 每日标准流程（建议严格执行）</div>
+      <div class="sec-body">
+        <table style="width:100%;font-size:13px;border-collapse:collapse;">
+          <tr style="background:#DBEAFE;"><th style="padding:6px 10px;text-align:left;">时间段</th><th style="padding:6px 10px;text-align:left;">动作</th><th style="padding:6px 10px;text-align:left;">要点</th></tr>
+          <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:6px 10px;"><b>出门前 2分钟</b></td><td style="padding:6px 10px;">翻到当天页面</td><td style="padding:6px 10px;">预告今天要做什么，建立期待感</td></tr>
+          <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:6px 10px;"><b>路上/车程中</b></td><td style="padding:6px 10px;">聊天铺垫</td><td style="padding:6px 10px;">用下方的"出发前对话"预热知识点</td></tr>
+          <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:6px 10px;"><b>到达景点后</b></td><td style="padding:6px 10px;">自由观察 5 分钟</td><td style="padding:6px 10px;">不要急着布置任务！让孩子自己先感受</td></tr>
+          <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:6px 10px;"><b>游览过程中</b></td><td style="padding:6px 10px;">适时引导</td></td><td style="padding:6px 10px;">用"引导话术"自然地抛出问题</td></tr>
+          <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:6px 10px;"><b>离开景点前</b></td><td style="padding:6px 10px;">快速回顾</td></td><td style="padding:6px 10px;">"刚才最让你惊讶的是什么？"</td></tr>
+          <tr><td style="padding:6px 10px;"><b>回酒店后</b></td><td style="padding:6px 10px;">填手册+点亮勋章</td></td><td style="padding:6px 10px;">趁记忆新鲜完成书写/绘画任务</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- D1 开始 -->
+    <div class="ph-blue" style="margin-top:18px;border-bottom-color:#D97706;">
+      <div><h3 style="color:#92400E;">Day 1 · 5月1日 赤坎老街 🏛️</h3><p>百年骑楼 · 建筑启蒙 · 雨天友好</p></div>
+      <div class="ph-num" style="background:#D97706;">1</div>
+    </div>
+    <div class="wave-line"></div>
+
+    <!-- 出发前对话 -->
+    <div class="dialogue-box">
+      <div class="dlg-title">🚗 车上对话（深圳→湛江路上）</div>
+      <div class="dlg-text">
+        <p><b>Q："你知道湛江在哪里吗？"</b><br>A：（等孩子回答或猜测后补充）湛江在广东的最西边，靠海边，是中国海军南海舰队的大本营！我们这次要去一个叫"赤坎"的老城区，那里的房子有100多年历史了。</p>
+        <p style="margin-top:6px;"><b>Q："100年前的房子和现在的房子有什么不一样？"</b><br>A：那时候没有空调、没有电梯，但是他们的房子有一个很聪明的设计——楼下是走廊，下雨天走在里面都淋不湿！这种房子叫"骑楼"，一会儿你自己去找找看。</p>
+      </div>
+      <div class="dlg-hint">💡 目的：建立期待感 + 预埋"骑楼"概念关键词，到了现场孩子会主动寻找。</div>
+    </div>
+
+    <!-- 知识拓展 -->
+    <div class="knowledge-box">
+      <div class="kb-title">🧠 家长知识库：赤坎老街的前世今生</div>
+      <div class="kb-body">
+        <p><b>历史背景：</b>赤坎（Chikan）原是一个古商埠，1899年法国强租广州湾（即今湛江市区），赤坎成为法租界的一部分。因此这里融合了<strong>中式骑楼建筑风格与法式建筑元素</strong>，形成独特的"南洋骑楼"风貌。</p>
+        <p style="margin-top:6px;"><b>什么是骑楼：</b>"骑楼"字面意思是"骑在马背上"——楼房的一楼向内退让，形成一条有顶棚的人行走廊（柱廊）。这种设计源于东南亚和华南沿海地区，适应炎热多雨气候。广东、广西、福建、海南都有大量骑楼建筑遗存。</p>
+        <p style="margin-top:6px;"><b>值得指给孩子看的关键点：</b></p>
+        <ul style="padding-left:18px;margin-top:4px;">
+          <li>骑楼的<strong>连续柱廊</strong>——一根根圆形柱子像士兵列队一样整齐排列</li>
+          <li>不同样式的<strong>门窗</strong>——拱形门、雕花木门、铁闸门、趟拢门</li>
+          <li><b>许爱周故居</b>——本地著名商人豪宅（大通街附近）</li>
+          <li><b>广州湾商会旧址</b>——了解当年的商业繁荣</li>
+          <li>老街上的<strong>小吃摊</strong>——簸箕炊（米制糕点，小朋友喜欢）</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 现场引导话术 -->
+    <div class="task-guide">
+      <div class="tg-title">🎤 现场引导话术速查表</div>
+      <div class="tg-body">
+        <p><b>→ 到达老街入口时：</b></p>
+        <p style="color:#166534;background:#ECFDF5;padding:8px;border-radius:6px;margin:4px 0;">"哇，你看这些房子的下面是不是有一条走廊？就像给每个人搭了一个遮雨棚！你觉得为什么要这样设计呀？"<br>
+        <span style="font-size:11px;color:#666;">→ 引导方向：功能思考（遮阳/避雨/通风/商业用途）</span></p>
+
+        <p style="margin-top:8px;"><b>→ 找到漂亮的门时（对应任务一）：</b></p>
+        <p style="color:#166534;background:#ECFDF5;padding:8px;border-radius:6px;margin:4px 0;">"快看这个门！它是什么形状的？你觉得以前住在这里的是有钱人还是普通人？为什么这么想？"<br>
+        <span style="font-size:11px;color:#666;">→ 引导方向：观察细节 + 推理判断能力</span></p>
+
+        <p style="margin-top:8px;"><b>→ 数柱子时（对应任务二）：</b></p>
+        <p style="color:#166534;background:#ECFDF5;padding:8px;border-radius:6px;margin:4px 0;">"我们来玩个游戏好不好？从这头走到那头，数数有多少根大柱子支撑着上面的楼房？你可以一边走一边用手指点着数哦！"<br>
+        <span style="font-size:11px;color:#666;">→ 引导方向：数学计数 + 空间感知</span></p>
+
+        <p style="margin-top:8px;"><b>→ 孩子说"好旧啊/好破啊"时：</b></p>
+        <p style="color:#166534;background:#ECFDF5;padding:8px;border-radius:6px;margin:4px 0;">"是有点旧了，但你想一想，这些房子已经站在这里100年了！它们见过很多很多人来来往往。如果你能跟100年前的一个小朋友对话，你想问他什么？"<br>
+        <span style="font-size:11px;color:#666;">→ 引导方向：培养历史共情能力，而不是嫌弃老旧</span></p>
+      </div>
+    </div>
+
+    <!-- D1安全提示 -->
+    <div class="safety-box">
+      <div class="sb-title">⚠️ Day 1 安全 & 实操提醒</div>
+      <div class="sb-body">
+        <ul class="sb-list">
+          <li><b>5/1 有中雨！</b>骑楼廊正好可以避雨，把雨天变成"找门游戏"的优势场景</li>
+          <li>老街地面可能不平（青石板路），<strong>牵好老人小孩</strong></li>
+          <li>小巷子可能比较窄，注意避开电动车/摩托车</li>
+          <li>老街内小吃摊很多，<strong>先确认食材新鲜度再买</strong>给孩子吃</li>
+          <li>带一把折叠伞 + 给孩子穿防滑鞋</li>
+          <li>如果雨太大，可缩短老街行程，提前去金沙湾或回酒店</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- P3：D2 军博园 + 特呈岛 -->
+<!-- ============================================================ -->
+<div class="page">
+  <div class="page-inner">
+
+    <div class="ph-blue" style="border-bottom-color:#15803D;">
+      <div><h3 style="color:#15803D;">Day 2（上午）· 军事博览园 🎖️</h3><p>国防教育 · 装备认知 · 男娃天堂</p></div>
+      <div class="ph-num" style="background:#15803D;">2A</div>
+    </div>
+    <div class="wave-line"></div>
+
+    <!-- 出发前对话 -->
+    <div class="dialogue-box">
+      <div class="dlg-title">🚗 早上出发前（酒店早餐时）</div>
+      <div class="dlg-text">
+        <p><b>Q："你知道中国有哪些军种吗？"</b><br>A：中国人民解放军有陆军、海军、空军、火箭军、战略支援部队……而湛江是<strong>南海舰队</strong>的重要基地哦！也就是说，这里有好多好多真正的军舰和飞机。</p>
+        <p style="margin-top:6px;"><b>Q："军博园里展示的飞机坦克是真的还是模型？"</b><br>A：都是<strong>退役的真家伙</strong>！它们曾经保卫过我们的国家，现在退役了当"老师"。就像爷爷退休了也可以教小朋友道理一样 😄</p>
+      </div>
+      <div class="dlg-hint">💡 用"退役的老师"做类比，孩子立刻能理解为什么装备在公园里展览。</div>
+    </div>
+
+        <!-- 知识扩展：六层知识树深度版 -->
+    <div class="knowledge-box" style="border-color:#7E57C2;background:#F5F0FF;">
+      <div class="kb-title" style="color:#512DA8;">🧠 家长知识库（深度版）：军博园365号潜艇六层知识树</div>
+      <div class="kb-body" style="font-size:12.5px;line-height:1.9;">
+
+        <p style="margin-bottom:6px;"><b>📍 第一层：展品身份卡（告诉孩子的基本信息）</b></p>
+        <div style="background:#EDE7F6;padding:6px 10px;border-radius:6px;margin-bottom:8px;font-size:12px;">
+          这艘潜艇叫<strong>365号（远征65号）</strong>，型号是<strong>877EKM型</strong>（北约叫"Kilo/基洛级"，苏联绰号"比目鱼"）。它是<strong>1995年</strong>来中国的，在南海巡逻了超过25年，2023年退役。国内<strong>唯一</strong>向公众开放的基洛级潜艇！
+        </div>
+
+        <p style="margin-bottom:4px;"><b>🔬 第二层：核心原理（孩子会问"它怎么工作？"）</b></p>
+        <div style="background:#E8F5E9;padding:6px 10px;border-radius:6px;margin-bottom:8px;font-size:12px;line-height:1.8;">
+          → <b>怎么潜下去？</b>压载水舱充水 = 变重下沉；排水 = 变轻上浮。（类比：游泳时吸气浮起来、吐气沉下去）<br>
+          → <b>怎么"看"外面？</b>声呐 = 用耳朵"看"！发射声波，听回声判断距离和方位。（类比：捂住眼睛，靠声音判断周围有什么）<br>
+          → <b>靠什么动力？</b>柴油发电机 + 电池（AIP = 不依赖空气推进）。水面用柴油机充电；水下用电池驱动电动机。<br>
+          → <b>艇员怎么呼吸？</b>制氧机 + 吸收二氧化碳的设备，空气循环使用。（类比：鱼缸的增氧泵，但人是靠机器循环空气）
+        </div>
+
+        <p style="margin-bottom:4px;"><b>📜 第三层：发展故事（时间线，培养历史感）</b></p>
+        <div style="background:#FFF9C4;padding:6px 10px;border-radius:6px;margin-bottom:8px;font-size:12px;line-height:1.8;">
+          <b>1776年</b> → 美国"海龟号"：世界上第一艘军用潜艇（美国独立战争，大卫·布什内尔发明）<br>
+          <b>1900年</b> → 美国"霍兰"号：现代潜艇雏形（约翰·霍兰设计，被美国海军正式采用）<br>
+          <b>二战</b> → 德国"狼群战术"：多艘U型艇编队攻击（基洛级的安静基因正是为了对付这种战术而进化）<br>
+          <b>1954年</b> → 美国"鹦鹉螺"号：世界上第一艘核潜艇（可以潜航几个月不用上浮！）<br>
+          <b>1974年</b> → 苏联启动877型（基洛级）研发，目标是造出世界上最安静的常规潜艇<br>
+          <b>1980年</b> → 首艘基洛级下水，被西方称为"大洋黑洞"——因为在声呐上几乎"消失"了<br>
+          <b>1995年</b> → 中国引进首批基洛级（365号就是其中之一！），大幅提升水下作战能力<br>
+          <b>今天</b> → AIP潜艇时代：更安静、潜航更久（德国212/214、日本苍龙、中国039C）
+        </div>
+
+        <p style="margin-bottom:4px;"><b>🔍 第四层：365号特别之处（展品深读，参观前必读）</b></p>
+        <div style="background:#E3F2FD;padding:6px 10px;border-radius:6px;margin-bottom:8px;font-size:12px;line-height:1.8;">
+          <b>🌑 为什么叫"大洋黑洞"？</b><br>
+          噪音极低！基洛级优化后噪音约105分贝（接近海洋背景噪音）。秘密武器：消音瓦 + 减震基座 + 七叶大侧斜螺旋桨。西方声呐很难探测到它！<br><br>
+          <b>🚪 艇内6个舱段（双壳结构，预留浮力30%）：</b><br>
+          第1舱：鱼雷舱（6具533mm发射管，最多带18枚鱼雷/导弹）<br>
+          第2舱：指挥室+电瓶室（上层是指挥中心，下层是电瓶室）<br>
+          第3舱：寝室+厨房（艇员睡觉吃饭的地方，床铺很窄！高个子要蜷着睡）<br>
+          第4舱：柴油发电机舱（水面航行时发电充电的"心脏"）<br>
+          第5舱：主推进电动机舱（水下航行的动力来源，超级安静！）<br>
+          第6舱：备用电动机舱（应急备用，确保不会"熄火"）<br><br>
+          <b>👁 参观时特别要看的5个地方：</b><br>
+          ① <b>舱口</b>：狭小的圆形舱门，成年人要弯腰钻过（小心碰头！）<br>
+          ② <b>潜望镜</b>：可以亲手转动！用它可以"偷看"水面上的景色<br>
+          ③ <b>鱼雷发射管</b>：巨大的金属管子，6具533mm，威力超强<br>
+          ④ <b>舵轮</b>：像开车一样操控潜艇上下左右，试试能不能转得动<br>
+          ⑤ <b>艇员床铺</b>：非常窄小，高个子要蜷着睡（感受一下艇员多辛苦！）
+        </div>
+
+        <p style="margin-bottom:4px;"><b>🌍 第五层：世界各国现役主力潜艇（延伸知识，小学男生超爱听）</b></p>
+        <div style="background:#FCE4EC;padding:6px 10px;border-radius:6px;margin-bottom:8px;font-size:12px;line-height:1.8;">
+          <b>⚓ 常规动力 vs 核动力（简单对比）</b>：常规动力 = 柴油+电池，潜航几天要上浮充电，噪音更小；核动力 = 核反应堆供能，可以潜航几个月，不需要上浮，更隐蔽。<br><br>
+          <b>🇨🇳 中国现役主力</b>：039C型"元级"（常规AIP，世界先进）+ 093型（攻击核潜艇）+ 094型（战略核潜艇，带核导弹）+ 096型（研发中，无轴泵推技术）<br>
+          <b>🇺🇸 美国现役主力</b>：弗吉尼亚级（攻击核潜艇，静音极强，最新批次装高超音速导弹）+ 俄亥俄级（战略核潜艇，带20枚三叉戟导弹）<br>
+          <b>🇷🇺 俄罗斯现役主力</b>：拉达级（常规AIP）+ 北风之神级（战略核潜艇，最安静的核潜艇之一）+ 基洛级（出口主力，中国也有）<br>
+          <b>🇩🇪 德国现役主力</b>：212A/214型（AIP燃料电池，世界最安静常规潜艇之一，出口希腊、韩国等）<br>
+          <b>🇯🇻 日本现役主力</b>：苍龙级 + 大鲸级（AIP斯特林发动机，亚洲最强常规潜艇，吨位超大）<br>
+          <b>🇫🇷 法国现役主力</b>：鲉鱼级（常规，出口很多国家）+ 凯旋级（战略核潜艇，M51导弹射程1万公里）<br>
+          <b>🇸🇪 瑞典特色</b>：哥特兰级（AIP斯特林发动机，世界上第一艘AIP潜艇，曾被美国租用来训练反潜）
+        </div>
+
+        <p style="margin-bottom:4px;"><b>💬 第六层：研学任务设计（落地到参观过程）</b></p>
+        <div style="background:#FFF8E1;padding:6px 10px;border-radius:6px;margin-bottom:6px;font-size:12px;line-height:1.8;">
+          <b>🔍 进舱前先想一想（激发好奇心）：</b>① 潜艇在水下怎么知道自己在哪儿？（提示：不能用GPS哦！）② 如果潜艇在水下没电了会怎样？③ 潜艇兵在里面最长要待多少天不能上岸？<br><br>
+          <b>🕵️ 舱内探索打卡（找/数/比/想）：</b>找一找鱼雷发射管在哪里（第1舱）→ 数一数舱与舱之间有多少个圆形舱门（约5-6个，钻过去要低头！）→ 比一比艇员的床铺和你家的床哪个大 → 转一转潜望镜（如果能操作的话）<br><br>
+          <b>💬 参观后一句话表达：</b>鼓励孩子用一句话告诉爸爸妈妈最惊奇的发现。"如果让你设计一艘未来的潜艇，你会加什么功能？"
+        </div>
+
+        <div style="background:#E8F5E9;padding:6px 10px;border-radius:6px;font-size:11px;color:#2E7D32;">
+          <b>💡 家长提示：</b>当孩子问"鱼雷是什么？""为什么潜艇能潜那么深？"时，你可以从上面四层知识中找到答案！鼓励孩子用自己的话表达，不要代写。
+        </div>
+      </div>
+    </div>
+
+    <!-- 现场引导 -->
+    <div class="task-guide">
+      <div class="tg-title">🎤 现场引导话术</div>
+      <div class="tg-body">
+        <p><b>→ 进入园区看到第一架飞机时：</b></p>
+        <p style="color:#166534;background:#ECFDF5;padding:8px;border-radius:6px;margin:4px 0;">"哇！！这是真的飞机诶！你看看它的翅膀和普通飞机有什么不一样？（引导发现机翼形状差异）你觉得它是用来做什么的——运人还是打仗？"<br>
+        <span style="font-size:11px;color:#666;">→ 观察外形特征 + 功能推理</span></p>
+
+        <p style="margin-top:8px;"><b>→ 装备搜索任务（任务一时）：</b></p>
+        <p style="color:#166534;background:#ECFDF5;padding:8px;border-radius:6px;margin:4px 0;">"我们现在来玩'军事侦探'游戏吧！你的任务是在这个园子里找到4种不同的武器装备。找到了就告诉我，我帮你拍照留念！看谁找得最快！"<br>
+        <span style="font-size:11px;color:#666;">→ 游戏化任务布置，避免"作业感"</span></p>
+
+        <p style="margin-top:8px;"><b>→ 比身高任务（任务二）时：</b></p>
+        <p style="color:#166534;background:#ECFDF5;padding:8px;border-radius:6px;margin:4px 0;">"你去选一个你最感兴趣的装备，站在旁边我给你拍张合影。哇——它比你高好多！你觉得大概有几个你那么高？（可以用身体丈量：张开手臂大概1米多）"<br>
+        <span style="font-size:11px;color:#666;">→ 建立尺度感，把抽象数字变成直观感受</span></p>
+
+        <p style="margin-top:8px;"><b>→ 孩子问"这个能打死多少人"时：</b></p>
+        <p style="color:#166534;background:#ECFDF5;padding:8px;border-radius:6px;margin:4px 0;">"这个问题很好。其实军队制造这些装备不是为了伤害人，而是为了<strong>保护我们的国家不被别人欺负</strong>。就像你有书包保护书本、家里有门锁保护家人一样。和平才是最重要的。"<br>
+        <span style="font-size:11px;color:#666;">→ 不回避暴力话题，但导向正向价值观</span></p>
+      </div>
+    </div>
+
+    <!-- D2上午安全 -->
+    <div class="safety-box">
+      <div class="sb-title">⚠️ 军博园安全提醒</div>
+      <div class="sb-body">
+        <ul class="sb-list">
+          <li>户外展区为主，<b>5/2紫外线极强</b>，全员涂SPF50+防晒，戴帽子</li>
+          <li>部分装备允许攀爬拍照，但<strong>务必看清安全警示标识</strong></li>
+          <li>装备表面夏季高温可达60°C+，<strong>防止烫伤</strong>（尤其是金属部位）</li>
+          <li>园区面积不小，给孩子带一个<strong>小望远镜玩具</strong>增加代入感</li>
+          <li>建议自带水壶，景区内饮水点有限</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 分割：下午特呈岛 -->
+    <div style="text-align:center;margin:18px 0 12px;">
+      <span style="background:#DCFCE7;color:#15803D;padding:4px 16px;border-radius:12px;font-size:12px;font-weight:600;">🌴 下午转场：特呈岛红树林</span>
+    </div>
+
+    <div class="ph-blue" style="border-bottom-color:#15803D;">
+      <div><h3 style="color:#15803D;">Day 2（下午）· 特呈岛 🌳</h3><p>生态科普 · 海岛探险 · 自然教育</p></div>
+      <div class="ph-num" style="background:#15803D;">2B</div>
+    </div>
+    <div class="wave-line"></div>
+
+    <!-- 特呈岛知识库 -->
+    <div class="knowledge-box" style="border-color:#86EFAC;background:#F0FDF4;">
+      <div class="kb-title" style="color:#15803D;">🧠 家长知识库：红树林生态系统</div>
+      <div class="kb-body">
+        <p><b>红树林为什么叫"红"树林？</b><br>树皮破损后会流出<strong>红色的单宁酸</strong>（tannin），古代用它来做红色染料。树本身是绿色的。</p>
+        <p style="margin-top:6px;"><b>红树林的特殊根部：</b>红树植物长有特殊的<strong>气根/支柱根</strong>（看起来像很多条腿或者手指头扎进泥里），作用是：
+        <ul style="padding-left:18px;margin-top:4px;">
+          <li>在松软的泥滩上固定植株不被冲走</li>
+          <li>帮助根部呼吸（泥土里缺氧）</li>
+          <li>减缓海浪能量，保护海岸线</li>
+        </ul></p>
+        <p style="margin-top:6px;"><b>红树林是"海洋幼儿园"：</b>大量鱼虾蟹贝类在红树林里产卵、育幼。全球约80%的热带海洋鱼类依赖红树林生存。</p>
+        <p style="margin-top:6px;"><b>特呈岛简介：</b>距离霞山码头仅15分钟船程的小岛，面积约3.6平方公里。岛上有500年以上树龄的古榕树群，以及成片的白骨壤红树林。</p>
+      </div>
+    </div>
+
+    <!-- 特呈岛引导 -->
+    <div class="dialogue-box">
+      <div class="dlg-title">🚢 坐船去岛上（船上对话）</div>
+      <div class="dlg-text">
+        <p><b>Q："我们要坐船去一个小岛！你知道岛是怎么形成的吗？"</b><br>A：（简单解释）有的岛是火山喷出来的（比如我们明天要去的湖光岩！），有的是海底的山冒出水面，有的是河流冲出来的沙子堆成的。特呈岛就是一个<strong>被海水包围的小块陆地</strong>。</p>
+        <p style="margin-top:6px;"><b>Q："岛上会有什么动物？"</b><br>A：岛上可能有螃蟹、寄居蟹、各种小鸟，还有可能在泥滩上发现跳弹涂鱼（一种会爬树的鱼！）。</p>
+      </div>
+    </div>
+
+    <div class="task-guide">
+      <div class="tg-title">🎤 现场引导话术</div>
+      <div class="tg-body">
+        <p><b>→ 进入红树林区域时：</b></p>
+        <p style="color:#166534;background:#ECFDF5;padding:8px;border-radius:6px;margin:4px 0;">"你看这些树的根！和你平时见过的树根一样吗？它们像什么？——像蜘蛛的腿？像很多条章鱼的触手？你画下来好不好？"<br>
+        <span style="font-size:11px;color:#666;">→ 对应任务三：红树林观察员</span></p>
+
+        <p style="margin-top:8px;"><b>→ 海滩寻宝（任务四）时：</b></p>
+        <p style="color:#166534;background:#ECFDF5;padding:8px;border-radius:6px;margin:4px 0;">"现在开始海滩寻宝行动！你找到什么有趣的东西就来告诉我。记住哦——只能用眼睛看，不认识的生物绝对不能用手碰！"<br>
+        <span style="font-size:11px;color:#666;">→ 强调安全规则的同时保持探索乐趣</span></p>
+
+        <p style="margin-top:8px;"><b>→ 发现螃蟹洞/寄居蟹时：</b></p>
+        <p style="color:#166534;background:#ECFDF5;padding:8px;border-radius:6px;margin:4px 0;">"你看那个小洞！谁住在里面？我们静静地等一下，看看会不会有小主人出来……（耐心等待）哇！是小螃蟹！你知道它为什么横着走路吗？因为它的腿关节结构决定的！"<br>
+        <span style="font-size:11px;color:#666;">→ 即时科普时刻，抓住孩子注意力最高的瞬间</span></p>
+      </div>
+    </div>
+
+    <div class="safety-box">
+      <div class="sb-title">⚠️ 特呈岛安全重点</div>
+      <div class="sb-body">
+        <ul class="sb-list">
+          <li><strong>⏰ 务必留意末班船时间！</strong>错过就要在岛上过夜了</li>
+          <li>红树林泥滩<strong>非常滑</strong>，给孩子穿防滑鞋/溯溪鞋最佳</li>
+          <li>海滩<strong>无救生员值守</strong>，下水必须家长全程陪同</li>
+          <li>不认识的海生物<strong>严禁触摸</strong>（水母、海蛇、某些螃蟹会夹人）</li>
+          <li>岛上蚊虫较多，备好驱蚊液</li>
+          <li>带一套换洗衣物（孩子玩水/踩泥滩后需要）</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- P4：D2晚 游船+光影秀 -->
+<!-- ============================================================ -->
+<div class="page">
+  <div class="page-inner">
+
+    <div class="ph-blue" style="border-bottom-color:#0369A1;">
+      <div><h3 style="color:#0369A1;">Day 2（傍晚）· 红嘴鸥游船 🚢</h3><p>十里军港 · 坐船出海 · 日落航次</p></div>
+      <div class="ph-num" style="background:#0369A1;">⛵</div>
+    </div>
+    <div class="wave-line"></div>
+
+    <div class="dialogue-box">
+      <div class="dlg-title">🚢 上船前的期待营造</div>
+      <div class="dlg-text">
+        <p><b>Q："你知道我们要去的港口叫什么名字吗？——十里军港！"</b><br>A：意思是这个港口很长很长，而且是中国海军<strong>南海舰队</strong>停泊军舰的地方！待会儿我们在船上就能看到真正的军舰——就是那种在海里航行、保家卫国的大船！</p>
+        <p style="margin-top:6px;"><b>Q："你猜我们能看见几种军舰？"</b><br>A：可能有驱逐舰（像海上跑得很快的战士）、护卫舰（保护其他船的）、补给舰（给别的船送饭送油的）……你来当小小侦察员，数数看能看到几种！</p>
+      </div>
+    </div>
+
+    <div class="knowledge-box">
+      <div class="kb-title">🧠 家长知识库：十里军港 & 南海舰队</div>
+      <div class="kb-body">
+        <p><b>十里军港：</b>湛江港是中国大陆最南端的深水良港之一，因港区绵延十余里而得名。它同时是<strong>民用港口</strong>（货物装卸）和<strong>军港</strong>（南海舰队驻地）。</p>
+        <p style="margin-top:6px;"><b>南海舰队：</b>中国人民解放军海军三大舰队之一（另两个是北海舰队、东海舰队），负责南海方向的防卫任务。司令部驻地在湛江。</p>
+        <p style="margin-top:6px;"><b>游船上可见的军舰类型：</b></p>
+        <ul style="padding-left:18px;margin-top:4px;">
+          <li><strong>驱逐舰</strong>：灰色大型战舰，"海上多面手"，防空反潜反舰全能</li>
+          <li><strong>护卫舰</strong>：比驱逐舰稍小，负责护航巡逻</li>
+          <li><strong>补给舰/综合补给舰</strong>：体型巨大，像"移动仓库"，为远洋编队提供油料弹药食品</li>
+          <li><strong>登陆舰</strong>：扁平宽大的船，可以把兵人和车辆送上岛屿/滩头</li>
+        </ul>
+        <p style="margin-top:6px;"><b>给孩子讲的数字：</b>一艘驱逐舰长约130-160米（差不多1.5个足球场那么长），满载排水量约6000-9000吨。</p>
+      </div>
+    </div>
+
+    <div class="task-guide">
+      <div class="tg-title">🎤 船上引导话术</div>
+      <div class="tg-body">
+        <p><b>→ 刚开船、看到第一批军舰时（高潮时刻！）：</b></p>
+        <p style="color:#166534;background:#ECFDF5;padding:8px;border-radius:6px;margin:4px 0;">"！！！快看那边！！！！那是真正的军舰！！和我们昨天在军博园看到的退役的不一样——这些是还在服役的！你能看出它们和普通的船有什么不一样吗？——对！上面有大炮、有雷达天线！"<br>
+        <span style="font-size:11px;color:#666;">→ 制造震撼感，连接昨天的军博园体验形成对比</span></p>
+
+        <p style="margin-top:8px;"><b>→ 军舰识别挑战（任务一）时：</b></p>
+        <p style="color:#166534;background:#ECFDF5;padding:8px;border-radius:6px;margin:4px 0;">"来，小小侦察员，启动你的任务模式！远处停着的那些灰色大军舰，你觉得哪些是打仗的、哪些是送东西的？用望远镜仔细看看——打仗的船上有大炮和导弹发射筒，送东西的船肚子大大的！"<br>
+        <span style="font-size:11px;color:#666;">→ 引导观察细节差异</span></p>
+
+        <p style="margin-top:8px;"><b>→ 日落时分（任务二）：</b></p>
+        <p style="color:#166534;background:#ECFDF5;padding:8px;border-radius:6px;margin:4px 0;">"快看太阳！它在往海平面掉下去啦！你看到了什么颜色？——金色？橘红色？紫色？大海变成了什么颜色？来，我们把这一刻的颜色记在手册上！"<br>
+        <span style="font-size:11px;color:#666;">→ 培养色彩观察力和美感</span></p>
+
+        <p style="margin-top:8px;"><b>→ 孩子问"军舰上有人吗"：</b></p>
+        <p style="color:#166534;background:#ECFDF5;padding:8px;border-radius:6px;margin:4px 0;">"当然有！每艘军舰上有几十到上百名海军叔叔在里面工作、生活。他们在船上吃饭、睡觉、训练，有时候一出海就是好几个月不靠岸。你想想，一直生活在船上是什么感觉？"<br>
+        <span style="font-size:11px;color:#666;">→ 引导同理心和职业认知</span></p>
+      </div>
+    </div>
+
+    <div class="safety-box">
+      <div class="sb-title">⚠️ 红嘴鸥游船安全</div>
+      <div class="sb-body">
+        <ul class="sb-list">
+          <li><b>提前网购船票</b>，五一现场排队可能超过1小时</li>
+          <li>甲板上风大浪急时，<strong>一手扶栏杆、一手牵孩子</strong></li>
+          <li>上层甲板视野好但风大（尤其日落航次），<strong>给孩子穿薄外套</strong></li>
+          <li>如果孩子晕船迹象（脸色苍白/打哈欠/犯困），立即换到下层舱位</li>
+          <li>提前准备晕船贴/薄荷糖备用</li>
+          <li>手机变焦功能帮孩子拍清远处军舰</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 分割：军港之夜 -->
+    <div style="text-align:center;margin:16px 0 10px;">
+      <span style="background:#FCE7F3;color:#BE185D;padding:4px 16px;border-radius:12px;font-size:12px;font-weight:600;">🎆 晚上：《军港之夜》光影秀</span>
+    </div>
+
+    <div class="dialogue-box" style="border-color:#FBCFE8;background:#FDF2F8;">
+      <div class="dlg-title" style="color:#BE185D;">🎆 演出前（晚餐时/候场时）</div>
+      <div class="dlg-text">
+        <p><b>Q："今天白天我们看了真军舰，晚上这些军舰会变身哦！"</b><br>A：有一艘退役的军舰（叫"湛江舰"），今晚它会变成一个巨大的"电影屏幕"！灯光打在上面，配合音乐和水幕，整艘船好像活过来了一样！</p>
+        <p style="margin-top:6px;"><b>Q："你觉得灯光会把军舰变成什么样子？"</b><br>A：（开放式）发光的巨龙？巨大的机器人？海底宫殿？我们待会儿看看谁猜得最接近！</p>
+      </div>
+      <div class="dlg-hint" style="border-top-color:#FBCFE8;">💡 白天坐船看真军舰 → 晚上看军舰"活了"，形成完美呼应。演出结束后问孩子"更喜欢哪种军舰？真的一样还是亮起来的更酷？"</div>
+    </div>
+
+    <div class="knowledge-box" style="border-color:#FBCFE8;background:#FDF2F8;">
+      <div class="kb-title" style="color:#BE185D;">🧠 关于《军港之夜》演出</div>
+      <div class="kb-body">
+        <p><b>演出形式：</b>国内首个以退役军舰作为投影幕布的大型实景演艺。采用3D Mapping技术（三维投影映射），将动态影像精确投射在不规则的舰体表面。</p>
+        <p style="margin-top:6px;"><b>舞台构成：</b></p>
+        <ul style="padding-left:18px;margin-top:4px;">
+          <li>退役"湛江舰"舰身 —— 主投影载体</li>
+          <li>400㎡海上机械舞台 —— 可升降/旋转的水上平台</li>
+          <li>激光水幕 —— 在水面投射影像</li>
+          <li>环绕音响系统</li>
+        </ul>
+        <p style="margin-top:6px;"><b>内容叙事线：</b>从近代海防史（鸦片战争时期湛江的抗法斗争）→ 新中国海军成立 → 现代航母时代 → 展望深蓝海军未来。约45分钟。</p>
+      </div>
+    </div>
+
+    <div class="task-guide">
+      <div class="tg-title">🎤 演出中/后的引导</div>
+      <div class="tg-body">
+        <p><b>→ 演出进行中（低声耳语式）：</b></p>
+        <p style="color:#166534;background:#ECFDF5;padding:8px;border-radius:6px;margin:4px 0;">（轻声）"你看到没——那道光是从哪里射过来的？军舰的哪一部分在发光？你觉得下一幕会发生什么？"<br>
+        <span style="font-size:11px;color:#666;">→ 保持观演礼仪的同时引导关注细节</span></p>
+
+        <p style="margin-top:8px;"><b>→ 演出结束（对应任务三打卡）：</b></p>
+        <p style="color:#166534;background:#ECFDF5;padding:8px;border-radius:6px;margin:4px 0;">"哇塞！！太酷了吧！！你觉得最震撼的是哪一幕？——是军舰变成龙的那一段吗？还是水幕上出现航空母舰的那一刻？来，我们在手册上记录下来！"<br>
+        <span style="font-size:11px;color:#666;">→ 及时捕捉情绪高点，转化为语言表达</span></p>
+
+        <p style="margin-top:8px;"><b>→ 回程路上（升华总结）：</b></p>
+        <p style="color:#166534;background:#ECFDF5;padding:8px;border-radius:6px;margin:4px 0;">"今天太丰富了！上午看了陆地上的装备，下午坐在船上看了海里的军舰，晚上又看了会发光的军舰。你觉得中国的海军厉害吗？"<br>
+        <span style="font-size:11px;color:#666;">→ 将一天三个活动串联成完整叙事</span></p>
+      </div>
+    </div>
+
+    <div class="safety-box">
+      <div class="sb-title">⚠️ 光影秀观演安全</div>
+      <div class="sb-body">
+        <ul class="sb-list">
+          <li><b>务必提前购票！</b>五一热门，现场大概率售罄</li>
+          <li>建议买第二场（~20:00），和游船衔接从容</li>
+          <li>海边夜间降温明显，<strong>全家备外套</strong>（即使5月也冷）</li>
+          <li>尽量提前30分钟到场选位，越早位置越好</li>
+          <li>演出音响很大，如孩子怕响声可准备降噪耳塞/棉花球</li>
+          <li>从南海宾馆过去仅10分钟车程，不用急赶路</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- P5：D3 湖光岩 + 吉兆湾 -->
+<!-- ============================================================ -->
+<div class="page">
+  <div class="page-inner">
+
+    <div class="ph-blue" style="border-bottom-color:#C2410C;">
+      <div><h3 style="color:#C2410C;">Day 3 · 湖光岩 🌋</h3><p>玛珥火山口湖 · 世界地质公园 · 最热一天</p></div>
+      <div class="ph-num" style="background:#C2410C;">3</div>
+    </div>
+    <div class="wave-line"></div>
+
+    <div class="time-tip">⏰ <b>重要提醒：</b>5/3 是全程最热的一天（预报32℃）！务必多喝水、防暑降温。</div>
+
+    <div class="dialogue-box">
+      <div class="dlg-title">🚗 前往湖光岩路上</div>
+      <div class="dlg-text">
+        <p><b>Q："你知道吗？我们今天要去看的地方，20万年以前是一座正在爆发的火山！"</b><br>A：对！地下滚烫的岩浆遇到了地下水，"轰"的一声产生了超级大的爆炸，炸出了一个圆圆的大坑。后来这个坑里积满了水，就成了今天的湖！</p>
+        <p style="margin-top:6px;"><b>Q："你觉得火山爆发是什么声音？"</b><br>A：（可以一起模仿）轰隆隆——！！！像打雷的声音乘以一百倍！而且还会喷出火红的石头和黑黑的烟尘……不过放心啦，这座火山已经睡了20万年不会再醒了 😄</p>
+      </div>
+    </div>
+
+    <div class="knowledge-box" style="border-color:#FED7AA;background:#FFF7ED;">
+      <div class="kb-title" style="color:#C2410C;">🧠 家长知识库：玛珥湖（Maar Lake）</div>
+      <div class="kb-body">
+        <p><b>什么是玛珥湖：</b>"玛珥"（Maar）是德语词汇，指由<strong>蒸汽岩浆爆炸</strong>（phreatomagmatic eruption）形成的低平火山口湖。与常见的锥形火山不同，玛珥火山口通常是圆形浅盆地。</p>
+        <p style="margin-top:6px;"><b>湖光岩数据：</b></p>
+        <ul style="padding-left:18px;margin-top:4px;">
+          <li>形成年代：约 <strong>20万年前</strong>（更新世晚期）</li>
+          <li>火山口直径：约 <strong>1.8公里</strong></li>
+          <li>湖泊面积：约 2.3 平方公里</li>
+          <li>湖水深度：最深约 <strong>20多米</strong></li>
+          <li>特殊之处：<strong>终年不干不溢</strong>——水位非常稳定，科学界尚未完全解释其原因</li>
+          <li>水质：清澈见底，透明度极高（可见水下数米）</li>
+        </ul>
+        <p style="margin-top:6px;"><b>世界地位：</b>湖光岩是中国乃至世界上罕见的典型玛珥湖，2006年被批准为<strong>国家地质公园</strong>，也是湛江唯一的国家AAAA级景区。</p>
+        <p style="margin-top:6px;"><b>园区主要看点：</strong>玛珥湖本体（环湖步道）、楞严寺（千年古刹）、望海楼（登高俯瞰全湖）、地震馆、清风林（热带植物园）、白衣庵。</p>
+      </div>
+    </div>
+
+    <div class="task-guide">
+      <div class="tg-title">🎤 现场引导话术</div>
+      <div class="tg-body">
+        <p><b>→ 第一眼看到湖光岩时（震撼时刻）：</b></p>
+        <p style="color:#166534;background:#ECFDF5;padding:8px;border-radius:6px;margin:4px 0;">"！！！！快看！！！这就是火山口变成的湖！！你看它的形状——圆不圆？像一个什么？——像一个大碗？像月亮？像桃心？你画在手册上！"<br>
+        <span style="font-size:11px;color:#666;">→ 对应任务一的"湖形判断"</span></p>
+
+        <p style="margin-top:8px;"><b>→ 五感侦探任务（任务一）：</b></p>
+        <p style="color:#166534;background:#ECFDF5;padding:8px;border-radius:6px;margin:4px 0;">"现在启动你的五感超能力！用眼睛看水的颜色，用鼻子闻空气的味道，用耳朵听周围的声音，用手摸摸水温（安全的位置哦）……告诉我你发现了什么？"<br>
+        <span style="font-size:11px;color:#666;">→ 系统性感官训练</span></p>
+
+        <p style="margin-top:8px;"><b>→ 测量火山口（任务二）时：</b></p>
+        <p style="color:#166534;background:#ECFDF5;padding:8px;border-radius:6px;margin:4px 0;">"这个火山口有多大呢？——直径1.8公里！你知道1.8公里有多长吗？如果我们学校操场跑一圈是400米的话，你要跑4圈半才等于这个火山口的宽度！相当于多少个足球场连起来？"<br>
+        <span style="font-size:11px;color:#666;">→ 把抽象数字转化为孩子可理解的参照系</span></p>
+
+        <p style="margin-top:8px;"><b>→ 湖边遇到猴子时（高频事件！）：</b></p>
+        <p style="color:#166534;background:#ECFDF5;padding:8px;border-radius:6px;margin:4px 0;">（压低声音，平静地）"看，有猴子！它们是这个公园的原住民哦。我们安静地看着就好，<strong>千万不要喂食、不要逗弄、不要靠近拍照</strong>。猴子虽然可爱但也会抢东西抓人的。我们把零食藏好，慢慢走过就好。"<br>
+        <span style="font-size:11px;color:#666;">→ 提前预警 + 行为指导，避免惊慌</span></p>
+      </div>
+    </div>
+
+    <div class="safety-box">
+      <div class="sb-title">⚠️ 湖光岩安全重点</div>
+      <div class="sb-body">
+        <ul class="sb-list">
+          <li><b>5/3 全天最高温 32℃</b>，每人至少带1L水，每30分钟喝一次</li>
+          <li>环湖步行道约2.5小时，<strong>老人可选观光车</strong>（节省体力）</li>
+          <li>带孩子建议只走半圈返回（约1-1.5小时）</li>
+          <li><b>猴子！猴子！猴子！</b>重要的事说三遍：不投喂、不靠近、不露食物</li>
+          <li>保管好所有零食、饮料、塑料袋（猴子会翻抢）</li>
+          <li>湖边栈道湿滑，牵好小孩</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 吉兆湾 -->
+    <div style="text-align:center;margin:16px 0 10px;">
+      <span style="background:#E0F2FE;color:#0369A1;padding:4px 16px;border-radius:12px;font-size:12px;font-weight:600;">🏖️ 下午顺路：吉兆湾踩水</span>
+    </div>
+
+    <div class="task-guide">
+      <div class="tg-title">🎤 吉兆湾沙滩引导</div>
+      <div class="tg-body">
+        <p><b>吉兆湾定位：</b>这是一个<strong>免费的、非商业化的天然海湾</strong>，不是正规海滨浴场。停留时间控制在45分钟左右即可。</p>
+        <p style="margin-top:6px;"><b>→ 沙滩实验（任务四）引导：</b></p>
+        <p style="color:#166534;background:#ECFDF5;padding:8px;border-radius:6px;margin:4px 0;">"来，我们一起做个实验！堆城堡比赛——看谁的城堡层数最多！（然后）你踩一脚湿沙子看看脚印像什么？——月亮？云朵？最后我们来数浪花，一分钟内你能数到几个？预备——开始！"<br>
+        <span style="font-size:11px;color:#666;">→ 玩中学：工程建造 + 形状联想 + 计数练习</span></p>
+        <p style="margin-top:6px;"><b>必带物品：</b>挖沙工具（小桶+铲子）、毛巾、一套换洗衣服、车载备用</p>
+      </div>
+    </div>
+
+    <div class="safety-box">
+      <div class="sb-title">⚠️ 吉兆湾安全</div>
+      <div class="sb-body">
+        <ul class="sb-list">
+          <li><strong>无救生员值守</strong>，下水 = 家长全程陪同 + 视线不离</li>
+          <li>免费海滩设施简陋（可能无冲洗处），自备毛巾+矿泉水冲脚</li>
+          <li>控制停留时长45分钟，确保天黑前到海陵岛</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- P6：D4 海丝馆南海一号 -->
+<!-- ============================================================ -->
+<div class="page">
+  <div class="page-inner">
+
+    <div class="ph-blue" style="border-bottom-color:#0E7490;">
+      <div><h3 style="color:#0E7490;">Day 4 · 南海一号海丝馆 ⚓</h3><p>800年沉船 · 海底考古 · 海上丝绸之路</p></div>
+      <div class="ph-num" style="background:#0E7490;">4</div>
+    </div>
+    <div class="wave-line"></div>
+
+    <div class="time-tip">⏰ <b>时间建议：</b>预留 2.5-3 小时，内容极其丰富，不要赶。</div>
+
+    <div class="dialogue-box">
+      <div class="dlg-title">🚗 前往海丝馆路上</div>
+      <div class="dlg-text">
+        <p><b>Q："如果让你穿越回800年前，你想做什么船？"</b><br>A：800年前是中国的南宋时期，那时候中国的造船技术和航海技术在全世界都是最厉害的！今天我们要去看一艘沉睡在海底800多年的真正古船——"南海一号"。</p>
+        <p style="margin-top:6px;"><b>Q："船在水底下泡了800年，为什么不会烂掉？"</b><br>A：这个问题太棒了！因为海底缺氧（氧气很少）、温度低、压力高，加上船被厚厚的泥沙覆盖住了，所以里面的木头保存得非常好。科学家们用了超级厉害的方法把它整体捞上来！</p>
+      </div>
+    </div>
+
+    <div class="knowledge-box" style="border-color:#A5F3FC;background:#ECFEFF;">
+      <div class="kb-title" style="color:#0E7490;">🧠 家长知识库：南海一号全解析</div>
+      <div class="kb-body">
+        <p><b>基本数据：</b></p>
+        <ul style="padding-left:18px;margin-top:4px;">
+          <li>沉没年代：南宋时期（约公元 1183-1279 年间）</li>
+          <li>发现时间：1987 年（中英合作勘探时偶然发现）</li>
+          <li>打捞时间：2007 年（整体打捞上岸）</li>
+          <li>船长：约 30 米 | 宽：约 10 米 | 高：约 3-4 米（残留）</li>
+          <li>载物：出水文物超过 <strong>18 万件</strong></li>
+        </ul>
+
+        <p style="margin-top:8px;"><b>为什么"南海一号"如此重要？</b></p>
+        <ol style="padding-left:20px;margin-top:4px;" start="1">
+          <li><b>年代最早</b>：目前世界上发现的年代最早、保存最完整的海上丝绸之路沉船</li>
+          <li><b>数量最多</b>：出水文物18万件+, 远超其他任何沉船</li>
+          <li><b>价值最高</b>：大量精美瓷器、金饰品、铜钱，估值无法估量</li>
+          <li><b>技术突破</b>：中国人首创的"整体打捞"方案——用一个巨型钢箱子把整艘船连同淤泥一起罩住，一次性吊起，是世界考古史上的创举</li>
+        </ol>
+
+        <p style="margin-top:8px;"><b>主要文物类别（馆内有实物展出）：</b></p>
+        <ul style="padding-left:18px;margin-top:4px;">
+          <li><strong>瓷器</strong>：以景德镇窑、龙泉窑青瓷为主，大量完好无损的宋代瓷器</li>
+          <li><strong>铜钱</strong>：万余枚宋代铜钱（最晚为南宋咸淳年间）</li>
+          <li><strong>金饰</strong>：金戒指、金手镯、金项链等，工艺精湛</li>
+          <li><strong>漆器/铜铁器</strong>：生活用品和船载工具</li>
+          <li><strong>船体本身</strong>：水密隔舱结构（中国古代造船黑科技）</li>
+        </ul>
+
+        <p style="margin-top:8px;"><b>博物馆亮点——"水晶宫"：</b>一个巨大的封闭玻璃水族箱式展馆，内部模拟海底环境，观众可以直接透过玻璃看到沉船本体及其周围的考古发掘现场。这是全馆<strong>最值得一看的核心展品</strong>。</p>
+
+        <p style="margin-top:8px;"><b>博物馆建筑设计：</b>五个弧形波浪造型，象征海洋波浪，与"海上丝绸之路"主题呼应。建筑面积约1.9万平方米。</p>
+      </div>
+    </div>
+
+    <div class="task-guide">
+      <div class="tg-title">🎤 馆内引导策略</div>
+      <div class="tg-body">
+        <p><b>→ 进馆前（建立参观目标）：</b></p>
+        <p style="color:#166534;background:#ECFDF5;padding:8px;border-radius:6px;margin:4px 0;">"今天我们是'海底考古小分队'！每个人的任务是在博物馆里找到5件最让你惊叹的东西。找到了就悄悄告诉我，我来帮你拍照记录！最后我们比比谁发现的宝贝最特别！"<br>
+        <span style="font-size:11px;color:#666;">→ 游戏化参观，赋予孩子"主动搜索者"角色</span></p>
+
+        <p style="margin-top:8px;"><b>→ 文物搜查任务（任务一）引导：</b></p>
+        <p style="color:#166534;background:#ECFDF5;padding:8px;border-radius:6px;margin:4px 0;">"来，打开你的搜查表格！我们先找瓷器——你看这些碗和盘子漂亮吗？800年前做的哦，到现在还没有裂！再找找有没有金币？——哇这个金项链好精致！你觉得是男船长戴的还是女乘客的？为什么？"<br>
+        <span style="font-size:11px;color:#666;">→ 边找边聊，引导观察细节+推理</span></p>
+
+        <p style="margin-top:8px;"><b>→ "假如你是南宋船长"（任务二）：</b></p>
+        <p style="color:#166534;background:#ECFDF5;padding:8px;border-radius:6px;margin:4px 0;">"闭上眼睛想象一下——你是800年前这艘船的船长。你要开船去很远很远的国外卖东西赚钱。你会带上什么东西去卖？（丝绸？茶叶？瓷器？）你要开到哪里去？（阿拉伯？印度？日本？）来，在你的手册上写下你的航海计划！"<br>
+        <span style="font-size:11px;color:#666;">→ 角色扮演激发想象力</span></p>
+
+        <p style="margin-top:8px;"><b>→ 到达"水晶宫"（全馆高潮）：</b></p>
+        <p style="color:#166534;background:#ECFDF5;padding:8px;border-radius:6px;margin:4px 0;">（放慢脚步，庄重地）"嘘……你现在看到的就是真正的'南海一号'。它在这里面已经躺了很久很久了。你看那些木头的轮廓——那就是800年前真正的船身。它曾经航行在大海上，装满了宝藏，然后沉入了海底，直到2007年才被人们重新发现。……你觉得这艘船当时发生了什么事才会沉下去？"<br>
+        <span style="font-size:11px;color:#666;">→ 营造敬畏感和历史厚重感</span></p>
+
+        <p style="margin-top:8px;"><b>→ 设计宝船任务（任务三）：</b></p>
+        <p style="color:#166534;background:#ECFDF5;padding:8px;border-radius:6px;margin:4px 0;">"看完南海一号的结构，你也来设计一艘属于你的古代帆船吧！给它起个名字！要有船身、桅杆、帆、还有旗帜。你的船是要去打仗的还是要去做生意的？"<br>
+        <span style="font-size:11px;color:#666;">→ 结合观察输出创作</span></p>
+      </div>
+    </div>
+
+    <div class="safety-box">
+      <div class="sb-title">⚠️ 海丝馆注意事项</div>
+      <div class="sb-body">
+        <ul class="sb-list">
+          <li>馆内有空调，是全天<strong>最好的休息调整场所</strong></li>
+          <li>"水晶宫"光线较暗，给孩子一点时间适应</li>
+          <li>馆内禁止使用闪光灯拍照</li>
+          <li>文物展柜<strong>不可触摸</strong>，提前告知孩子</li>
+          <li>如果孩子中途疲劳/失去兴趣，可在休息区长椅暂歇，不必强求看完每一个展品</li>
+          <li>出口处通常有纪念品商店，可考虑购买一本相关儿童读物作为延伸</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- P7：D5 返程 + 复盘方法论 + 应急预案 -->
+<!-- ============================================================ -->
+<div class="page">
+  <div class="page-inner">
+
+    <div class="ph-blue" style="border-bottom-color:#B45309;">
+      <div><h3 style="color:#B45309;">Day 5 · 返程日 + 旅行复盘 🏠</h3><p>7:00AM前上高速 · 服务区复盘 · 一分钟表达</p></div>
+      <div class="ph-num" style="background:#B45309;">5</div>
+    </div>
+    <div class="wave-line"></div>
+
+    <div class="time-tip" style="background:#FEE2E2;color:#DC2626;">⏰ ⚠️⚠️ 今日铁律：7:00AM前从海陵岛上高速！前一天晚上就把行李全部收好！</div>
+
+    <!-- 复盘方法论 -->
+    <div class="section-card" style="background:#FFFBEB;border-left-color:#F59E0B;">
+      <div class="sec-title" style="color:#B45309;">📝 旅行复盘方法论（家长版）</div>
+      <div class="sec-body">
+        <p><b>为什么复盘很重要？</b><br>复盘是把"经历"转化为"经验"的过程。没有复盘的旅行只是"去过"，有复盘的旅行才是"学到"。</p>
+        
+        <p style="margin-top:10px;"><b>🕐 复盘时机选择（推荐以下两个时段）：</b></p>
+        <ul style="padding-left:18px;margin-top:4px;">
+          <li><b>首选：返程途中的服务区</b>（约12:00左右到达东莞境内服务区，停车休息20-30分钟，利用这段时间做复盘。此时记忆还新鲜，孩子在车上也无聊）</li>
+          <li><b>备选：到家当晚或第二天</b>（如果返程太累，可以推迟到回家后再填手册复盘页）</li>
+        </ul>
+
+        <p style="margin-top:10px;"><b>🗣️ 复盘对话脚本（逐步推进）：</b></p>
+        
+        <p style="margin-top:8px;padding:8px;background:#FFFDE7;border-radius:6px;"><b>第一步：开放回顾（3-5分钟）</b><br>
+        "这5天我们去了好多地方呀！你还能记得我们都去了哪里吗？——对！湛江的老街、看坦克的公园、坐船看军舰的红树林岛、火山口湖、还有看古沉船的博物馆！"（帮孩子回忆，不强求全部记起）
+        </p>
+
+        <p style="margin-top:6px;padding:8px;background:#FFFDE7;border-radius:6px;"><b>第二步：最爱排行（5分钟）—— 对应手册复盘页</b><br>
+        "在这所有的活动中，<b>你最喜欢哪一个？</b>为什么是它而不是其他的？——嗯，因为可以坐船！那<b>最好吃的是什么呢？</b>——生蚝！哈哈确实好吃！<b>最让你惊讶的事情呢？</b>——原来火山口可以变成这么漂亮的湖！"
+        </p>
+
+        <p style="margin-top:6px;padding:8px;background:#FFFDE7;border-radius:6px;"><b>第三步：一句话收获（5分钟）</b><br>
+        "如果让你只用一句话告诉同学这次旅行怎么样，你会说什么？"（引导使用手册的"一分钟表达"模板）
+        <br><span style="font-size:12px;color:#666;">模板："五一假期我去了一趟广东西部（粤西）探险！我最难忘的是在______看到了______。我还知道了______这个新知识。下次我还想去______！"</span>
+        </p>
+
+        <p style="margin-top:6px;padding:8px;background:#FFFDE7;border-radius:6px;"><b>第四步：自我肯定（3分钟）—— 对应"写给自己的一句话"</b><br>
+        "这次旅行中，你觉得自己最棒的一件事是什么？——你坚持走完了整个红树林？你在军博园找到了全部四种装备？你敢在大家面前分享你的感受？……不管是什么，都很了不起！"（具体表扬行为而非泛泛夸奖"你真棒"）
+        </p>
+
+        <p style="margin-top:10px;"><b>🏅 勋章点亮仪式：</b><br>复盘完成后，和孩子一起逐一检查每一天的任务完成情况，点亮对应的勋章。如果某天的任务没有全部完成也没关系——<strong>过程比结果重要</strong>，只要认真参与了就可以获得勋章。
+        </p>
+
+        <p style="margin-top:10px;"><b>📸 建议产出：</b></p>
+        <ul style="padding-left:18px;margin-top:4px;">
+          <li>填写完成的研学手册（本身就是一份成果展示）</li>
+          <li>精选 10-15 张旅行照片打印出来，贴在手册背面或做成简易相册</li>
+          <li>如果孩子愿意，录一段1分钟的"旅行vlog"或语音日记</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 应急预案 -->
+    <div class="safety-box" style="border-color:#EF4444;background:#FEF2F2;">
+      <div class="sb-title" style="color:#DC2626;">🚨 全程应急预案速查</div>
+      <div class="sb-body">
+        
+        <p style="font-weight:700;color:#DC2626;margin-bottom:6px;">一、医疗应急</p>
+        <ul style="sb-list">
+          <li><b>随身药包：</b>晕车药、创可贴、碘伏棉签、退烧药（布洛芬/对乙酰氨基酚）、止泻药（蒙脱石散）、抗过敏药（氯雷他定）、驱蚊液</li>
+          <li><b>就近医院：</b>出发前在地图上标记途经城市的最近三甲医院
+            <br>• 湛江中心人民医院 / 湛江市第二人民医院
+            <br>• 阳江市人民医院
+            <br>• 深圳：深圳市人民医院 / 北大深圳医院</li>
+          <li><b>保险信息：</b>将旅游险/意外险保单号、理赔电话存在手机备忘录</li>
+          <li><b>常见情况处理：</b>
+            <br>• 中暑 → 移至阴凉处 + 补电解质水 + 物理降温 → 无缓解立即就医
+            <br>• 肠胃不适 → 暂停食用可疑食物 + 喝温水 + 止泻药 → 严重时就医
+            <br>• 擦伤/割伤 → 清水冲洗 → 碘伏消毒 → 创可贴/纱布包扎
+            <br>• 过敏反应（海鲜/虫咬）→ 立即停止接触 + 抗过敏药 → 呼吸困难立即拨打120
+          </li>
+        </ul>
+
+        <p style="font-weight:700;color:#DC2626;margin-top:12px;margin-bottom:6px;">二、交通应急</p>
+        <ul style="sb-list">
+          <li><b>车况异常：</b>高速上车辆故障 → 开双闪 + 放三角牌（150米外） → 人撤到护栏外 + 拖救援电话（保险公司/12122）</li>
+          <li><b>严重堵车：</b>D5返程遇极端拥堵 → 关注导航实时路况 → 备选绕行：从沙湖/司前下高速走地方公路</li>
+          <li><b>交通事故：</b>无人伤 → 拍照留存 + 快处快赔（交管12123APP） → 移至应急车道；有人伤 → 122 + 120 + 保险公司</li>
+        </ul>
+
+        <p style="font-weight:700;color:#DC2626;margin-top:12px;margin-bottom:6px;">三、人员走失预案</p>
+        <ul style="sb-list">
+          <li><b>预防优于应对：</b>每次下车前给孩子拍一张当日穿着照；给孩子佩戴定位手表/挂绳；约定"万一走散了就在原地等，不要跟着别人走"</li>
+          <li><b>若发生走失：</b>① 保持冷静不要恐慌乱跑 ② 立即在原地环顾搜寻 ③ 2分钟未果 → 请景点广播/工作人员协助 ④ 5分钟未果 → 拨打110 + 通知同行家属分头寻找</li>
+          <li><b>关键信息随身带：</b>孩子的姓名、血型、过敏史、近期照片放在钱包/手机锁屏备注</li>
+        </ul>
+
+        <p style="font-weight:700;color:#DC2626;margin-top:12px;margin-bottom:6px;">四、天气突变预案</p>
+        <ul style="sb-list">
+          <li><b>5/5 返程遇雷雨：</b>降速至60km/h以下 + 开雾灯/双闪 + 加大车距至150m以上 + 避开大型车辆旁侧</li>
+          <li><b>台风/暴雨预警：</b>密切关注气象App，如发布橙色以上预警 → 考虑提前一天返程或延期返程</li>
+          <li><b>户外活动遇突降暴雨：</b>立即进入室内/车内躲避；不在树下/广告牌/临时棚下停留</li>
+        </ul>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- P8：延伸学习资源 + 结束页 -->
+<!-- ============================================================ -->
+<div class="page">
+  <div class="page-inner">
+
+    <div class="ph-blue">
+      <div><h3>📚 延伸学习 & 家庭活动建议</h3><p>旅行结束后的持续发酵</p></div>
+      <div class="ph-num">📚</div>
+    </div>
+    <div class="wave-line"></div>
+
+    <div class="section-card">
+      <div class="sec-title">📖 回家后的延伸学习路径</div>
+      <div class="sec-body">
+        <p><b>路线一：深度阅读（适合喜欢读书的孩子）</b></p>
+        <ul style="padding-left:18px;margin-top:4px;">
+          <li><b>绘本推荐：</b>《神奇校车·海底探险》（海洋主题）、《中国古代航海故事》（海上丝绸之路入门）</li>
+          <li><b>桥梁书：</b>《DK儿童百科全书》— 查阅"火山""船舶""海军"相关章节</li>
+          <li><b>纪录片：</b>CCTV《南海一号》纪录片（B站/央视网可搜）、BBC《蓝色星球》（海洋生态）</li>
+        </ul>
+
+        <p style="margin-top:10px;"><b>路线二：动手实践（适合喜欢动手的孩子）</b></p>
+        <ul style="padding-left:18px;margin-top:4px;">
+          <li><b>造船挑战：</b>用橡皮泥/纸板/木棍制作一艘"南海二号"（发挥手册中设计的草图）</li>
+          <li><b>火山实验：</b>小苏打+醋+红色色素+洗洁精，在家模拟火山喷发（网上搜"家用火山实验"有详细教程）</li>
+          <li><b>美食复刻：</b>和孩子一起做"迷你版簸箕炊"（用米粉皮+花生酱+白糖，简化版）</li>
+        </ul>
+
+        <p style="margin-top:10px;"><b>路线三：表达输出（适合喜欢展示的孩子）</b></p>
+        <ul style="padding-left:18px;margin-top:4px;">
+          <li><b>班级分享：</b>用手册的"一分钟表达"模板准备返校分享</li>
+          <li><b>旅行手账：</b>将手册中的画作+照片整理成一页A3旅行手账海报</li>
+          <li><b>写作练笔：</b>"我最喜欢的旅行地点"作文（二年级约200-300字）</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-card" style="background:#F0FDF4;border-left-color:#22C55E;">
+      <div class="sec-title" style="color:#15803D;">🎯 本次旅行的核心教育目标达成自查</div>
+      <div class="sec-body">
+        <table style="width:100%;font-size:12.5px;border-collapse:collapse;margin-top:8px;">
+          <tr style="background:#DCFCE7;"><th style="padding:6px 10px;text-align:left;">维度</th><th style="padding:6px 10px;text-align:left;">预期收获</th><th style="padding:6px 10px;text-align:center;width:50px;">达成?</th></tr>
+          <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:6px 10px;">👁️ 观察力</td><td style="padding:6px 10px;">能主动发现并描述环境细节（建筑特点、装备形态、自然现象）</td><td style="padding:6px 10px;text-align:center;">☐</td></tr>
+          <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:6px 10px;">🗣️ 表达力</td><td style="padding:6px 10px;">能用完整句子描述所见所感，敢于分享观点</td><td style="padding:6px 10px;text-align:center;">☐</td></tr>
+          <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:6px 10px;">🤔 好奇心</td><td style="padding:6px 10px;">主动提出"为什么""怎么做"类的问题</td><td style="padding:6px 10px;text-align:center;">☐</td></tr>
+          <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:6px 10px;">📚 文化认知</td><td style="padding:6px 10px;">了解骑楼/红树林/玛珥湖/南海一号等核心知识点</td><td style="padding:6px 10px;text-align:center;">☐</td></tr>
+          <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:6px 10px;">🎨 创作输出</td><td style="padding:6px 10px;">完成了至少3幅画作/设计（建筑写生/风景/宝船）</td><td style="padding:6px 10px;text-align:center;">☐</td></tr>
+          <tr><td style="padding:6px 10px;">❤️ 情感体验</td><td style="padding:6px 10px;">表达了明确的喜爱/惊讶/敬佩情绪</td><td style="padding:6px 10px;text-align:center;">☐</td></tr>
+        </table>
+        <p style="font-size:11px;color:#999;margin-top:8px;text-align:center;">※ 此表供家长自行评估，无需给孩子打分。目的是帮助你了解孩子的成长轨迹。</p>
+      </div>
+    </div>
+
+    <div class="dialogue-box" style="border-color:#C4B5FD;background:#F5F3FF;">
+      <div class="dlg-title" style="color:#6D28D9;">💭 写给家长的一段话</div>
+      <div class="dlg-text" style="color:#444;">
+        <p>这本手册的本质，不是为了让孩子"学完"多少知识——<strong>而是为了在你和孩子之间创造更多高质量的互动时刻</strong>。</p>
+        <p style="margin-top:6px;">当他指着军舰兴奋地大喊时，你蹲下来和他一起看——这个画面，比他记住"驱逐舰有三个字"珍贵一万倍。</p>
+        <p style="margin-top:6px;">当她在红树林泥滩上小心翼翼地摸了一下气根然后咯咯笑时，你没有催促"快点走了"——这份耐心，是她以后探索世界的底气。</p>
+        <p style="margin-top:6px;">旅行终会结束，但这些共同经历的片段，会成为你们家庭记忆中最温暖的部分。</p>
+        <p style="margin-top:10px;text-align:right;font-style:italic;color:#6D28D9;">祝旅途愉快，享受每一刻 🌿</p>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:20px; font-size:11px; color:#AAA; line-height:1.8;">
+      — 家长引导手册完 —<br>
+      🌿 拾风出品 · 2026年4月 · 基于《粤西五一自驾攻略》定制生成<br>
+      配合《粤西小小探险家·研学任务册》同步使用效果更佳
+    </div>
+
+  </div>
+</div>
+
+
+</body>
+</html>

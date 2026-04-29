@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026五一粤西自驾攻略 · 深圳→湛江→阳江 5日（修订版）</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #FDF8F0; color: #3E2723; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 800px; margin: 0 auto; padding: 16px; }
+
+  /* ===== Hero ===== */
+  .hero {
+    background: linear-gradient(135deg, #1a5276 0%, #2e86c1 30%, #5dade2 60%, #85c1e9 100%);
+    border-radius: 16px; padding: 48px 32px; color: white; position: relative; overflow: hidden;
+    margin-bottom: 28px;
+  }
+  .hero::before { content:''; position:absolute; bottom:-40px; right:-40px; width:200px; height:200px; border-radius:50%; background:rgba(255,255,255,0.08); }
+  .hero::after { content:''; position:absolute; top:-20px; left:-20px; width:120px; height:120px; border-radius:50%; background:rgba(255,255,255,0.06); }
+  .hero-badge { display:inline-block; background:rgba(212,168,75,0.9); color:#fff; font-size:12px; padding:4px 12px; border-radius:20px; font-weight:600; letter-spacing:1px; margin-bottom:12px; }
+  .hero h1 { font-size: 26px; font-weight: 800; margin-bottom: 8px; text-shadow: 0 2px 8px rgba(0,0,0,.15); }
+  .hero p { font-size: 14px; opacity: 0.92; margin-bottom: 20px; }
+  .hero-stats { display:flex; flex-wrap:wrap; gap:10px; }
+  .stat-item { flex:1; min-width:140px; background:rgba(255,255,255,0.15); backdrop-filter:blur(6px); border-radius:10px; padding:10px 14px; text-align:center; }
+  .stat-val { font-size:18px; font-weight:700; }
+  .stat-label { font-size:11px; opacity:.8; }
+
+  /* ===== 通用卡片 ===== */
+  .section-title { font-size: 18px; font-weight: 700; color: #8B6914; margin-bottom: 16px; padding-left: 12px; border-left: 4px solid #D4A84B; }
+  .card { background: #fff; border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+
+  /* ===== 路线总览 ===== */
+  .route-line { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; padding: 16px 0; gap: 4px; }
+  .route-dot { display:flex; flex-direction:column; align-items:center; min-width:70px; }
+  .dot-circle { width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,#D4A84B,#B8860B); color:#fff; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; box-shadow: 0 2px 8px rgba(180,134,11,0.35); }
+  .dot-name { font-size:11px; margin-top:6px; font-weight:600; color:#5D4037; text-align:center; }
+  .route-connector { flex:1; min-width:30px; height:3px; background:linear-gradient(to right,#D4A84B,#E8D5B5,#D4A84B); margin:0 -4px; margin-bottom:22px; border-radius:2px; }
+  .segment-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin-top: 16px; }
+  .seg-card { background:#FFFAF3; border-radius:10px; padding:14px; border-left:3px solid #D4A84B; }
+  .seg-card h4 { font-size:13px; color:#8B6914; margin-bottom:6px; }
+  .seg-card p { font-size:12px; color:#666; line-height:1.6; }
+
+  /* ===== 预警框 ===== */
+  .alert-row { display:flex; gap:12px; flex-wrap:wrap; }
+  .alert-box { flex:1; min-width:200px; border-radius:10px; padding:16px; }
+  .alert-warn { background: #FFF8E1; border: 1px solid #FFE082; }
+  .alert-info { background: #E3F2FD; border: 1px solid #90CAF9; }
+  .alert-success { background: #E8F5E9; border: 1px solid #A5D6A7; }
+  .alert-box h4 { font-size:13px; margin-bottom:8px; display:flex; align-items:center; gap:6px; }
+  .alert-box ul { font-size:12px; padding-left:16px; color:#555; }
+  .alert-box li { margin-bottom:3px; }
+
+  /* ===== 每日行程 ===== */
+  .day-card { background: #fff; border-radius: 12px; overflow: hidden; margin-bottom: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+  .day-header { background: linear-gradient(135deg, #F5E6D0, #F0DCC0); border-left: 4px solid #D4A84B; border-radius: 12px 12px 0 0; padding: 16px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  .day-header h3 { font-size: 17px; color: #5D4037; }
+  .day-tag { font-size:11px; background: #D4A84B; color:#fff; padding:3px 10px; border-radius:12px; font-weight:600; }
+  .day-body { display:flex; gap:0; flex-wrap:wrap; }
+  .timeline-col { flex:1.8; min-width:280px; padding: 20px 20px 20px 28px; }
+  .sidebar-col { flex:1; min-width:200px; background:#FFFAF3; border-left:1px solid #F0E0C0; padding: 20px 16px; }
+
+  /* Timeline */
+  .timeline-item { position:relative; padding-left:24px; padding-bottom:20px; }
+  .timeline-item:last-child { padding-bottom:0; }
+  .timeline-item::before { content:''; position:absolute; left:5px; top:8px; width:10px; height:10px; border-radius:50%; background:#D4A84B; border:2px solid #FDF8F0; z-index:1; }
+  .timeline-item::after { content:''; position:absolute; left:9px; top:20px; width:2px; height:calc(100% - 12px); background:#E8D5B5; }
+  .timeline-item:last-child::after { display:none; }
+  .t-time { font-size:12px; font-weight:700; color:#B8860B; margin-bottom:4px; }
+  .t-title { font-size:15px; font-weight:700; color:#3E2723; margin-bottom:4px; }
+  .t-desc { font-size:13px; color:#666; margin-bottom:6px; }
+  .tag-row { display:flex; gap:6px; flex-wrap:wrap; }
+  .tag { font-size:11px; padding:2px 8px; border-radius:6px; font-weight:500; }
+  .tag-rec { background:#E8F5E9; color:#2E7D32; } .tag-free { background:#E3F2FD; color:#1565C0; }
+  .tag-book { background:#FFF3E0; color:#E65100; } .tag-pay { background:#FCE4EC; color:#C62828; }
+  .tag-photo { background:#F3E5F5; color:#7B1FA2; } .tag-food { background:#EFEBE9; color:#5D4037; }
+
+  /* Sidebar */
+  .sidebar-block { margin-bottom:18px; }
+  .sidebar-block:last-child { margin-bottom:0; }
+  .sb-title { font-size:13px; font-weight:700; color:#8B6914; margin-bottom:8px; }
+  .sb-list { list-style:none; padding:0; }
+  .sb-list li { font-size:12px; color:#555; padding:3px 0 3px 14px; position:relative; }
+  .sb-list li::before { content:'·'; position:absolute; left:0; color:#D4A84B; font-weight:bold; }
+  .drive-info { background:#E8F5E9; border-radius:8px; padding:10px 12px; margin-top:12px; font-size:12px; color:#2E7D32; }
+  .drive-info strong { color:#1B5E20; }
+  .hotel-box { background:#E3F2FD; border-radius:8px; padding:10px 12px; margin-top:12px; font-size:12px; color:#1565C0; }
+
+  /* ===== 美食推荐卡 ===== */
+  .food-section { margin-top:20px; padding-top:16px; border-top:2px dashed #EEE8DD; }
+  .food-city-title { font-size:15px; font-weight:700; color:#8B6914; margin-bottom:10px; display:flex;align-items:center;gap:6px;}
+  .food-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }
+  .food-item { background:#FFFAF3; border-radius:8px; padding:12px; border-left:3px solid #D4A84B; }
+  .food-item h5 { font-size:13px; color:#5D4037; margin-bottom:4px; }
+  .food-item p { font-size:11.5px; color:#666; line-height:1.5; }
+  .food-tag { display:inline-block; font-size:10px; padding:1px 6px; border-radius:4px; margin-top:4px; }
+  .ft-must { background:#FFEBEE; color:#C62828; } .ft-kid { background:#E8F5E9; color:#2E7D32; }
+  .ft-old { background:#E3F2FD; color:#1565C0; } .ft-local { background:#FFF8E1; color:#F57F17; }
+
+  /* ===== 预约准备 ===== */
+  .prep-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+  .prep-col h4 { font-size:14px; color:#8B6914; margin-bottom:10px; padding-bottom:6px; border-bottom:2px solid #F0DCC0; }
+  .prep-table { width:100%; border-collapse:collapse; font-size:12px; }
+  .prep-table th { background:#F5E6D0; padding:6px 8px; text-align:left; font-weight:600; color:#5D4037; }
+  .prep-table td { padding:6px 8px; border-bottom:1px solid #F5EBD8; color:#555; }
+  .prep-list { list-style:none; padding:0; font-size:12px; }
+  .prep-list li { padding:5px 0; border-bottom:1px dashed #EEE8DD; color:#555; }
+
+  /* ===== 预算 ===== */
+  .budget-table { width:100%; border-collapse:collapse; font-size:13px; margin:16px 0; }
+  .budget-table th { background:#F5E6D0; padding:10px 12px; text-align:left; font-weight:600; }
+  .budget-table td { padding:8px 12px; border-bottom:1px solid #F5EBD8; }
+  .budget-total { display:flex; gap:12px; flex-wrap:wrap; margin-top:12px; }
+  .total-box { flex:1; min-width:150px; border-radius:10px; padding:14px; text-align:center; }
+  .total-econ { background:#E8F5E9; } .total-comf { background:#E3F2FD; } .total-lux { background:#FCE4EC; }
+  .total-box .ttl-val { font-size:22px; font-weight:800; }
+  .total-box .ttl-lbl { font-size:12px; opacity:.7; margin-top:2px; }
+  .saving-tips { background:#FFF8E1; border-radius:10px; padding:14px 18px; margin-top:16px; }
+  .saving-tips h4 { font-size:13px; color:#B8860B; margin-bottom:8px; }
+  .saving-tips ul { font-size:12px; padding-left:18px; color:#666; }
+  .saving-tips li { margin-bottom:4px; }
+
+  /* ===== 行前检查 ===== */
+  .check-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media(max-width:600px){ .check-grid{grid-template-columns:1fr;} }
+  .check-col h4 { font-size:14px; color:#8B6914; margin-bottom:10px; }
+  .check-col ul { list-style:none; padding:0; }
+  .check-col li { font-size:12.5px; color:#444; padding:5px 0 5px 20px; position:relative; }
+  .check-col li::before { content:'☐'; position:absolute; left:0; color:#D4A84B; font-size:14px; }
+
+  .footer { text-align:center; font-size:11px; color:#AAA; padding:20px 0 30px; }
+  @media print { body{background:white;} .day-card{break-inside:avoid;} .hero{-webkit-print-color-adjust:exact;print-color-adjust:exact;} }
+
+/* ===== PDF 打印分页保护（自动注入） ===== */
+@media print, screen {
+  .layer, .artifact-card, .cold-fact, .parent-tip, .analogy,
+  .task-box, .onsite-list, .diagram, .ship-structure,
+  .img-grid figure, .comparison-table, .warning, .notice,
+  .image-placeholder, .timeline-item, .card, .intro,
+  figure {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  h1, h2, h3, h3.sub, h4, .layer-title, .layer-header {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+  table, tr, thead, tbody { page-break-inside: avoid !important; break-inside: avoid !important; }
+  img { page-break-inside: avoid !important; break-inside: avoid !important; max-width: 100% !important; }
+  .page {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+  .page:last-child { page-break-after: avoid !important; break-after: avoid !important; }
+}
+/* ===== /PDF 打印分页保护 ===== */
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ==================== HERO ==================== -->
+<div class="hero">
+  <div class="hero-badge">🚗 自驾 · 5天3晚（参考范本 · 可替换为你的实际日期）</div>
+  <h1>深圳 → 湛江 → 阳江 · 粤西环线</h1>
+  <p>军港光影 · 海丝遗韵 · 火山海湖 —— 2大1小2老，五一自驾全攻略</p>
+  <div class="hero-stats">
+    <div class="stat-item"><div class="stat-val">5.1–5.5</div><div class="stat-label">参考日期（2026）</div></div>
+    <div class="stat-item"><div class="stat-val">≈1050km</div><div class="stat-label">总里程预估</div></div>
+    <div class="stat-item"><div class="stat-val">3晚外宿</div><div class="stat-label">住宿安排</div></div>
+    <div class="stat-item"><div class="stat-val">⚠️ 5/5早返</div><div class="stat-label">重点提醒</div></div>
+  </div>
+</div>
+
+<!-- ==================== 路线总览 ==================== -->
+<h2 class="section-title">路线总览</h2>
+<div class="card">
+  <div class="route-line">
+    <div class="route-dot"><div class="dot-circle">S</div><div class="dot-name">深圳<br>出发</div></div>
+    <div class="route-connector"></div>
+    <div class="route-dot"><div class="dot-circle">ZJ</div><div class="dot-name">湛江<br>2晚</div></div>
+    <div class="route-connector"></div>
+    <div class="route-dot"><div class="dot-circle">YJ</div><div class="dot-name">阳江<br>1晚</div></div>
+    <div class="route-connector"></div>
+    <div class="route-dot"><div class="dot-circle">SZ</div><div class="dot-name">深圳<br>到家</div></div>
+  </div>
+  <div class="segment-grid">
+    <div class="seg-card"><h4>D1 · 出发赶路</h4><p>深圳→湛江南海宾馆（约500km）<br>下午抵达，轻松逛赤坎老街+金沙湾夜景<br><b style="color:#1565C0;">🏨 住：南海宾馆（坡头）</b></p></div>
+    <div class="seg-card"><h4>D2 · 坡头深度游</h4><p>军事博览园 + 特呈岛 + <b>红嘴鸥游船（坐船看军舰）</b>🚢 + <b>《军港之夜》光影秀</b>🎆<br>海陆双重体验！三大+活动集中在酒店周边！<br><b style="color:#1565C0;">🏨 续住：南海宾馆</b></p></div>
+    <div class="seg-card"><h4>D3 · 火山与海</h4><p>湖光岩火山湖 + 南海鲜市场午餐 → 途径吉兆湾踩水 → 入住阳江海陵岛</p></div>
+    <div class="seg-card"><h4>D4-D5 · 海丝早返</h4><p>南海一号博物馆 → D5早饭后直接从阳江返回深圳（14:00前到家）<br><b style="color:#C62828;">❌ 不再去开平赤坎古镇</b></p></div>
+  </div>
+</div>
+
+<!-- ==================== 天气 & 路况 ==================== -->
+<h2 class="section-title">天气 & 高速路况预警</h2>
+<div class="card alert-row">
+  <div class="alert-box alert-info">
+    <h4>🌤️ 五一天气预报（粤西参考）</h4>
+    <ul>
+      <li><b>5/1（周四）</b>：中雨转小雨，24~26℃ — 室内有遮挡景点为主</li>
+      <li><b>5/2（周五）</b>：多云间晴，24~31℃ — 最佳户外天！紫外线强</li>
+      <li><b>5/3（周六）</b>：多云，26~32℃ — 最热的一天，注意防暑</li>
+      <li><b>5/4（周日）</b>：多云，26~32℃ — 白天OK，傍晚可能有阵雨</li>
+      <li><b>5/5（周一）</b>：阵雨/雷雨，25~32℃ — ⚠️ 返程遇雨！务必早起</li>
+    </ul>
+  </div>
+  <div class="alert-box alert-warn">
+    <h4>⛔️ 高速路况 & 避堵策略</h4>
+    <ul>
+      <li><b>高速免费：</b>5月1日 00:00 – 5月5日 24:00（出口时间为准）</li>
+      <li><b>去程高峰：</b>4/30 15:00-24:00、5/1 10:00-15:00 → 建议<strong>凌晨5点前出发</strong></li>
+      <li><b>返程高峰：</b>5/5 <strong>15:00-20:00 最堵</strong>（峰值是去程1.6倍！）</li>
+      <li><b>沈海G15易堵段：</b>水口-梁金山服务区（江门段）、沙岗互通（阳江方向）</li>
+      <li><b>绕行备选：</b>深岑高速→江珠高速→西部沿海高速（避开沈海主线）</li>
+      <li><b>D5关键策略：</b>必须早上7:00前从阳江出发，预留充足缓冲</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ✅ 南海宾馆位置优势说明 -->
+<div class="card" style="background:#E8F5E9; border:1px solid #A5D6A7;">
+  <h4 style="font-size:15px;color:#2E7D32;margin-bottom:10px;">🏨 南海宾馆（坡头·奥体中心店）—— 住宿位置优势</h4>
+  <p style="font-size:13px;color:#1B5E20;line-height:1.8;">
+    已预订 <b>5月1日–5月3日（2晚）</b>，位于<strong>坡头区合作路/奥体中心旁</strong>。<br>
+    🔑 <b>核心优势：</b>以下三个重点活动全部在坡头区，距酒店车程≤15分钟：<br>
+    &nbsp;&nbsp;✦ <b>军事博览园</b>（陆空装备区）—— 奥体中心南侧，<strong>几乎隔壁</strong><br>
+    &nbsp;&nbsp;✦ <b>《军港之夜》</b>光影演出 —— 十里军港，坡头海边，<strong>距酒店约10分钟</strong><br>
+    &nbsp;&nbsp;✦ <b>特呈岛码头</b> —— 霞山渔港码头（需过海湾大桥），车程约25分钟<br>
+    &nbsp;&nbsp;✦ <b>赤坎老街 / 金沙湾</b> —— 过海湾大桥到霞山/赤坎，车程约20-30分钟<br>
+    💡 <b>D2全天基本以酒店为中心辐射</strong>，省大量路上时间！
+  </p>
+</div>
+
+<!-- ==================== D1 ==================== -->
+<div class="day-card">
+  <div class="day-header">
+    <h3>Day 1 · 5月1日（周四）—— 出发日 · 抵达港城</h3>
+    <span class="day-tag">行车约500km</span>
+  </div>
+  <div class="day-body">
+    <div class="timeline-col">
+      <div class="timeline-item">
+        <div class="t-time">05:00 – 11:30 （视堵车浮动）</div>
+        <div class="t-title">🚗 深圳 → 湛江南海宾馆</div>
+        <div class="t-desc">建议凌晨4:30起床，<strong>5:00前上高速</strong>。走广深沿江→虎门大桥/南沙大桥→京港澳→中江→佛开→开阳→沈海至湛江坡头出口下高速直达南海宾馆。<br>正常车程约5~5.5小时，五一当天预计需6~7小时（含休息）。<br>老人小孩车上多准备零食、靠枕、充电宝。</div>
+        <div class="tag-row"><span class="tag tag-rec">错峰必选</span><span class="tag tag-book">ETC畅通</span></div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-time">11:30 – 12:30</div>
+        <div class="t-title">🍜 抵达湛江 · 午餐</div>
+        <div class="t-desc">抵达南海宾馆后先办理入住或寄存行李。在坡头区或驱车过桥到霞山区用餐。</div>
+        <div class="tag-row"><span class="tag tag-food">美食推荐见下方</span></div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-time">13:00 – 16:00</div>
+        <div class="t-title">🏛️ 赤坎老街 · 骑楼漫步</div>
+        <div class="t-desc">湛江赤坎老街（免费），旧称法国大马路。百年骑楼建筑群、大通街古商埠、许爱周故居、广州湾商会等历史建筑。适合老人慢走拍照，小孩了解近代史。<br><b>雨天友好</b>——骑楼有廊可避雨！5/1有中雨也不怕。</div>
+        <div class="tag-row"><span class="tag tag-free">免费</span><span class="tag tag-photo">拍照圣地</span><span class="tag tag-rec">雨天友好</span></div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-time">16:00 – 18:00</div>
+        <div class="t-title">🏨 回酒店休整 或 金沙湾看日落</div>
+        <div class="t-desc">两个选项：<br>A) 回南海宾馆休息，老人小孩午睡恢复体力（推荐长途后多休息）<br>B) 去金沙湾滨海区看日落（国家级4A景区，免费开放，海湾大桥日落很美）<br>从坡头过桥到金沙湾约20-30分钟。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-time">18:30 – 20:30</div>
+        <div class="t-title">🍽️ 晚餐 · 湛江特色菜首尝</div>
+        <div class="t-desc">第一天晚餐不赶时间，好好吃一顿。推荐品尝湛江鸡、生蚝等招牌菜。</div>
+        <div class="tag-row"><span class="tag tag-food">餐厅推荐 ↓</span></div>
+      </div>
+    </div>
+    <div class="sidebar-col">
+      <!-- D1 餐饮推荐 -->
+      <div class="food-section">
+        <div class="food-city-title">🍜 D1 餐饮推荐 · 湛江市区</div>
+        <div class="food-grid">
+          <div class="food-item">
+            <h5>🐔 巫记鸡饭店 / 珍姐美食店</h5>
+            <p><b>白切鸡</b>——湛江必吃NO.1！几十年老字号，鸡肉紧实弹牙，蘸沙姜蒜蓉酱油。口味清淡老人最爱。</p>
+            <span class="food-tag ft-must">必吃</span> <span class="food-tag ft-old">老人友好</span>
+          </div>
+          <div class="food-item">
+            <h5>🦪 霞山绿林食坊 一带大排档</h5>
+            <p><b>炭烧生蚝</b>——约2元/只！性价比全国罕见。蒜蓉烤得滋滋冒油，鲜甜肥美。</p>
+            <span class="food-tag ft-must">必吃</span> <span class="food-tag ft-local">本地人推荐</span>
+          </div>
+          <div class="food-item">
+            <h5>🦐 南海水产市场 旁边加工排档</h5>
+            <p>现买新鲜海鲜（花蟹、石斑、基围虾、沙虫），旁边餐馆代加工。人均80-150元看怎么吃。</p>
+            <span class="food-tag ft-local">最新鲜</span>
+          </div>
+          <div class="food-item">
+            <h5>🍚 四爹簸箕炊（赤坎老街内）</h5>
+            <p><b>簸箕炊</b>——传统米制品，软糯Q弹，淋芝麻酱料。约5元一份，小朋友超喜欢。</p>
+            <span class="food-tag ft-kid">儿童喜爱</span> <span class="food-tag ft-free">便宜</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-block">
+        <div class="sb-title">🌟 今日亮点</div>
+        <ul class="sb-list">
+          <li>凌晨错峰出发，避开最堵时段</li>
+          <li>百年骑楼赤坎老街漫游</li>
+          <li>入住南海宾馆（坡头核心区位）</li>
+        </ul>
+      </div>
+      <div class="sidebar-block">
+        <div class="sb-title">📸 重要提醒</div>
+        <ul class="sb-list">
+          <li><strong style="color:#C62828;">5/1有中雨！</strong>老街骑楼廊可避雨</li>
+          <li>提前加满油，检查胎压和雨刮器</li>
+          <li>车内备足水和干粮（可能长时间缓行）</li>
+          <li>每驾驶2小时进服务区休息</li>
+        </ul>
+      </div>
+      <div class="drive-info">
+        <strong>📏 今日行车：</strong>深圳→湛江南海宾馆 ≈500km<br>
+        预计耗时：6~7h（含堵车缓冲） | 过路费≈230元（免费！）<br>
+        油费≈280~350元
+      </div>
+      <div class="hotel-box">
+        <strong>🏨 今晚住：</strong>南海宾馆（坡头·奥体中心店）<br>
+        已预订 5/1-5/3 共2晚 ✅
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== D2 ==================== -->
+<div class="day-card">
+    <div class="day-header">
+    <h3>Day 2 · 5月2日（周五）—— 坡头军港 · 海陆双体验 🚢🎆</h3>
+    <span class="day-tag">酒店为中心 · 游船+光影双重磅</span>
+    </div>
+  <div class="day-body">
+    <div class="timeline-col">
+      <div class="timeline-item">
+        <div class="t-time">08:00 – 09:00</div>
+        <div class="t-title">🥐 酒店早餐 / 早茶</div>
+        <div class="t-desc">在酒店享用早餐，或去坡头镇上体验当地早茶。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-time">09:00 – 09:15</div>
+        <div class="t-title">🚗 步行/短途 → 军事博览园</div>
+        <div class="t-desc">从南海宾馆到军事博览园<strong>就在奥体中心区域</strong>，步行或驾车几分钟即到。今天的第一站近在咫尺！</div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-time">09:15 – 11:45</div>
+        <div class="t-title">🎖️ 湛江军事文化博览园（陆空装备区）</div>
+        <div class="t-desc">国防教育基地，展示退役飞机、坦克、火炮等军事装备，<strong>小孩超喜欢</strong>！可以近距离接触各种武器装备，拍照打卡。<br>成人票39元起，家庭票99元（2大1小）。<br>开放时间：旺季 09:00-18:00。游览时长：2~2.5小时。</div>
+        <div class="tag-row"><span class="tag tag-pay">¥39/人</span><span class="tag tag-rec">亲子首选</span><span class="tag tag-photo">男孩天堂</span></div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-time">12:00 – 13:30</div>
+        <div class="t-title">🍽️ 午餐 · 回坡头/霞山用餐</div>
+        <div class="t-desc">回到坡头镇或过桥到霞山区午餐。建议尝试湿辣牛肉、湛江白切狗（可选）等当地特色。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-time">14:00 – 16:30</div>
+        <div class="t-title">🏝️ 特呈岛 · 红树林海滩</div>
+        <div class="t-desc">从<strong>霞山渔港码头</strong>坐船约15分钟到特呈岛。红树林生态保护区+白沙滩+温泉度假村。红树林非常适合给孩子科普自然知识，海滩平缓安全适合老人小孩玩水。往返船票约50-80元/人，岛上免费区域足够游玩。<br><b>从南海宾馆开车到霞山码头约25分钟</b>。</div>
+        <div class="tag-row"><span class="tag tag-rec">亲子首选</span><span class="tag tag-photo">红树林摄影</span></div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-time">16:30 – 17:00</div>
+        <div class="t-title">🚗 驱车 → 红嘴鸥游船码头（霞山/海滨码头）</div>
+        <div class="t-desc">从特呈岛返回霞山码头后，驱车前往<strong>红嘴鸥游船</strong>登船点（通常在湛江港海滨码头或霞山观海长廊附近），距离很近约10-15分钟车程。<br>建议提前到达停车场、取票、排队上船。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-time">17:00 – 18:30（以当日航班时刻表为准）</div>
+        <div class="t-title">🚢 红嘴鸥游船 · 十里军港观光 ★ 坐船看真军舰！</div>
+        <div class="t-desc"><b style="color:#1565C0;">★ 小朋友最期待的环节！真正坐船出海！</b><br><br>
+          📍 登船：湛江海滨码头 / 霞山观海长廊码头<br>
+          🕐 时长：约 <b>80~90分钟</b><br>
+          🎫 票价：成人约 ¥100-150/人（1.2m以下儿童免费或半价，以现场为准）<br><br>
+          🌊 <b>航线亮点：</b><br>
+          &nbsp;&nbsp;✦ 航行在<strong>十里军港</strong>——中国海军南海舰队驻泊地<br>
+          &nbsp;&nbsp;✦ 近距离观看停泊的<strong>真实军舰</strong>（驱逐舰、护卫舰、补给舰等）<br>
+          &nbsp;&nbsp;✦ 两岸海港城市风光——海湾大桥、湛江港集装箱码头<br>
+          &nbsp;&nbsp;✦ 海风拂面，甲板上自由拍照<br>
+          &nbsp;&nbsp;✦ <b>日落航段</b>（17:00左右开船的话刚好赶上夕阳映海面！）<br><br>
+          💡 <b>小贴士：</b>带老人小孩选上层甲板视野好但风大（带外套）；下层船舱稳但视野一般。<br>
+          🎫 购票渠道：美团/携程搜"湛江红嘴鸥游船" 或 码头现场购票（五一建议提前网购）</div>
+        <div class="tag-row"><span class="tag tag-pay">¥100-150/人</span><span class="tag tag-rec">小朋友最爱</span><span class="tag tag-book">五一提前订</span><span class="tag tag-photo">军舰+日落</span></div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-time">19:00 – 20:00</div>
+        <div class="t-title">🍽️ 晚餐（简餐）</div>
+        <div class="t-desc">在坡头镇或回酒店附近快速晚餐，<b>为晚上《军港之夜》留出充足时间</b>。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-time">20:00 – 21:00（具体场次待确认）</div>
+        <div class="t-title">🎆 《军港之夜》海上实景光影演艺 ★ 今日压轴大戏</div>
+        <div class="t-desc"><b style="color:#C62828;">★ 必看项目！国内首个以退役军舰为舞台的实景演出！</b><br>
+          白天坐船<strong>看了真的军舰</strong>，晚上再看<strong>军舰变活的光影秀</strong>——完美呼应！<br><br>
+          📍 地点：湛江十里军港（坡头海边，依托退役"湛江舰"作为投影幕布）<br>
+          🕐 时长：约 <b>45分钟</b><br>
+          🗓 五一期间（5/1-5/7）每晚 <b>两场</b>（具体开演时间请通过购票平台查询，建议买第二场20:00左右）<br>
+          🎬 形式：3D Mapping投影打在退役军舰舰身上 + 400㎡海上机械舞台 + 激光水幕<br>
+          📖 内容：从百年海防史到航母列阵的光影流转，整艘战舰瞬间"活"起来<br><br>
+          🎫 购票渠道（搜"<b>湛江军事文化博览园</b>"）：微信公众号、抖音商城、美团、携程、同程<br>
+          💰 价格：以购票平台当日显示为准（参考价约¥128-198/人不等）<br><br>
+          ⭐ <b>从南海宾馆到演出场地仅约10分钟车程！！</b></div>
+        <div class="tag-row"><span class="tag tag-pay">需购票</span><span class="tag tag-rec">今日压轴</span><span class="tag tag-book">务必提前订</span><span class="tag tag-photo">视觉震撼</span></div>
+      </div>
+    </div>
+    <div class="sidebar-col">
+      <!-- D2 餐饮 -->
+      <div class="food-section">
+        <div class="food-city-title">🍜 D2 餐饮推荐</div>
+        <div class="food-grid">
+          <div class="food-item">
+            <h5>🥩 湿辣牛肉</h5>
+            <p>湛江独创！牛肉裹上湿湿的酱料烧烤，嫩滑多汁，微辣开胃。很多大排档都有，坡头镇上就能找到。</p>
+            <span class="food-tag ft-must">特色必试</span>
+          </div>
+          <div class="food-item">
+            <h5>🐓 路边白切鸡快餐</h5>
+            <p>中午随便一家干净的白切鸡店都不会差，配上一份青菜和粥，老人吃着舒服。</p>
+            <span class="food-tag ft-old">清淡友好</span>
+          </div>
+          <div class="food-item">
+            <h5>🦐 闸坡/特呈岛 海鲜</h5>
+            <p>如果特呈岛上有餐饮，可以在岛上吃海鲜。否则回霞山/坡头解决。</p>
+            <span class="food-tag ft-local">新鲜</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-block">
+        <div class="sb-title">🌟 今日亮点</div>
+        <ul class="sb-list">
+          <li>军事博览园——男孩子的梦想乐园</li>
+          <li>特呈岛红树林——天然氧吧+科普</li>
+          <li><b>红嘴鸥游船——坐船出海看真军舰！小朋友最爱！</b></li>
+          <li><b>《军港之夜》——震撼军舰光影秀（白天看真军舰→晚上看光影军舰，完美组合！）</b></li>
+        </ul>
+      </div>
+      <div class="sidebar-block">
+        <div class="sb-title">📸 重要提醒</div>
+        <ul class="sb-list">
+          <li>5/2天气转晴好！最适合全天户外</li>
+          <li><strong>紫外线很强</strong>，全家涂防晒霜</li>
+          <li>特呈岛留意末班船时间（别误了）</li>
+          <li><b>红嘴鸥游船和《军港之夜》都务必提前网上购票！</b>五一热门项目</li>
+          <li>游船上甲板风大——给老人小孩带薄外套</li>
+          <li>两个活动地点离酒店都很近！不用急赶路</li>
+          <li>红嘴鸥建议选17:00左右<strong>日落航次</strong>，景色最美</li>
+        </ul>
+      </div>
+      <div class="drive-info">
+        <strong>📏 今日行车：</strong>酒店周边短途接驳为主<br>
+        总计＜60km | 全天轻松节奏
+      </div>
+      <div class="hotel-box">
+        <strong>🏨 今晚续住：</strong>南海宾馆（坡头）第2晚 ✅
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== D3 ==================== -->
+<div class="day-card">
+  <div class="day-header">
+    <h3>Day 3 · 5月3日（周六）—— 火山奇观 · 向东入岛</h3>
+    <span class="day-tag">湛江→阳江 约240km</span>
+  </div>
+  <div class="day-body">
+    <div class="timeline-col">
+      <div class="timeline-item">
+        <div class="t-time">07:30 – 08:30</div>
+        <div class="t-title">🧳 退房 · 早餐</div>
+        <div class="t-desc">南海宾馆退房（5/3是最后一天）。吃完早餐装车出发。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-time">08:30 – 11:30</div>
+        <div class="t-title">🌋 湖光岩 · 火山口湖泊</div>
+        <div class="t-desc">世界地质公园、国家AAAA级景区。20万年前形成的玛珥湖（火山口湖），湖水清澈如镜，终年不枯不溢。<br>主要景点：玛珥湖（环湖步道）、楞严寺、望海楼、地震馆、火山博物馆、清风林、白衣庵等。<br>景区较大，环湖步行约2~3小时，也有观光车可选。<br>门票：成人50元/人；半价25元。开放时间：07:30-18:00。<br>距南海宾馆约30km，驾车35-40分钟。</div>
+        <div class="tag-row"><span class="tag tag-pay">¥50/人</span><span class="tag tag-rec">必去景点</span><span class="tag tag-photo">摄影佳地</span></div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-time">11:30 – 13:30</div>
+        <div class="t-title">🦐 南海渔港 / 霞山水产品市场 · 午餐</div>
+        <div class="t-desc">广东最大对虾交易市场之一！现场选购新鲜海鲜（生蚝、花蟹、石斑、沙虫等），附近餐馆代加工。<br><b>强烈推荐：碳烤生蚝又大又鲜又便宜！</b><br>人均80-150元不等。从湖光岩返回霞山方向很顺路。</div>
+        <div class="tag-row"><span class="tag tag-rec">美食必体验</span><span class="tag tag-food">海鲜盛宴</span></div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-time">14:00 – 17:30</div>
+        <div class="t-title">🚗 出发向东 → 吉兆湾（顺路停）→ 阳江海陵岛</div>
+        <div class="t-desc">午饭后沿G15/G228向东行驶。<br><b>途径吴川吉兆湾（免费停留约45-60min）</b>——国家3A级景区，16公里海岸线，天然海湾，沙质细软。免费下车踩水拍照，小孩玩一会儿沙。<br>之后继续前往阳江海陵岛闸坡镇。全程约230-250km，正常车程3~3.5小时。</div>
+        <div class="tag-row"><span class="tag tag-free">吉兆湾免费</span><span class="tag tag-rec">顺路打卡</span></div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-time">18:00 – 19:30</div>
+        <div class="t-title">🏨 抵达海陵岛 · 办理入住 + 晚餐</div>
+        <div class="t-desc">推荐住在闸坡镇或十里银滩附近。海陵岛是广东第四大岛，有"南方北戴河"之称。<br>晚餐在闸坡渔港吃海鲜排档或当地特色菜。</div>
+      </div>
+    </div>
+    <div class="sidebar-col">
+      <!-- D3 餐饮推荐 -->
+      <div class="food-section">
+        <div class="food-city-title">🍜 D3 午餐·晚餐推荐</div>
+        <div class="food-grid">
+          <div class="food-item">
+            <h5>🦪 霞山水产市场 生蚝盛宴</h5>
+            <p>离开湛江前的最后一顿海鲜大餐！各种做法都来一轮：炭烤、蒜蓉蒸、原味蒸……生蚝是湛江的灵魂。</p>
+            <span class="food-tag ft-must">告别湛江必吃</span>
+          </div>
+          <div class="food-item">
+            <h5>🦢 阳江鹅乸饭（闸坡镇）</h5>
+            <p>阳江招牌！用鹅肉碎混着米饭炒制，镬气十足，香味浓郁。大人小孩都爱吃。闸坡镇很多餐馆都有。</p>
+            <span class="food-tag ft-must">阳江必吃</span> <span class="food-tag ft-kid">儿童友好</span>
+          </div>
+          <div class="food-item">
+            <h5>🐟 马鲛鱼饭</h5>
+            <p>阳江另一道名菜，新鲜马鲛鱼肉切片拌饭，鲜美异常。配一碗杂鱼汤更完美。</p>
+            <span class="food-tag ft-local">地道</span>
+          </div>
+          <div class="food-item">
+            <h5>🦞 闸坡海鲜排档</h5>
+            <p>闸坡渔港周围全是海鲜大排档，价格比大城市便宜太多。皮皮虾、花蟹、龙虾随你挑。</p>
+            <span class="food-tag ft-local">性价比高</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-block">
+        <div class="sb-title">🌟 今日亮点</div>
+        <ul class="sb-list">
+          <li>湖光岩——世界罕见的玛珥湖奇观</li>
+          <li>霞山水产市场——最鲜最便宜的生蚝</li>
+          <li>吉兆湾——免费顺路踩水</li>
+          <li>入住海陵岛——换一个海滨节拍</li>
+        </ul>
+      </div>
+      <div class="sidebar-block">
+        <div class="sb-title">📸 重要提醒</div>
+        <ul class="sb-list">
+          <li>5/3多云 26~32℃，<strong>最热的一天</strong>，防暑防晒</li>
+          <li>湖光岩面积大，老人可选择观光车</li>
+          <li>吉兆湾别贪玩太久，确保天黑前到海陵岛</li>
+          <li><strong style="color:#C62828;">海陵岛住宿务必提前确认！</strong></li>
+          <li>南海宾馆今日退房，检查有无遗漏物品</li>
+        </ul>
+      </div>
+      <div class="drive-info">
+        <strong>📏 今日行车：</strong>南海宾馆→湖光岩→吉兆湾→海陵岛<br>
+        ≈270km | 预计耗时4~4.5h（含各停留）<br>
+        过路费≈100元
+      </div>
+      <div class="hotel-box">
+        <strong>🏨 今晚住：</strong>阳江海陵岛（闸坡/十里银滩）<br>
+        ⚠️ 需自行预订 5/3 一晚
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== D4 ==================== -->
+<div class="day-card">
+  <div class="day-header">
+    <h3>Day 4 · 5月4日（周日）—— 海丝遗韵 · 岛上悠闲</h3>
+    <span class="day-tag">海陵岛深度游</span>
+  </div>
+  <div class="day-body">
+    <div class="timeline-col">
+      <div class="timeline-item">
+        <div class="t-time">08:30 – 09:30</div>
+        <div class="t-title">🍜 阳江风味早餐</div>
+        <div class="t-desc">试试阳江特色早餐：猪肠碌（粉皮卷）、叶贴（椰汁糕点）、阳江粉皮。在闸坡镇上找一家当地人多的早餐店即可。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-time">09:30 – 12:30</div>
+        <div class="t-title">⚓ 广东海上丝绸之路博物馆（南海一号）</div>
+        <div class="t-desc"><b>亚洲唯一大型水下考古博物馆！</b><br>核心展品：南宋古沉船"南海一号"——中国迄今为止发现的年代最久远、保存最完整、文物储存最多的远洋沉船。<br>博物馆建筑本身就是地标（五个弧形波浪形建筑），内部"水晶宫"可直接看到沉船保护现场。<br>非常震撼的展览，大人小孩都能学到大量知识。<br>门票：约80元/人（以现场为准）；开放时间：09:00-17:30（17:00停止售票）。<br>建议游览时长：2.5~3小时。</div>
+        <div class="tag-row"><span class="tag tag-pay">¥80左右/人</span><span class="tag tag-rec">必去重磅</span><span class="tag tag-book">可提前查</span></div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-time">12:30 – 14:00</div>
+        <div class="t-title">🍽️ 午餐 · 闸坡/海陵岛</div>
+        <div class="t-desc">在海陵岛享用午餐。推荐：</div>
+        <div class="tag-row"><span class="tag tag-food">餐厅↓</span></div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-time">14:00 – 17:30</div>
+        <div class="t-title">🌊 十里银滩 / 大角湾 · 下午自由活动</div>
+        <div class="t-desc">海陵岛下午的自由时间，几种选择：<br><b>A) 十里银滩漫步</b>——十里长的银色海滩，人少安静，适合散步拍照<br><b>B) 大角湾水上乐园</b>——如果孩子想玩水（需另购门票）<br><c>C) 酒店休息/午睡</b>——明天要早起返程，下午多休息也好<br><b>D) 螺洲海滨公园</b>——免费公园，看风车和海岸线</div>
+        <div class="tag-row"><span class="tag tag-free">部分免费</span><span class="tag tag-rec">放松为主</span></div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-time">18:00 – 20:00</div>
+        <div class="t-title">🍽️ 晚餐 & 早点休息</div>
+        <div class="t-desc">在海陵岛吃最后一顿晚餐。明天要早起返深圳（目标7:00AM前出发），今晚不宜太晚。<br>如果精力好，可以去闸坡夜市逛逛小吃摊。</div>
+      </div>
+    </div>
+    <div class="sidebar-col">
+      <!-- D4 餐饮推荐 -->
+      <div class="food-section">
+        <div class="food-city-title">🍜 D4 海陵岛餐饮推荐</div>
+        <div class="food-grid">
+          <div class="food-item">
+            <h5>🏠 邦记饭店（闸坡人民路30号）</h5>
+            <p><b>1982年老字号！</b>海陵岛最有名的老牌饭店。招牌<b>鸡粒饭</b>是必点，还有各类海鲜家常菜。本地人认可度高，放心吃。</p>
+            <span class="food-tag ft-must">老字号必吃</span> <span class="food-tag ft-kid">家庭友好</span>
+          </div>
+          <div class="food-item">
+            <h5>🥢 闸坡渔港海鲜大排档</h5>
+            <p>渔港周围一条街都是大排档，现挑活海鲜现做。皮皮虾、花蟹、石斑、濑尿虾……价格透明。自己会挑的话性价比极高。</p>
+            <span class="food-tag ft-local">最新鲜</span>
+          </div>
+          <div class="food-item">
+            <h5>🍲 泥虫粥</h5>
+            <p>阳江海陵岛特色！用本地泥虫熬制的粥，味道极其鲜美独特，外地吃不到。口感细腻，老人也能接受。</p>
+            <span class="food-tag ft-local">海陵岛特色</span>
+          </div>
+          <div class="food-item">
+            <h5>🥟 夜市小吃：一夜情 / 叶贴</h5>
+            <p>"一夜情"是腌制咸鱼（名字有趣味道好）；叶贴是椰汁糯米糕点。夜市摊上都能找到。</p>
+            <span class="food-tag ft-kid">小孩爱吃</span> <span class="food-tag ft-free">便宜</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-block">
+        <div class="sb-title">🌟 今日亮点</div>
+        <ul class="sb-list">
+          <li>南海一号——八百年前的海上丝绸之路秘宝</li>
+          <li>亚洲最大水下考古博物馆</li>
+          <li>海陵岛悠闲午后</li>
+        </ul>
+      </div>
+      <div class="sidebar-block">
+        <div class="sb-title">📸 重要提醒</div>
+        <ul class="sb-list">
+          <li>5/4白天多云好天气，傍晚可能有阵雨——带伞</li>
+          <li>海丝馆内容丰富，不要赶时间慢慢看</li>
+          <li>下午已有部分返程车流苗头（但不经过海陵岛）</li>
+          <li><b style="color:#C62822;">今晚早休息！明早要赶路！</b></li>
+        </ul>
+      </div>
+      <div class="drive-info">
+        <strong>📏 今日行车：</strong>海陵岛内短途<br>
+        总计＜30km | 全天最轻松
+      </div>
+      <div class="hotel-box">
+        <strong>🏨 今晚续住：</strong>阳江海陵岛 第2晚（或同一晚续住）
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== D5 ==================== -->
+<div class="day-card">
+  <div class="day-header">
+    <h3>Day 5 · 5月5日（周一）—— 早返深圳 ⚠️⚠️</h3>
+    <span class="day-tag">⚠️ 必须在14:00前到家</span>
+  </div>
+  <div class="day-body">
+    <div class="timeline-col">
+      <div class="timeline-item">
+        <div class="t-time">06:00 – 06:30</div>
+        <div class="t-title">⏰ 起床 · 快速收拾</div>
+        <div class="t-desc">今天的关键词：<strong style="color:#C62828;">早！早！早！</strong><br>昨晚已经收拾好了大部分行李，今早快速洗漱退房。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-time">06:30 – 07:30</div>
+        <div class="t-title">🍜 早餐 / 打包上路早餐</div>
+        <div class="t-desc">两种方案：<br>A) 在酒店吃早餐（如果7点前开始供应）<br>B) 提前一天买好面包牛奶，车上吃<br><b>目标：7:00前一定要上海陵岛高速入口！</b></div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-time">07:00 – 07:15</div>
+        <div class="t-title">🚗 上高速！海陵岛 → 深圳</div>
+        <div class="t-desc"><b style="font-size:15px;color:#C62828;">⚠️⚠️ 绝对底线时间节点！！</b><br>7:00准时从海陵岛驶入沈海高速向东北方向。<br>路线：海陵岛→沈海高速G15（东北向）→ 经过阳江/江门/中山/东莞 → 广深沿江/京港澳 → 深圳。<br>海陵岛到深圳全程约420-450km，正常车程4.5~5小时。</div>
+        <div class="tag-row"><span class="tag tag-book">7点是生死线</span></div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-time">07:15 – 11:30</div>
+        <div class="t-title">🛣️ 返程高速 · 预计11:30-12:00到达东莞境内</div>
+        <div class="t-desc">7点上高速的优势分析：<br>✅ 比15:00最高峰提前了8小时，大部分返程车还在睡觉<br>✅ 预计在12:00-13:00之间进入东莞/深圳境內<br>⚠️ 但沈海高速开阳段（阳江-开平）和佛开段仍可能有小规模缓行<br><br><b>如果途中遇到严重拥堵：</b><br>备选绕行：从沙湖/司前收费站下高速 → 走地方公路 → 月山上高速（避开梁金山服务区瓶颈）</div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-time">12:00 – 14:00</div>
+        <div class="t-title">🏠 抵达深圳 · 缓冲时间</div>
+        <div class="t-desc">预计12:30前后抵达深圳市区。<br>留出1~1.5小时缓冲应对不可预见的延误。<br><b style="color:#2E7D32;font-size:15px;">✅ 目标达成：14:00前回到家！</b><br>（若遇极端情况最晚14:30也可接受范围）</div>
+      </div>
+    </div>
+    <div class="sidebar-col">
+      <div class="sidebar-block">
+        <div class="sb-title">🌟 今日亮点</div>
+        <ul class="sb-list">
+          <li>成功避开返程最高峰</li>
+          <li>5天粤西环线圆满完成！</li>
+          <li>回家休息准备第二天上班/上学 😄</li>
+        </ul>
+      </div>
+      <div class="sidebar-block">
+        <div class="sb-title">📸 ⚠️⚠️ 最重要提醒（逐条确认！）</div>
+        <ul class="sb-list">
+          <li><strong style="color:#C62828;">5/5 有阵雨/雷雨！</strong>雨天+返程=双重挑战</li>
+          <li><strong>必须在7:00AM前上高速！</strong>晚半小时就可能连锁延误</li>
+          <li><strong>前一晚把所有行李打包好！</strong>早晨不能耽误</li>
+          <li><strong>油加满！</strong>前一晚或在出海陵岛前加满油</li>
+          <li>出发前检查雨刮器（昨天可能用了不少）</li>
+          <li>雨天降速、控距、亮尾灯</li>
+          <li>每1.5-2小时进服务区（让老人小孩活动）</li>
+          <li><strong>车上准备好晕车药、零食、音乐/音频故事</strong></li>
+          <li>导航设好目的地，关注实时路况</li>
+          <li>如果12:00还没到江门境内，考虑就近服务区吃饭等待一小会儿</li>
+        </ul>
+      </div>
+      <div class="drive-info" style="background:#FFF3E0; color:#E65100;">
+        <strong>📏 今日行车：</strong>海陵岛→深圳<br>
+        ≈430km | 目标耗时4.5~5.5h（含缓冲）<br>
+        过路费≈180元（五一免费！￥0）<br><br>
+        <strong style="font-size:14px;">⏰ 绝对底线时间线：</strong><br>
+        06:00 起床 → 07:00 上高速<br>
+        → 12:30 到深圳 → 14:00前到家<br>
+        <span style="font-size:11px;">（极端情况最晚14:30也算OK）</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 完整美食手册 ==================== -->
+<h2 class="section-title">🍜 三城美食完整指南</h2>
+<div class="card">
+
+  <!-- 湛江篇 -->
+  <h3 style="color:#8B6914;font-size:16px;margin-bottom:12px;padding-bottom:8px;border-bottom:2px dashed #F0DCC0;">🐔 湛江 · 港城之味</h3>
+  <div class="food-grid" style="margin-bottom:20px;">
+    <div class="food-item">
+      <h5>No.1 白切鸡（安铺鸡）</h5>
+      <p><b>推荐：</b>巫记鸡饭店 / 珍姐美食店（赤坎老街）<br>湛江走地鸡，皮黄肉嫩，蘸沙姜蒜蓉酱油。大道至简的鲜味。老人最爱——清淡不上火。</p>
+      <span class="food-tag ft-must">TOP1必吃</span> <span class="food-tag ft-old">老人友好</span>
+    </div>
+    <div class="food-item">
+      <h5>No.2 炭烧生蚝</h5>
+      <p><b>推荐：</b>霞山绿林食坊一带大排档 / 南海水产市场旁<br>≈2元一只！蒜蓉炭烤滋滋冒油，肥美鲜甜。一次吃十只都不心疼。全国找不到这个性价比。</p>
+      <span class="food-tag ft-must">TOP2必吃</span> <span class="food-tag ft-local">性价比王</span>
+    </div>
+    <div class="food-item">
+      <h5>No.3 湿辣牛肉</h5>
+      <p>湛江独创！牛肉裹上特制湿酱料后炭烤，外焦里嫩、微辣开胃、汁水丰富。大排档随处可见。</p>
+      <span class="food-tag ft-must">特色必试</span>
+    </div>
+    <div class="food-item">
+      <h5>No.4 沙虫（可选·勇敢者）</h5>
+      <p>蒜蓉蒸沙虫——外形像虫子但味道极鲜！口感脆弹。小孩可能不敢吃，大人可以挑战一下😂</p>
+      <span class="food-tag ft-local">勇者美食</span>
+    </div>
+    <div class="food-item">
+      <h5>簸箕炊</h5>
+      <p><b>推荐：</b>四爹簸箕炊（赤坎老街）<br>米制品，软糯Q弹似凉粉，淋芝麻花生酱。5元一份，儿童最爱的小吃。</p>
+      <span class="food-tag ft-kid">儿童最爱</span> <span class="food-tag ft-free">超便宜</span>
+    </div>
+    <div class="food-item">
+      <h5>白切狗（可选·地方特色）</h5>
+      <p>湛江人秋冬滋补最爱。肉质紧实不腥，蘸上特殊酱料。有些老人/小孩可能不接受狗肉，按需选择。</p>
+      <span class="food-tag ft-local">地方特色</span>
+    </div>
+    <div class="food-item">
+      <h5>麻章烧猪</h5>
+      <p>麻章镇的非遗级烧猪，皮脆肉嫩，肥而不腻。需要专程去麻章镇，如果顺路值得一带。</p>
+      <span class="food-tag ft-local">非遗美食</span>
+    </div>
+    <div class="food-item">
+      <h5>炸虾饼</h5>
+      <p>吴川街头经典小吃！面糊裹着整只鲜虾油炸，酥脆鲜香。用生菜叶包着吃解腻。小孩当零食绝佳。</p>
+      <span class="food-tag ft-kid">零食推荐</span> <span class="food-tag ft-free">几块钱</span>
+    </div>
+  </div>
+
+  <!-- 阳江篇 -->
+  <h3 style="color:#8B6914;font-size:16px;margin-bottom:12px;padding-bottom:8px;border-bottom:2px dashed #F0DCC0;">🦢 阳江 · 丝路海味</h3>
+  <div class="food-grid" style="margin-bottom:20px;">
+    <div class="food-item">
+      <h5>No.1 鹅乸（nǎng）饭</h5>
+      <p><b>阳江城市名片！</b>鹅肉碎+瘦肉混着米饭猛火爆炒，粒粒入味镬气十足。香气扑鼻，大人小孩抢着吃。闸坡镇到处都有。</p>
+      <span class="food-tag ft-must">阳江TOP1</span> <span class="food-tag ft-kid">全家爱吃</span>
+    </div>
+    <div class="food-item">
+      <h5>No.2 马鲛鱼饭</h5>
+      <p>新鲜马鲛鱼肉切片铺在热饭上焖熟，鱼肉的鲜味渗透每一粒米。配一碗杂鱼汤就是完美的阳江午餐。</p>
+      <span class="food-tag ft-must">阳江TOP2</span>
+    </div>
+    <div class="food-item">
+      <h5>No.3 闸坡海鲜</h5>
+      <p><b>推荐：</b>邦记饭店（1982年老字號）/ 闸坡渔港大排档<br>皮皮虾、花蟹、石斑、龙虾、濑尿虾……比深圳便宜一半不止。</p>
+      <span class="food-tag ft-must">海鲜天堂</span>
+    </div>
+    <div class="food-item">
+      <h5>泥虫粥</h5>
+      <p>海陵岛独有！用本地泥虫熬粥，鲜味无法形容。口感细腻顺滑，老人小孩都能接受。</p>
+      <span class="food-tag ft-local">海陵岛限定</span>
+    </div>
+    <div class="food-item">
+      <h5>一夜情（咸鱼）</h5>
+      <p>名字很有趣！是一种腌制发酵的咸鱼，用来蒸肉饼或炒饭。咸香适口，配白粥绝配。</p>
+      <span class="food-tag ft-local">名字有趣</span>
+    </div>
+    <div class="food-item">
+      <h5>叶贴 / 猪肠碌</h5>
+      <p>叶贴——椰汁糯米糕点，甜而不腻；猪肠碌——粉皮卷，蘸芝麻酱。都是阳江特色早餐/点心。</p>
+      <span class="food-tag ft-kid">点心控爱</span>
+    </div>
+  </div>
+
+  <!-- 小贴士 -->
+  <div style="background:#FFF8E1;border-radius:10px;padding:14px 18px;margin-top:12px;">
+    <h4 style="font-size:13px;color:#B8860B;margin-bottom:8px;">💡 家庭出游觅食小贴士</h4>
+    <ul style="font-size:12px;padding-left:18px;color:#666;">
+      <li><b>湛江口味偏重</b>（喜辣椒/重调味/沙姜），给老人小孩点餐时可以说"少油少盐少辣"</li>
+      <li>很多老字号下午才开门且售完即止（如珍姐白切鸡），注意营业时间</li>
+      <li>海鲜自己去市场买再找饭店加工，比直接点菜便宜40%-60%</li>
+      <li><b>沙虫</b>外形劝退小孩很正常，不要强迫尝试</li>
+      <li><b>白切狗</b>同样按家庭接受度决定是否尝试</li>
+      <li>带老人的话，白切鸡+杂鱼汤+清蒸海鲜是最安全不出错的组合</li>
+      <li>海陵岛的餐厅五一期间人多，建议稍微错过正餐高峰（11:30前或13:00后）</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ==================== 预约购票 ==================== -->
+<h2 class="section-title">🎫 预约与行前准备</h2>
+<div class="card">
+  <div class="prep-grid">
+    <div class="prep-col">
+      <h4>🎫 景点门票一览</h4>
+      <table class="prep-table">
+        <tr><th>景点</th><th>票价（参考）</th><th>备注</th></tr>
+        <tr><td>赤坎老街</td><td>免费</td><td>无需预约</td></tr>
+        <tr><td>金沙湾滨海区</td><td>免费</td><td>无需预约</td></tr>
+        <tr><td>军事博览园（陆空区）</td><td>¥39/人</td><td>家庭票¥99（2大1小）</td></tr>
+        <tr><td>特呈岛（往返船）</td><td>¥50-80/人</td><td>岛上免费区域够玩</td></tr>
+        <tr><td><b>红嘴鸥游船（十里军港观光）</b></td><td>¥100-150/人</td><td><b style="color:#1565C0;">★ 新增！五一建议提前网购</b></td></tr>
+        <tr><td>《军港之夜》演出</td><td>¥128-198/人</td><td><b style="color:red;">务必提前网上订！</b></td></tr>
+        <tr><td>湖光岩</td><td>¥50/人</td><td>半价¥25</td></tr>
+        <tr><td>吉兆湾</td><td>免费</td><td>开放式海滩</td></tr>
+        <tr><td>海丝馆（南海一号）</td><td>¥80左右/人</td><td>以现场为准</td></tr>
+      </table>
+    </div>
+    <div class="prep-col">
+      <h4>🎫 重点预约项目</h4>
+      <ul class="prep-list">
+        <li><b style="color:#C62828;">★《军港之夜》</strong><br>渠道：微信公众号/抖音/美团/携程/同程<br>搜索："湛江军事文化博览园"<br>⚠️ 五一热门，一到开售就抢！<br>每晚两场，约45分钟，坡头十里军港</li>
+        <li><b style="color:#1565C0;">★ 红嘴鸥游船</strong>（新增！）<br>渠道：美团/携程 搜"湛江红嘴鸥游船" 或 码头现场<br>⚠️ 五一日航建议提前网购保底<br>推荐17:00左右日落航次，80-90分钟<br>1.2m以下儿童通常免票或半价</li>
+        <li><b>海丝馆</b>：美团/携程提前购票或有优惠</li>
+        <li><b>特呈岛船票</b>：码头现场买即可</li>
+        <li><b>军事博览园</b>：现场或美团皆可</li>
+      </ul>
+      <h4 style="margin-top:16px;">🏨 住宿状态</h4>
+      <ul class="prep-list">
+        <li><b style="color:#2E7D32;">✅ 湛江南海宾馆</b>（5/1-5/3，2晚，坡头区）</li>
+        <li><b style="color:#E65100;">⚠️ 阳江海陵岛</b>（5/3-5/4，1晚）—— <b>需尽快预订！</b></li>
+        <li>推荐区域：闸坡镇 or 十里银滩附近</li>
+        <li>价位参考：民宿300-500元，酒店500-900元</li>
+      </ul>
+    </div>
+    <div class="prep-col">
+      <h4>🚗 交通信息</h4>
+      <ul class="prep-list">
+        <li><b>深圳→湛江</b>：约500km，沈海G15主线</li>
+        <li><b>湛江→阳江海陵岛</b>：约240km</li>
+        <li><b>海陵岛→深圳</b>：约430km（D5返程）</li>
+        <li><b>全程总计</b>：≈1,050-1,100km</li>
+        <li><b>高速免费</b>：5.1 00:00 ~ 5.5 24:00</li>
+        <li><b>总过路费</b>：¥0（全免！）</li>
+        <li><b>总油费</b>：约¥700-900</li>
+        <li><b>备选路线</b>：深岑→江珠→西部沿海（避沈海堵车）</li>
+      </ul>
+      <h4 style="margin-top:16px;">📱 必备App</h4>
+      <ul class="prep-list">
+        <li>高德地图 / 百度地图（实时路况+离线地图）</li>
+        <li>交管12123（处理轻微事故快处快赔）</li>
+        <li>美团 / 携程（门票+酒店）</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 预算 ==================== -->
+<h2 class="section-title">💰 预算预估（5人 / 5天）</h2>
+<div class="card">
+  <table class="budget-table">
+    <thead>
+      <tr><th>项目</th><th>单价参考</th><th>小计（5人估算）</th><th>备注</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>油费（全程≈1100km）</td><td>约0.7~0.9元/km</td><td>¥770 ~ ¥990</td><td>视车型油耗</td></tr>
+      <tr><td>高速过路费</td><td>全程约¥550+</td><td><b style="color:#2E7D32;">¥0 免费！！！</b></td><td>五一最大节省</td></tr>
+      <tr><td>住宿（3晚）</td><td></td><td>¥1,000 ~ ¥2,000</td><td>南海宾馆已订2晚+海陵岛1晚</td></tr>
+      <tr><td>&nbsp;&nbsp;├ 南海宾馆（2晚）</td><td>已预订</td><td>已付 ✅</td><td>坡头区</td></tr>
+      <tr><td>&nbsp;&nbsp;└ 海陵岛（1晚）</td><td>¥300-900</td><td>待预订</td><td>越早订越便宜</td></tr>
+      <tr><td>军事博览园</td><td>¥39×4+¥99家庭</td><td>¥255</td><td></td></tr>
+      <tr><td>《军港之夜》演出</td><td>¥160×4估</td><td>¥640</td><td>以实际票价为准</td></tr>
+      <tr><td><b>红嘴鸥游船</b></td><td>¥125×4估</td><td>¥500</td><td>新增加！以实际票价为准</td></tr>
+      <tr><td>特呈岛船票</td><td>¥60/人</td><td>¥300</td><td>往返估算</td></tr>
+      <tr><td>湖光岩</td><td>¥50×4+¥25×1</td><td>¥225</td><td>老人半价</td></tr>
+      <tr><td>海丝馆（南海一号）</td><td>¥80×4</td><td>¥320</td><td></td></tr>
+      <tr><td>餐饮（5天×5人）</td><td>¥80~120/人/天</td><td>¥2,000 ~ ¥3,000</td><td>含海鲜大餐</td></tr>
+      <tr><td>其他（购物/应急）</td><td>预留</td><td>¥500</td><td>纪念品/意外开销</td></tr>
+    </tbody>
+  </table>
+  <div class="budget-total">
+    <div class="total-box total-econ">
+      <div class="ttl-val" style="color:#2E7D32;">≈ ¥7,000</div>
+      <div class="ttl-lbl">经济型</div>
+    </div>
+    <div class="total-box total-comf">
+      <div class="ttl-val" style="color:#1565C0;">≈ ¥8,500</div>
+      <div class="ttl-lbl">舒适型（推荐）</div>
+    </div>
+    <div class="total-box total-lux">
+      <div class="ttl-val" style="color:#C62828;">≈ ¥11,500+</div>
+      <div class="ttl-lbl">豪华型</div>
+    </div>
+  </div>
+  <div class="saving-tips">
+    <h4>💡 省钱贴士</h4>
+    <ul>
+      <li><b>高速免费省￥550+</b>—— 这是最大单项节省！</li>
+      <li>海陵岛住宿立即订！越靠近五一价格越高甚至无房</li>
+      <li>美团/大众点评常有门票优惠（比现场便宜10%-30%）</li>
+      <li>海鲜自己去市场买再加工，比点菜便宜一半</li>
+      <li>《军港之夜》关注官方平台早鸟票可能有优惠</li>
+      <li>湖光岩/海丝馆对老人/儿童有半价，带好证件</li>
+      <li>相比上一版去掉开平赤坎古镇，<b>节省约¥240门票+1晚住宿+半天车程</b></li>
+    </ul>
+    <p style="text-align:right; font-size:11px; color:#999; margin-top:10px;">
+      ⚠️ 以上价格为2026年4月参考价，实际以出行时为准。《军港之夜》票价以购票平台为准。
+    </p>
+  </div>
+</div>
+
+<!-- ==================== 出发前检查 ==================== -->
+<h2 class="section-title">✅ 出发前最后检查</h2>
+<div class="card">
+  <div class="check-grid">
+    <div class="check-col">
+      <h4>📋 注意事项</h4>
+      <ul>
+        <li>高速免费：5.1 00:00 ~ 5.5 24:00（以出口时间为准）</li>
+        <li>D1：凌晨5点前上高速，避开9-15点高峰</li>
+        <li>D5：上午7点前必须从海陵岛上高速，目标14:00前到家</li>
+        <li>5/5 有雷阵雨，雨天减速慎行</li>
+        <li>沈海G15开阳段（水口-梁金山）是最易堵路段</li>
+        <li><b style="color:#C62822;">《军港之夜》门票一出票务就立刻买！</b></li>
+        <li><b style="color:#C62822;">海陵岛住宿立即预订！</b></li>
+        <li>下载离线地图（高德/百度），防止高速信号不好</li>
+        <li>每辆车最好有两个会开车的司机轮换</li>
+      </ul>
+    </div>
+    <div class="check-col">
+      <h4>🎒 携带清单</h4>
+      <ul>
+        <li>证件类：身份证、驾照、行驶证、保险单、老年证（享优惠）</li>
+        <li>车辆相关：ETC正常、轮胎/雨刮器/刹车/机油检查、车载充电线</li>
+        <li>衣物：夏季短袖+薄外套（船上/夜间/海边风大）、泳衣、拖鞋、遮阳帽</li>
+        <li>防晒：防晒霜SPF50+、墨镜、太阳伞（5/2-5/4必备）</li>
+        <li>药物：晕车药、创可贴、肠胃药、防蚊液、老人常用药</li>
+        <li>电子设备：手机+充电宝+车载支架+数据线</li>
+        <li>食品饮水：矿泉水一箱、零食/饼干/水果（堵车充饥）</li>
+        <li>其他：纸巾/湿巾、垃圾袋、相机/运动相机</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <p>🌿 由拾风整理生成 · 数据来源：公开网络综合整理 · 2026年4月（修订版）</p>
+  <p>祝旅途愉快，一路平安！🚗✨</p>
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+# === macOS ===
+.DS_Store
+Thumbs.db
+
+# === 工作区内部 ===
+.workbuddy/
+logs/
+_scripts/
+
+# === 备份和原始素材（不对外）===
+backup_*/
+26五一资料补充/
+*.bak
+
+# === AI 生成的图片（这次明确不用）===
+generated-images/
+
+# === PDF 成品（这一轮只发 HTML，PDF 单独分发）===
+printable_pdf/
+
+# === 本地临时脚本（根目录散落的）===
+/export_pdf_*.sh
+/export_pdf_*.py
+/export_pdf_*.js
+
+# === 莫卧儿展相关（那是另一个项目，不混到粤西研学里）===
+# 如果确定要一起发，把下面这几行删掉
+莫卧儿展_*.html
+莫卧儿王朝_知识树.html
+莫卧儿展品细读_知识树.html
+中国同期对比_知识树.html
+test_s*.html
+
+# === 粤西研学相关的本地编辑中间产物 ===
+*.swp
+*.tmp

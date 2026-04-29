@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>十里银滩 · 海岛形成 · 知识树 v2</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #eef6f3; color: #333; line-height: 1.7; }
+        .header { background: linear-gradient(135deg, #0f5132 0%, #198754 100%); color: white; padding: 36px 20px; text-align: center; }
+        .header h1 { font-size: 30px; margin-bottom: 10px; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .intro { background: white; border-radius: 12px; padding: 25px; margin-bottom: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .intro h2 { color: #0f5132; margin-bottom: 15px; font-size: 22px; }
+        .layer { background: white; border-radius: 12px; padding: 28px; margin-bottom: 26px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .layer-header { display: flex; align-items: center; margin-bottom: 20px; }
+        .layer-num { background: #0f5132; color: white; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: bold; margin-right: 16px; flex-shrink: 0; }
+        .layer-title { font-size: 22px; color: #0f5132; font-weight: bold; }
+        .artifact-card { border: 2px solid #198754; border-radius: 10px; padding: 20px; margin: 16px 0; background: #f1f9f5; }
+        .artifact-card h4 { color: #0f5132; margin-bottom: 10px; font-size: 18px; }
+        .artifact-card .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+        .artifact-card .feature { background: white; padding: 10px 12px; border-radius: 6px; font-size: 14px; line-height: 1.6; }
+        .analogy { background: #fff8d5; border: 1px solid #f0c040; border-radius: 8px; padding: 16px; margin: 16px 0; }
+        .analogy h4 { color: #856404; margin-bottom: 8px; }
+        .task-box { background: #d4edda; border: 2px solid #28a745; border-radius: 10px; padding: 20px; margin: 20px 0; }
+        .task-box h4 { color: #155724; margin-bottom: 10px; }
+        .task-list { list-style: none; }
+        .task-list li { padding: 8px 0 8px 26px; position: relative; }
+        .task-list li:before { content: "✅"; position: absolute; left: 0; }
+        .img-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 18px 0; }
+        .img-grid figure { margin: 0; }
+        .img-grid img { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+        .img-grid figcaption { font-size: 12px; color: #6c757d; margin-top: 6px; text-align: center; }
+        .comparison-table { width: 100%; border-collapse: collapse; margin: 20px 0; background: white; font-size: 14px; }
+        .comparison-table th { background: #0f5132; color: white; padding: 12px; text-align: left; }
+        .comparison-table td { padding: 12px; border-bottom: 1px solid #eee; vertical-align: top; }
+        .comparison-table tr:nth-child(even) { background: #f1f9f5; }
+        .cold-fact { background: linear-gradient(135deg, #fff8dc 0%, #f2e8d5 100%); border-left: 5px solid #198754; border-radius: 6px; padding: 14px 18px; margin: 14px 0; }
+        .cold-fact strong { color: #0f5132; }
+        .parent-tip { background: linear-gradient(135deg, #e7f3ff 0%, #d0e4ff 100%); border: 2px solid #4a90e2; border-radius: 8px; padding: 18px; margin: 18px 0; }
+        .parent-tip h4 { color: #2c5aa0; margin-bottom: 10px; }
+        .parent-tip .speech { background: white; border-radius: 6px; padding: 12px; margin: 10px 0; font-size: 14px; line-height: 1.8; color: #333; }
+        .parent-tip .speech::before { content: "💬 "; color: #4a90e2; }
+        .onsite-list { background: #fef3e0; border: 2px solid #f4a261; border-radius: 8px; padding: 16px 18px; margin: 16px 0; }
+        .onsite-list h4 { color: #b5651d; margin-bottom: 10px; }
+        .onsite-list ul { list-style: none; padding-left: 0; }
+        .onsite-list li { padding: 6px 0 6px 26px; position: relative; font-size: 14px; }
+        .onsite-list li:before { content: "🔍"; position: absolute; left: 0; }
+        .nav-links { display: flex; justify-content: space-between; margin: 30px 0; flex-wrap: wrap; gap: 10px; }
+        .nav-links a { background: #0f5132; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 14px; }
+        h3.sub { color: #0f5132; margin: 22px 0 14px 0; font-size: 18px; border-bottom: 2px solid #c4e5d3; padding-bottom: 6px; }
+        @media (max-width: 768px) {
+            .header h1 { font-size: 24px; }
+            .layer-num { width: 44px; height: 44px; font-size: 18px; }
+            .layer-title { font-size: 18px; }
+        }
+    
+/* ===== PDF 打印分页保护（自动注入） ===== */
+@media print, screen {
+  .layer, .artifact-card, .cold-fact, .parent-tip, .analogy,
+  .task-box, .onsite-list, .diagram, .ship-structure,
+  .img-grid figure, .comparison-table, .warning, .notice,
+  .image-placeholder, .timeline-item, .card, .intro,
+  figure {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  h1, h2, h3, h3.sub, h4, .layer-title, .layer-header {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+  table, tr, thead, tbody { page-break-inside: avoid !important; break-inside: avoid !important; }
+  img { page-break-inside: avoid !important; break-inside: avoid !important; max-width: 100% !important; }
+  .page {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+  .page:last-child { page-break-after: avoid !important; break-after: avoid !important; }
+}
+/* ===== /PDF 打印分页保护 ===== */
+</style>
+</head>
+<body>
+    <div class="header">
+        <h1>🏝️ 十里银滩 · 海岛形成 · 知识树</h1>
+        <p>广东最长的沙滩之一 · 一座海岛的 "身世" · v2 深度升级版</p>
+    </div>
+    <div class="container">
+        <div class="intro">
+            <h2>🎯 这份知识树能帮你什么？</h2>
+            <p>✅ <strong>海陵岛身世</strong>：海陵岛是怎么变成"岛"的？以前是陆地吗？</p>
+            <p>✅ <strong>海岛四种类型</strong>：大陆岛 vs 火山岛 vs 珊瑚岛 vs 堆积岛</p>
+            <p>✅ <strong>银滩命名</strong>：为什么叫"银滩"不叫"金滩"？</p>
+            <p>✅ <strong>沙子来源</strong>：这条 9.5 公里长的沙滩，沙子哪儿来？</p>
+            <p>✅ <strong>生态 + 安全</strong>：海滩生物、潮汐、离岸流</p>
+        </div>
+        
+        <!-- 1 身份卡 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">1</div><div class="layer-title">🏖️ 十里银滩身份卡</div></div>
+            <div class="artifact-card">
+                <div class="features">
+                    <div class="feature"><strong>位置</strong>：广东阳江海陵岛南部</div>
+                    <div class="feature"><strong>长度</strong>：约 9.5 公里（"十里" ≈ 5 公里 × 2 段）</div>
+                    <div class="feature"><strong>宽度</strong>：沙滩宽 50-100 米</div>
+                    <div class="feature"><strong>坡度</strong>：平缓，适合儿童戏水</div>
+                    <div class="feature"><strong>沙色</strong>：细腻白中带银</div>
+                    <div class="feature"><strong>级别</strong>：国家 4A 景区、国家海洋公园核心区</div>
+                    <div class="feature"><strong>荣誉</strong>：广东省最长、最宽、最美沙滩之一</div>
+                    <div class="feature"><strong>邻居</strong>：广东海上丝绸之路博物馆（南海一号）就在银滩尽头</div>
+                </div>
+            </div>
+            <div class="img-grid">
+                <figure>
+                    <img src="images/十里银滩/silver_beach_panorama.jpg" alt="十里银滩全景">
+                    <figcaption>十里银滩全景 · 9.5 公里长</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/十里银滩/silver_beach_coast.jpg" alt="银滩海岸">
+                    <figcaption>银滩海岸</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/十里银滩/hailing_island_view.jpg" alt="海陵岛">
+                    <figcaption>海陵岛航拍</figcaption>
+                </figure>
+            </div>
+        </div>
+        
+        <!-- 2 海陵岛身世 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">2</div><div class="layer-title">🌏 海陵岛是怎么变成岛的？</div></div>
+            <div class="artifact-card">
+                <h4>关键答案：它是一座"大陆岛"</h4>
+                <p>海陵岛原本和广东大陆相连，<strong>冰期结束后海平面上升</strong>，较低的连接地被淹没，山头孤立成岛。</p>
+            </div>
+            <div class="artifact-card">
+                <h4>演化时间线</h4>
+                <div class="features">
+                    <div class="feature"><strong>约 2 万年前（冰期高峰）</strong>：海平面比今天低 120 米，海陵岛当时是陆地</div>
+                    <div class="feature"><strong>约 1.8 万年前开始</strong>：冰川融化，海平面上升</div>
+                    <div class="feature"><strong>约 8000-10000 年前</strong>：海水淹没低地，海陵岛从大陆"分家"</div>
+                    <div class="feature"><strong>约 5000 年前至今</strong>：海面基本稳定，沙滩地貌逐步定型</div>
+                </div>
+            </div>
+            <div class="analogy">
+                <h4>💭 类比：水涨船高</h4>
+                <p>🔹 浴缸里放几块积木，放不满水时积木是连着的"大陆"</p>
+                <p>🔹 慢慢放水 → 低的积木被淹没 → 高的积木露出来，变成孤立的"岛"</p>
+                <p>🔹 海陵岛就是这样的"积木"</p>
+            </div>
+            <div class="cold-fact">
+                <strong>🧊 冷知识</strong>：冰期时海平面低 120 米意味着——<strong>大陆架上你能走路</strong>。从大陆到海南岛、台湾岛，你可能真的能走过去。我们现在脚下的东海、南海很多区域，当时是原始人狩猎的场所。
+            </div>
+        </div>
+        
+        <!-- 3 海岛四大类型 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">3</div><div class="layer-title">🌋 世界上的海岛有四大类</div></div>
+            <table class="comparison-table">
+                <thead><tr><th>类型</th><th>形成方式</th><th>例子</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>大陆岛</strong></td><td>原本和大陆相连，海平面上升或地壳下陷后分离</td><td class="">海陵岛、台湾岛、崇明岛、英国、日本本岛</td></tr>
+                    <tr><td><strong>火山岛</strong></td><td>海底火山喷发堆积出海面</td><td>夏威夷、冰岛、日本小笠原群岛、硇洲岛（局部）</td></tr>
+                    <tr><td><strong>珊瑚岛</strong></td><td>珊瑚虫骨骼堆积 + 风浪堆沙形成</td><td>马尔代夫、西沙群岛部分岛</td></tr>
+                    <tr><td><strong>堆积岛 / 沙洲岛</strong></td><td>河流入海或洋流把沙堆出海面</td><td>长江口崇明岛部分、珠江口部分沙洲</td></tr>
+                </tbody>
+            </table>
+            <div class="cold-fact">
+                <strong>🧊 冷知识</strong>：中国第三大岛<strong>崇明岛</strong>，是典型的"河流堆积岛"——长江带来的泥沙堆积出来的。有人测算它"<strong>每年还在长高长大</strong>"，未来几千年可能会和大陆再连起来。
+            </div>
+        </div>
+        
+        <!-- 4 银滩命名 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">4</div><div class="layer-title">💎 为什么叫"银滩"？沙子为什么发白</div></div>
+            <div class="artifact-card">
+                <h4>"银"来自三个要素</h4>
+                <div class="features">
+                    <div class="feature"><strong>① 石英含量高</strong>：沙的主成分是石英（SiO₂），石英本色透明</div>
+                    <div class="feature"><strong>② 贝壳碎片多</strong>：长期海浪磨碎的白色贝壳屑</div>
+                    <div class="feature"><strong>③ 反光强</strong>：沙粒粒径均匀（0.2-0.4mm），阳光下成片反光——银光一片</div>
+                </div>
+            </div>
+            <div class="artifact-card">
+                <h4>对比：吉兆湾"金沙" vs 十里银滩"银沙"</h4>
+                <div class="features">
+                    <div class="feature"><strong>金沙</strong>：含石英 + 较多<strong>长石</strong> + 有少量黄棕色矿物</div>
+                    <div class="feature"><strong>银沙</strong>：含更高比例的石英 + 贝壳屑 + 更少有色矿物</div>
+                </div>
+            </div>
+            <div class="img-grid">
+                <figure>
+                    <img src="images/十里银滩/silver_beach_sand.jpg" alt="银滩沙子">
+                    <figcaption>银滩的细沙 · 银白色带光泽</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/十里银滩/silver_beach_1.jpg" alt="银滩1">
+                    <figcaption>银滩另一段海岸</figcaption>
+                </figure>
+            </div>
+        </div>
+        
+        <!-- 5 沙从哪来 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">5</div><div class="layer-title">🌊 这条 9.5 公里长的沙滩，沙从哪来？</div></div>
+            <div class="artifact-card">
+                <h4>三大来源</h4>
+                <div class="features">
+                    <div class="feature"><strong>① 海陵岛本岛的侵蚀产物</strong>：岛东部、南部的海蚀崖碎屑被浪带来</div>
+                    <div class="feature"><strong>② 周边河流输沙</strong>：漠阳江、西部沿海小河把内陆岩粉带到海里</div>
+                    <div class="feature"><strong>③ 洋流 + 风力搬运</strong>：沿岸流从北向南搬运沙粒，在海陵岛南岸遇到地形阻挡堆积</div>
+                </div>
+            </div>
+            <div class="cold-fact">
+                <strong>🧊 冷知识 · 沙的"搬家"</strong>：一粒沙可能在海里"旅行"几百年——被海浪打上岸，再被海浪卷回海里，再被洋流带到另一片海滩。你脚下的这粒沙，可能几百年前还是别处崖壁上的一块小石头。
+            </div>
+        </div>
+        
+        <!-- 6 海岛生态 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">6</div><div class="layer-title">🐠 海岛生态：沙滩上下的邻居们</div></div>
+            <div class="artifact-card">
+                <h4>沙滩上</h4>
+                <div class="features">
+                    <div class="feature"><strong>幽灵蟹 / 沙蟹</strong>：白天躲在沙洞里，黄昏和夜晚出来觅食</div>
+                    <div class="feature"><strong>寄居蟹</strong>：背着螺壳在潮间带</div>
+                    <div class="feature"><strong>各种贝壳 / 螺</strong>：东风螺、芒果螺、竹蛏</div>
+                </div>
+            </div>
+            <div class="artifact-card">
+                <h4>浅海中</h4>
+                <div class="features">
+                    <div class="feature"><strong>小鱼群</strong>：大肚鱼、泥猛</div>
+                    <div class="feature"><strong>水母</strong>：夏秋偶见（有些会蜇人）</div>
+                    <div class="feature"><strong>海胆</strong>：石头缝里（别踩）</div>
+                    <div class="feature"><strong>海葵 / 小章鱼</strong>：退潮后的水洼里</div>
+                </div>
+            </div>
+            <div class="artifact-card">
+                <h4>空中</h4>
+                <div class="features">
+                    <div class="feature"><strong>各种鸥</strong>：黑尾鸥、银鸥</div>
+                    <div class="feature"><strong>鸻鹬</strong>：小沙滩跑步者</div>
+                    <div class="feature"><strong>白鹭</strong>：潮间带捕鱼</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 7 家长讲解 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">7</div><div class="layer-title">👨‍👩‍👧 家长讲解话术合集</div></div>
+            <div class="parent-tip">
+                <h4>关于岛的形成（踩到沙滩时）</h4>
+                <div class="speech">你知道吗，海陵岛以前和大陆是连着的。两万年前那会儿，海平面比现在低 100 多米，你站的地方那时候是陆地。后来冰川化了，海水涨上来，低的地方被淹没，高的地方就变成了"岛"。</div>
+            </div>
+            <div class="parent-tip">
+                <h4>关于沙（让孩子抓一把沙）</h4>
+                <div class="speech">抓一把沙看看，它们为什么是白色的？主要是一种叫"石英"的矿物，还混着很多磨碎的贝壳。一粒沙可能"住"在这片沙滩已经几百年了。每粒沙都在海浪里翻来覆去，才被磨得这么圆、这么光。</div>
+            </div>
+            <div class="parent-tip">
+                <h4>关于南海一号（往北走时）</h4>
+                <div class="speech">这条沙滩的北头就是"广东海上丝绸之路博物馆"，里面住着一艘 800 年前沉下去的宋代商船，叫南海一号。等会我们去看看——它是一整艘船被搬回来的，全世界头一次。</div>
+            </div>
+        </div>
+        
+        <!-- 8 现场任务 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">8</div><div class="layer-title">📍 现场研学任务</div></div>
+            <div class="onsite-list">
+                <h4>现场挑战清单</h4>
+                <ul>
+                    <li>找到 3 种不同的贝壳，记下外形差别</li>
+                    <li>在沙滩上找一个沙蟹洞（小圆洞）</li>
+                    <li>数一数一段海浪拍岸的频率（多少秒拍一次）</li>
+                    <li>画一张"银滩南北走向示意图"</li>
+                    <li>取一小瓶沙做标本</li>
+                </ul>
+            </div>
+            <div class="task-box">
+                <h4>🏛️ 出发前</h4>
+                <ul class="task-list">
+                    <li>背一背三个数字：<strong>9.5 公里</strong>、<strong>2 万年前</strong>、<strong>海陵岛</strong></li>
+                    <li>查潮汐，退潮前 1-2 小时去最有收获</li>
+                </ul>
+            </div>
+            <div class="task-box">
+                <h4>🏠 回家后</h4>
+                <ul class="task-list">
+                    <li>把沙标本倒在白纸上，用放大镜观察，画出单粒沙</li>
+                    <li>绘制"海陵岛从陆地到岛"四格漫画</li>
+                    <li>给 2 万年前住在这里的人写一封信</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 9 冷知识 -->
+        <div class="layer">
+            <div class="layer-header"><div class="layer-num">9</div><div class="layer-title">🧊 10 个冷知识</div></div>
+            <div class="cold-fact">1. 海陵岛是<strong>广东第四大海岛</strong>（面积仅次于东海岛、南三岛、硇洲岛）。</div>
+            <div class="cold-fact">2. 海陵岛的名字来自宋代："<strong>海上丘陵</strong>"，意思是海中的小山。</div>
+            <div class="cold-fact">3. 海陵岛以前是<strong>"海中仙岛"</strong>——宋朝以前要靠船登岛，1993 年海陵大堤建成后可以开车上岛。</div>
+            <div class="cold-fact">4. 十里银滩的沙子<strong>粒径均匀</strong>是全国少见——因此沙滩整齐平坦、赤脚走不扎人。</div>
+            <div class="cold-fact">5. 沙滩的坡度<strong>缓到什么程度</strong>？走 100 米水深才到膝盖——极适合儿童戏水。</div>
+            <div class="cold-fact">6. 海陵岛是<strong>中国国家海洋公园</strong>之一，核心区严格限流。</div>
+            <div class="cold-fact">7. 岛西端的"大角湾"海滩以浪大著称，是冲浪者的乐园；东端十里银滩浪平静，适合戏水——同一个岛两种风格。</div>
+            <div class="cold-fact">8. 海陵岛渔民一年吃鱼的种类超过<strong>200 种</strong>，是全国渔业大岛之一。</div>
+            <div class="cold-fact">9. 海陵岛周边海域曾是<strong>南海一号</strong>沉没的地方——800 年前那艘商船就是在海陵岛外不远处沉的。</div>
+            <div class="cold-fact">10. 银滩上<strong>日落时间</strong>比北京晚约 40 分钟——因为纬度和经度双重影响。</div>
+        </div>
+        
+        <div class="nav-links">
+            <a href="知识树索引页.html">← 返回索引页</a>
+            <a href="吉兆湾_海浪侵蚀_知识树.html">上一站：吉兆湾</a>
+            <a href="南海一号博物馆_知识树.html">下一站：南海一号 →</a>
+        </div>
+    </div>
+</body>
+</html>
