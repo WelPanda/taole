@@ -1,0 +1,317 @@
+{
+  "meta": {
+    "topic": "北京大学",
+    "scene": "children",
+    "depth": 3,
+    "palette": "cool",
+    "title": "北京大学 · 知识串联图",
+    "node_count": 21,
+    "edge_count": 19
+  },
+  "nodes": [
+    {
+      "id": "root",
+      "label": "北京大学",
+      "type": "root",
+      "level": 1,
+      "importance": 1.0,
+      "description": "北京大学 研学知识串联"
+    },
+    {
+      "id": "m1",
+      "label": "校史源流",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "校史源流"
+    },
+    {
+      "id": "m1_c1",
+      "label": "1898京师大学堂",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "1898京师大学堂"
+    },
+    {
+      "id": "m1_c2",
+      "label": "蔡元培改革",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "蔡元培改革"
+    },
+    {
+      "id": "m1_c3",
+      "label": "五四运动",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "五四运动"
+    },
+    {
+      "id": "m1_c4",
+      "label": "西南联大",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "西南联大"
+    },
+    {
+      "id": "m2",
+      "label": "燕园风光",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "燕园风光"
+    },
+    {
+      "id": "m2_c1",
+      "label": "未名湖",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "未名湖"
+    },
+    {
+      "id": "m2_c2",
+      "label": "博雅塔",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "博雅塔"
+    },
+    {
+      "id": "m2_c3",
+      "label": "石舫",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "石舫"
+    },
+    {
+      "id": "m2_c4",
+      "label": "西门(校友门)",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "西门(校友门)"
+    },
+    {
+      "id": "m3",
+      "label": "赛克勒博物馆",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "赛克勒博物馆"
+    },
+    {
+      "id": "m3_c1",
+      "label": "考古中国·长江下游",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "考古中国·长江下游"
+    },
+    {
+      "id": "m3_c2",
+      "label": "外销瓷",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "外销瓷"
+    },
+    {
+      "id": "m3_c3",
+      "label": "北大考古系",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "北大考古系"
+    },
+    {
+      "id": "m3_c4",
+      "label": "石器与青铜",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "石器与青铜"
+    },
+    {
+      "id": "m4",
+      "label": "精神底色",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "精神底色"
+    },
+    {
+      "id": "m4_c1",
+      "label": "思想自由·兼容并包",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "思想自由·兼容并包"
+    },
+    {
+      "id": "m4_c2",
+      "label": "爱国进步",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "爱国进步"
+    },
+    {
+      "id": "m4_c3",
+      "label": "学术自由",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "学术自由"
+    },
+    {
+      "id": "m4_c4",
+      "label": "五四精神",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "五四精神"
+    }
+  ],
+  "edges": [
+    {
+      "source": "m1",
+      "target": "m1_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m1",
+      "target": "m1_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m1",
+      "target": "m1_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m1",
+      "target": "m1_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m2",
+      "target": "m2_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m2",
+      "target": "m2_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m2",
+      "target": "m2_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m2",
+      "target": "m2_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m3",
+      "target": "m3_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m3",
+      "target": "m3_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m3",
+      "target": "m3_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m3",
+      "target": "m3_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m4",
+      "target": "m4_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m4",
+      "target": "m4_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m4",
+      "target": "m4_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m4",
+      "target": "m4_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m1",
+      "target": "m2",
+      "relation": "然后看",
+      "relation_type": "sequential",
+      "weight": 0.4
+    },
+    {
+      "source": "m2",
+      "target": "m3",
+      "relation": "然后看",
+      "relation_type": "sequential",
+      "weight": 0.4
+    },
+    {
+      "source": "m3",
+      "target": "m4",
+      "relation": "然后看",
+      "relation_type": "sequential",
+      "weight": 0.4
+    }
+  ],
+  "clusters": []
+}

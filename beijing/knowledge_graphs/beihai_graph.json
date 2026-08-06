@@ -1,0 +1,317 @@
+{
+  "meta": {
+    "topic": "北海公园",
+    "scene": "children",
+    "depth": 3,
+    "palette": "earth",
+    "title": "北海公园 · 知识串联图",
+    "node_count": 21,
+    "edge_count": 19
+  },
+  "nodes": [
+    {
+      "id": "root",
+      "label": "北海公园",
+      "type": "root",
+      "level": 1,
+      "importance": 1.0,
+      "description": "北海公园 研学知识串联"
+    },
+    {
+      "id": "m1",
+      "label": "八百年皇苑",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "八百年皇苑"
+    },
+    {
+      "id": "m1_c1",
+      "label": "辽瑶屿行宫",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "辽瑶屿行宫"
+    },
+    {
+      "id": "m1_c2",
+      "label": "金大宁宫",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "金大宁宫"
+    },
+    {
+      "id": "m1_c3",
+      "label": "元以海为心",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "元以海为心"
+    },
+    {
+      "id": "m1_c4",
+      "label": "1925开放",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "1925开放"
+    },
+    {
+      "id": "m2",
+      "label": "琼华岛白塔",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "琼华岛白塔"
+    },
+    {
+      "id": "m2_c1",
+      "label": "藏式白塔(1651)",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "藏式白塔(1651)"
+    },
+    {
+      "id": "m2_c2",
+      "label": "永安寺",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "永安寺"
+    },
+    {
+      "id": "m2_c3",
+      "label": "善因殿",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "善因殿"
+    },
+    {
+      "id": "m2_c4",
+      "label": "琼岛春阴碑",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "琼岛春阴碑"
+    },
+    {
+      "id": "m3",
+      "label": "园中园",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "园中园"
+    },
+    {
+      "id": "m3_c1",
+      "label": "九龙壁(1756)",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "九龙壁(1756)"
+    },
+    {
+      "id": "m3_c2",
+      "label": "静心斋",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "静心斋"
+    },
+    {
+      "id": "m3_c3",
+      "label": "团城与玉瓮",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "团城与玉瓮"
+    },
+    {
+      "id": "m3_c4",
+      "label": "五龙亭",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "五龙亭"
+    },
+    {
+      "id": "m4",
+      "label": "一池三山",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "一池三山"
+    },
+    {
+      "id": "m4_c1",
+      "label": "太液池",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "太液池"
+    },
+    {
+      "id": "m4_c2",
+      "label": "蓬莱方丈瀛洲",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "蓬莱方丈瀛洲"
+    },
+    {
+      "id": "m4_c3",
+      "label": "濠濮间",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "濠濮间"
+    },
+    {
+      "id": "m4_c4",
+      "label": "画舫斋",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "画舫斋"
+    }
+  ],
+  "edges": [
+    {
+      "source": "m1",
+      "target": "m1_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m1",
+      "target": "m1_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m1",
+      "target": "m1_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m1",
+      "target": "m1_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m2",
+      "target": "m2_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m2",
+      "target": "m2_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m2",
+      "target": "m2_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m2",
+      "target": "m2_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m3",
+      "target": "m3_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m3",
+      "target": "m3_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m3",
+      "target": "m3_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m3",
+      "target": "m3_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m4",
+      "target": "m4_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m4",
+      "target": "m4_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m4",
+      "target": "m4_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m4",
+      "target": "m4_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m1",
+      "target": "m2",
+      "relation": "然后看",
+      "relation_type": "sequential",
+      "weight": 0.4
+    },
+    {
+      "source": "m2",
+      "target": "m3",
+      "relation": "然后看",
+      "relation_type": "sequential",
+      "weight": 0.4
+    },
+    {
+      "source": "m3",
+      "target": "m4",
+      "relation": "然后看",
+      "relation_type": "sequential",
+      "weight": 0.4
+    }
+  ],
+  "clusters": []
+}

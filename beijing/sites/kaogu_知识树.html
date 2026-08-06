@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中国考古博物馆 · 知识树 | 北京研学手册</title>
+<style>
+:root{
+  --ink:#2b2620; --paper:#fffdf8; --line:#e4dccb; --accent:#c0392b;
+  --accent2:#2c6e9b; --soft:#f6f0e2; --tag:#fbeede;
+}
+*{box-sizing:border-box;}
+body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+  color:var(--ink);background:var(--paper);line-height:1.75;font-size:16px;}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px 60px;}
+.hero{background:linear-gradient(135deg,var(--accent),#9e2b1f);color:#fff;
+  padding:38px 20px 30px;margin-bottom:26px;}
+.hero .cat{display:inline-block;background:rgba(255,255,255,.18);padding:3px 12px;
+  border-radius:20px;font-size:13px;letter-spacing:1px;margin-bottom:10px;}
+.hero h1{margin:0;font-size:30px;font-weight:800;letter-spacing:1px;}
+.hero .sub{margin-top:8px;font-size:15px;opacity:.92;}
+.hero .q{margin-top:14px;background:rgba(255,255,255,.14);padding:10px 14px;
+  border-left:4px solid #ffd9b3;border-radius:6px;font-size:15px;}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0;}
+.fact{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;}
+.fact h4{margin:0 0 5px;font-size:13px;color:var(--accent);letter-spacing:.5px;}
+.fact p{margin:0;font-size:14px;}
+.section{margin:30px 0;}
+.section>h2{font-size:21px;border-left:5px solid var(--accent);padding-left:12px;margin:0 0 14px;}
+.kmap{text-align:center;background:var(--soft);border:1px solid var(--line);
+  border-radius:12px;padding:14px;margin:14px 0;}
+.kmap svg{max-width:100%;height:auto;}
+.kmap .cap{font-size:13px;color:#7a6f5c;margin-top:8px;}
+ul.tips{list-style:none;padding:0;margin:0;}
+ul.tips li{background:#fff;border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;margin-bottom:10px;position:relative;padding-left:46px;}
+ul.tips li .no{position:absolute;left:12px;top:12px;width:24px;height:24px;
+  background:var(--accent);color:#fff;border-radius:50%;text-align:center;
+  line-height:24px;font-size:13px;font-weight:700;}
+.deep h3{font-size:17px;color:var(--accent2);margin:18px 0 6px;
+  border-bottom:1px dashed var(--line);padding-bottom:4px;}
+.deep p{margin:8px 0;}
+.five-e{display:grid;grid-template-columns:1fr;gap:12px;}
+.e-card{border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+.e-card .head{background:var(--accent2);color:#fff;padding:8px 14px;font-weight:700;font-size:15px;}
+.e-card .body{padding:10px 14px;}
+.e-card .body .task{background:#fff;border:1px dashed var(--accent2);border-radius:8px;
+  padding:8px 12px;margin:6px 0;font-size:14px;}
+.blankspace{min-height:46px;border:1px solid var(--line);border-radius:8px;
+  background:repeating-linear-gradient(180deg,#fff,#fff 27px,#e9e2d2 28px);margin:6px 0;}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.pic{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--soft);}
+.pic .ph{aspect-ratio:4/3;background:repeating-linear-gradient(45deg,#efe7d6,#efe7d6 12px,#e7ddc8 12px,#e7ddc8 24px);
+  display:flex;align-items:center;justify-content:center;color:#9a8d74;font-size:13px;text-align:center;padding:10px;}
+.pic .cap{font-size:13px;padding:8px 10px;color:#5a5142;}
+.parent{background:#f3f8ee;border:1px solid #cfe0bf;border-radius:10px;padding:12px 14px;font-size:14px;}
+.parent b{color:#5b7c3a;}
+footer{text-align:center;margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
+  font-size:13px;color:#8a7d68;}
+.note{font-size:12px;color:#a08;background:#fdf0f7;border:1px solid #f3c9df;border-radius:8px;padding:8px 10px;margin:8px 0;}
+@media print{body{font-size:13px}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .fact,.kmap,.pic,.e-card .head{break-inside:avoid;}}
+@media(max-width:600px){.facts,.pics{grid-template-columns:1fr;}}
+</style></head>
+<body>
+<div class="hero">
+  <div class="cat">博物馆 · 国家级考古专题馆</div>
+  <h1>中国考古博物馆</h1>
+  <div class="sub">中国历史研究院内 · 实物见史</div>
+  <div class="q">🧭 主问题：没有文字的远古，考古学家怎么把故事『挖』出来？</div>
+</div>
+<div class="wrap">
+  <section class="section"><h2>① 速览卡（开放时间·门票·交通）</h2>
+    <div class="facts"><div class="fact"><h4>开放时间</h4><p>周二至周日 9:00–16:30（16:00 停止入馆），周一闭馆；2026 暑期部分时段延至 17:00。</p></div><div class="fact"><h4>门票预约</h4><p>免费，实名预约。微信小程序『中国考古博物馆』提前 3 天放票，分时段入馆；未成年人由已预约成人陪同。</p></div><div class="fact"><h4>最新变化</h4><p>2026 推出『玉文化与中华文明』特展；上线 MR 混合现实《神奇考古队之寻玉篇》，戴设备『亲手』探方发掘。</p></div><div class="fact"><h4>位置交通</h4><p>朝阳区国家体育场北路 1 号院（中国历史研究院内）。地铁 8/15 号线『奥林匹克公园站』步行约 10 分钟。</p></div><div class="fact"><h4>关键数据</h4><p>2023 年正式开放，馆藏多为考古发掘出土文物，强调『实物见史』；邻近鸟巢、奥森，可串联半日研学。</p></div></div>
+    <div class="note">⚠️ 票务/开放信息更新快，出发前 1–3 天请再以各官方小程序/公众号当日公告核对（标注待核实项尤需确认）。</div>
+  </section>
+
+  <section class="section"><h2>② 知识串联图（知识星图）</h2>
+    <div class="kmap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 820" font-family="-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">
+<rect width="1040" height="820" fill="#FFF9F0"/>
+<text x="520" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#2D1810">中国考古博物馆 · 知识串联图</text>
+<line x1="520" y1="430" x2="520.0" y2="225.0" stroke="#9A5A33" stroke-width="2.5" opacity="0.7"/>
+<line x1="520" y1="430" x2="715.0" y2="366.7" stroke="#9A5A33" stroke-width="2.5" opacity="0.7"/>
+<line x1="520" y1="430" x2="640.5" y2="595.8" stroke="#9A5A33" stroke-width="2.5" opacity="0.7"/>
+<line x1="520" y1="430" x2="399.5" y2="595.8" stroke="#9A5A33" stroke-width="2.5" opacity="0.7"/>
+<line x1="520" y1="430" x2="325.0" y2="366.7" stroke="#9A5A33" stroke-width="2.5" opacity="0.7"/>
+<line x1="520.0" y1="225.0" x2="383.2" y2="146.0" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="520.0" y1="225.0" x2="466.0" y2="76.5" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="520.0" y1="225.0" x2="574.0" y2="76.5" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="520.0" y1="225.0" x2="656.8" y2="146.0" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="715.0" y1="366.7" x2="747.8" y2="212.1" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="715.0" y1="366.7" x2="839.5" y2="269.4" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="715.0" y1="366.7" x2="872.9" y2="372.2" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="715.0" y1="366.7" x2="832.4" y2="472.4" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="640.5" y1="595.8" x2="797.6" y2="579.3" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="640.5" y1="595.8" x2="771.5" y2="684.2" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="640.5" y1="595.8" x2="684.0" y2="747.7" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="640.5" y1="595.8" x2="576.2" y2="740.2" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="399.5" y1="595.8" x2="463.8" y2="740.2" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="399.5" y1="595.8" x2="356.0" y2="747.7" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="399.5" y1="595.8" x2="268.5" y2="684.2" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="399.5" y1="595.8" x2="242.4" y2="579.3" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="325.0" y1="366.7" x2="207.6" y2="472.4" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="325.0" y1="366.7" x2="167.1" y2="372.2" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="325.0" y1="366.7" x2="200.5" y2="269.4" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="325.0" y1="366.7" x2="292.2" y2="212.1" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<circle cx="383.2" cy="146.0" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="383.2" y="151.0" text-anchor="middle" font-size="13" fill="#2D1810">二里头绿松石龙</text>
+<circle cx="466.0" cy="76.5" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="466.0" y="81.5" text-anchor="middle" font-size="13" fill="#2D1810">陶寺观象台</text>
+<circle cx="574.0" cy="76.5" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="574.0" y="81.5" text-anchor="middle" font-size="13" fill="#2D1810">良渚玉琮</text>
+<circle cx="656.8" cy="146.0" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="656.8" y="151.0" text-anchor="middle" font-size="13" fill="#2D1810">石峁石城</text>
+<circle cx="747.8" cy="212.1" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="747.8" y="217.1" text-anchor="middle" font-size="13" fill="#2D1810">殷墟甲骨</text>
+<circle cx="839.5" cy="269.4" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="839.5" y="274.4" text-anchor="middle" font-size="13" fill="#2D1810">青铜何尊(宅兹中国)</text>
+<circle cx="872.9" cy="372.2" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="872.9" y="377.2" text-anchor="middle" font-size="13" fill="#2D1810">铜牺尊</text>
+<circle cx="832.4" cy="472.4" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="832.4" y="477.4" text-anchor="middle" font-size="13" fill="#2D1810">殷墟马车</text>
+<circle cx="797.6" cy="579.3" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="797.6" y="584.3" text-anchor="middle" font-size="13" fill="#2D1810">兵马俑</text>
+<circle cx="771.5" cy="684.2" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="771.5" y="689.2" text-anchor="middle" font-size="13" fill="#2D1810">北齐陶俑</text>
+<circle cx="684.0" cy="747.7" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="684.0" y="752.7" text-anchor="middle" font-size="13" fill="#2D1810">唐三彩</text>
+<circle cx="576.2" cy="740.2" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="576.2" y="745.2" text-anchor="middle" font-size="13" fill="#2D1810">丝路文物</text>
+<circle cx="463.8" cy="740.2" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="463.8" y="745.2" text-anchor="middle" font-size="13" fill="#2D1810">汝窑瓷</text>
+<circle cx="356.0" cy="747.7" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="356.0" y="752.7" text-anchor="middle" font-size="13" fill="#2D1810">元青花</text>
+<circle cx="268.5" cy="684.2" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="268.5" y="689.2" text-anchor="middle" font-size="13" fill="#2D1810">明清服饰</text>
+<circle cx="242.4" cy="579.3" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="242.4" y="584.3" text-anchor="middle" font-size="13" fill="#2D1810">科举文物</text>
+<circle cx="207.6" cy="472.4" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="207.6" y="477.4" text-anchor="middle" font-size="13" fill="#2D1810">探方与地层</text>
+<circle cx="167.1" cy="372.2" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="167.1" y="377.2" text-anchor="middle" font-size="13" fill="#2D1810">文物修复</text>
+<circle cx="200.5" cy="269.4" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="200.5" y="274.4" text-anchor="middle" font-size="13" fill="#2D1810">年代测定</text>
+<circle cx="292.2" cy="212.1" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="292.2" y="217.1" text-anchor="middle" font-size="13" fill="#2D1810">MR神奇考古队</text>
+<circle cx="520.0" cy="225.0" r="37" fill="#F2974B" stroke="#9A5A33" stroke-width="2"/>
+<text x="520.0" y="231.0" text-anchor="middle" font-size="15" font-weight="700" fill="#2D1810">文明起源</text>
+<circle cx="715.0" cy="366.7" r="37" fill="#F2974B" stroke="#9A5A33" stroke-width="2"/>
+<text x="715.0" y="372.7" text-anchor="middle" font-size="15" font-weight="700" fill="#2D1810">商周王朝</text>
+<circle cx="640.5" cy="595.8" r="37" fill="#F2974B" stroke="#9A5A33" stroke-width="2"/>
+<text x="640.5" y="601.8" text-anchor="middle" font-size="15" font-weight="700" fill="#2D1810">秦汉隋唐</text>
+<circle cx="399.5" cy="595.8" r="37" fill="#F2974B" stroke="#9A5A33" stroke-width="2"/>
+<text x="399.5" y="601.8" text-anchor="middle" font-size="15" font-weight="700" fill="#2D1810">宋元明清</text>
+<circle cx="325.0" cy="366.7" r="37" fill="#F2974B" stroke="#9A5A33" stroke-width="2"/>
+<text x="325.0" y="372.7" text-anchor="middle" font-size="15" font-weight="700" fill="#2D1810">考古方法</text>
+<circle cx="520" cy="430" r="52" fill="#E8552D" stroke="#9A5A33" stroke-width="3"/>
+<text x="520" y="426.0" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">中国考</text>
+<text x="520" y="445.0" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">古博物馆</text>
+</svg>
+      <div class="cap">根 = 站点主题；彩色块 = 研学方面；小圆 = 具体看点。建议按星图顺序参观。</div>
+    </div>
+  </section>
+
+  <section class="section"><h2>③ 必看清单（按年龄挑重点）</h2>
+    <ul class="tips"><li><span class="no">1</span><b>二里头绿松石龙形器</b>——距今约 3700 年，2000 余片绿松石拼成『中华第一龙』。</li><li><span class="no">2</span><b>青铜何尊</b>——铭文有最早『中国』二字，镇馆级 ip（展陈以同款/重点展示）。</li><li><span class="no">3</span><b>殷墟马车</b>——3000 年前真实车马陪葬坑，车轮车辕完整。</li><li><span class="no">4</span><b>铜牺尊</b>——商代牛形青铜酒器，憨态可掬的『奢侈品』。</li><li><span class="no">5</span><b>北齐跪坐陶俑</b>——穿胡服、奏乐、劳作的小人俑，像一组『北朝小剧场』。</li><li><span class="no">6</span><b>MR 神奇考古队</b>——戴上设备『挖玉辨玉』，科技感拉满的互动。</li></ul>
+  </section>
+
+  <section class="section deep"><h2>④ 深度叙述（展开看）</h2>
+    <h3>考古不是『挖宝』</h3><p>考古学家像侦探：用探方（方格）、地层（土层早晚）、出土器物，把没有文字记载的远古拼成故事。一把陶片、几粒炭化小米，都能告诉我们古人吃什么、住哪儿。</p><h3>『中国』两个字最早写在哪</h3><p>西周何尊的铭文里出现了『宅兹中国』——这是目前已知『中国』二字最早的文字证据。原来『中国』一开始指的是『天下之中的都城』，和我们今天说的国家略有不同。</p><h3>龙从哪里来</h3><p>从二里头绿松石龙，到后来随处可见的龙纹，一条龙串起八千年。图腾不是突然出现的，是慢慢『长』出来的文化符号。</p><h3>青铜不是青色的</h3><p>和故宫一样：青铜是铜锡合金，因锈变绿。考古馆里的青铜爵、编钟，刚出生时都是金光闪闪的。</p><h3>科技帮考古『开口』</h3><p>MR 体验让你『亲手』在探方里清理文物——现实中考古要极慢极小心，一件器物可能清理几个月。</p>
+  </section>
+
+  <section class="section"><h2>⑤ 研学任务（5E · 现场填写）</h2>
+    <div class="five-e"><div class="e-card"><div class="head">Engage 引入疑问</div><div class="body"><div class="task">▸ 你觉得埋在地下三千年的东西，怎么才能知道它是什么年代的？写下你的办法。</div><div class="blankspace"></div></div></div><div class="e-card"><div class="head">Explore 现场探索</div><div class="body"><div class="task">▸ 在二里头展柜前找『龙』；在何尊展板前找『中国』二字；数一数绿松石龙用了多少片石头。</div><div class="blankspace"></div></div></div><div class="e-card"><div class="head">Explain 解释</div><div class="body"><div class="task">▸ 用孩子的话讲：考古学家靠哪三样东西判断年代？（探方/地层/器物）</div><div class="blankspace"></div></div></div><div class="e-card"><div class="head">Elaborate 迁移</div><div class="body"><div class="task">▸ 如果让你设计一个『未来考古』任务，1000 年后的人挖到你家，会怎么猜你的生活？画一画。</div><div class="blankspace"></div></div></div><div class="e-card"><div class="head">Evaluate 评价</div><div class="body"><div class="task">▸ 今天最让你想不到的文物是哪件？为什么？</div><div class="blankspace"></div></div></div></div>
+  </section>
+
+  <section class="section"><h2>⑥ 图片观察（联网图待补，先留框）</h2>
+    <div class="pics"><div class="pic"><div class="ph">建议拍：展柜特写，注意玻璃反光</div><div class="cap">绿松石龙形器</div></div><div class="pic"><div class="ph">建议拍：整体俯拍，看车辕结构</div><div class="cap">殷墟马车坑</div></div></div>
+    <div class="note">🖼️ 本页图片框为占位，将在「联网抓公开图」步骤替换为真实公开授权照片（Wikimedia Commons 等），无法获取的保留说明框。</div>
+  </section>
+
+  <section class="section"><h2>⑦ 家长 / 老师指南</h2>
+    <div class="parent">👨👩👧 考古馆互动（MR）很受孩子欢迎但设备有限需排队；建议先看实物再看体验。馆内安静、光线偏暗，提前提醒孩子『看而不碰』。可与科技馆组成『奥园半日线』。</div>
+  </section>
+
+  <footer>《北京研学手册》· 小学 4–6 年级适用 ｜ <a href="index.html">← 返回知识树索引页</a></footer>
+</div>
+</body></html>

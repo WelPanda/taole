@@ -1,0 +1,467 @@
+{
+  "meta": {
+    "topic": "中国国家博物馆",
+    "scene": "children",
+    "depth": 3,
+    "palette": "warm",
+    "title": "中国国家博物馆 · 知识串联图",
+    "node_count": 31,
+    "edge_count": 29
+  },
+  "nodes": [
+    {
+      "id": "root",
+      "label": "中国国家博物馆",
+      "type": "root",
+      "level": 1,
+      "importance": 1.0,
+      "description": "中国国家博物馆 研学知识串联"
+    },
+    {
+      "id": "m1",
+      "label": "远古·文明曙光",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "远古·文明曙光"
+    },
+    {
+      "id": "m1_c1",
+      "label": "人面鱼纹彩陶盆",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "人面鱼纹彩陶盆"
+    },
+    {
+      "id": "m1_c2",
+      "label": "贾湖骨笛",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "贾湖骨笛"
+    },
+    {
+      "id": "m1_c3",
+      "label": "甲骨文",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "甲骨文"
+    },
+    {
+      "id": "m1_c4",
+      "label": "后母戊鼎",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "后母戊鼎"
+    },
+    {
+      "id": "m2",
+      "label": "青铜礼乐",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "青铜礼乐"
+    },
+    {
+      "id": "m2_c1",
+      "label": "四羊方尊",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "四羊方尊"
+    },
+    {
+      "id": "m2_c2",
+      "label": "利簋",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "利簋"
+    },
+    {
+      "id": "m2_c3",
+      "label": "青铜爵",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "青铜爵"
+    },
+    {
+      "id": "m2_c4",
+      "label": "编钟",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "编钟"
+    },
+    {
+      "id": "m3",
+      "label": "秦汉一统",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "秦汉一统"
+    },
+    {
+      "id": "m3_c1",
+      "label": "秦兵马俑(展)",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "秦兵马俑(展)"
+    },
+    {
+      "id": "m3_c2",
+      "label": "金缕玉衣",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "金缕玉衣"
+    },
+    {
+      "id": "m3_c3",
+      "label": "铜车马",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "铜车马"
+    },
+    {
+      "id": "m3_c4",
+      "label": "错金博山炉",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "错金博山炉"
+    },
+    {
+      "id": "m4",
+      "label": "隋唐宋元",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "隋唐宋元"
+    },
+    {
+      "id": "m4_c1",
+      "label": "唐三彩骆驼",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "唐三彩骆驼"
+    },
+    {
+      "id": "m4_c2",
+      "label": "秘色瓷",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "秘色瓷"
+    },
+    {
+      "id": "m4_c3",
+      "label": "清明上河图(摹)",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "清明上河图(摹)"
+    },
+    {
+      "id": "m4_c4",
+      "label": "针灸铜人",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "针灸铜人"
+    },
+    {
+      "id": "m5",
+      "label": "明清气象",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "明清气象"
+    },
+    {
+      "id": "m5_c1",
+      "label": "孝端皇后凤冠",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "孝端皇后凤冠"
+    },
+    {
+      "id": "m5_c2",
+      "label": "各种釉彩大瓶",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "各种釉彩大瓶"
+    },
+    {
+      "id": "m5_c3",
+      "label": "明清家具",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "明清家具"
+    },
+    {
+      "id": "m5_c4",
+      "label": "乾隆南巡图",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "乾隆南巡图"
+    },
+    {
+      "id": "m6",
+      "label": "复兴之路",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "复兴之路"
+    },
+    {
+      "id": "m6_c1",
+      "label": "鸦片战争史料",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "鸦片战争史料"
+    },
+    {
+      "id": "m6_c2",
+      "label": "《南京条约》",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "《南京条约》"
+    },
+    {
+      "id": "m6_c3",
+      "label": "开国大典油画",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "开国大典油画"
+    },
+    {
+      "id": "m6_c4",
+      "label": "两弹一星",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "两弹一星"
+    }
+  ],
+  "edges": [
+    {
+      "source": "m1",
+      "target": "m1_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m1",
+      "target": "m1_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m1",
+      "target": "m1_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m1",
+      "target": "m1_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m2",
+      "target": "m2_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m2",
+      "target": "m2_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m2",
+      "target": "m2_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m2",
+      "target": "m2_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m3",
+      "target": "m3_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m3",
+      "target": "m3_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m3",
+      "target": "m3_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m3",
+      "target": "m3_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m4",
+      "target": "m4_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m4",
+      "target": "m4_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m4",
+      "target": "m4_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m4",
+      "target": "m4_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m5",
+      "target": "m5_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m5",
+      "target": "m5_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m5",
+      "target": "m5_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m5",
+      "target": "m5_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m6",
+      "target": "m6_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m6",
+      "target": "m6_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m6",
+      "target": "m6_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m6",
+      "target": "m6_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m1",
+      "target": "m2",
+      "relation": "然后看",
+      "relation_type": "sequential",
+      "weight": 0.4
+    },
+    {
+      "source": "m2",
+      "target": "m3",
+      "relation": "然后看",
+      "relation_type": "sequential",
+      "weight": 0.4
+    },
+    {
+      "source": "m3",
+      "target": "m4",
+      "relation": "然后看",
+      "relation_type": "sequential",
+      "weight": 0.4
+    },
+    {
+      "source": "m4",
+      "target": "m5",
+      "relation": "然后看",
+      "relation_type": "sequential",
+      "weight": 0.4
+    },
+    {
+      "source": "m5",
+      "target": "m6",
+      "relation": "然后看",
+      "relation_type": "sequential",
+      "weight": 0.4
+    }
+  ],
+  "clusters": []
+}

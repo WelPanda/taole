@@ -1,0 +1,392 @@
+{
+  "meta": {
+    "topic": "天坛",
+    "scene": "children",
+    "depth": 3,
+    "palette": "red",
+    "title": "天坛 · 知识串联图",
+    "node_count": 26,
+    "edge_count": 24
+  },
+  "nodes": [
+    {
+      "id": "root",
+      "label": "天坛",
+      "type": "root",
+      "level": 1,
+      "importance": 1.0,
+      "description": "天坛 研学知识串联"
+    },
+    {
+      "id": "m1",
+      "label": "祭天礼仪",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "祭天礼仪"
+    },
+    {
+      "id": "m1_c1",
+      "label": "祈年殿",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "祈年殿"
+    },
+    {
+      "id": "m1_c2",
+      "label": "圜丘坛",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "圜丘坛"
+    },
+    {
+      "id": "m1_c3",
+      "label": "皇穹宇",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "皇穹宇"
+    },
+    {
+      "id": "m1_c4",
+      "label": "斋宫",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "斋宫"
+    },
+    {
+      "id": "m2",
+      "label": "建筑智慧",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "建筑智慧"
+    },
+    {
+      "id": "m2_c1",
+      "label": "28根柱(四季12月12时辰)",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "28根柱(四季12月12时辰)"
+    },
+    {
+      "id": "m2_c2",
+      "label": "蓝琉璃天圆",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "蓝琉璃天圆"
+    },
+    {
+      "id": "m2_c3",
+      "label": "丹陛桥360米",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "丹陛桥360米"
+    },
+    {
+      "id": "m2_c4",
+      "label": "无钉榫卯",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "无钉榫卯"
+    },
+    {
+      "id": "m3",
+      "label": "声学奇迹",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "声学奇迹"
+    },
+    {
+      "id": "m3_c1",
+      "label": "回音壁",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "回音壁"
+    },
+    {
+      "id": "m3_c2",
+      "label": "三音石",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "三音石"
+    },
+    {
+      "id": "m3_c3",
+      "label": "对话石",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "对话石"
+    },
+    {
+      "id": "m3_c4",
+      "label": "声波反射",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "声波反射"
+    },
+    {
+      "id": "m4",
+      "label": "数字与哲学",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "数字与哲学"
+    },
+    {
+      "id": "m4_c1",
+      "label": "九的倍数(阳数)",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "九的倍数(阳数)"
+    },
+    {
+      "id": "m4_c2",
+      "label": "天圆地方",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "天圆地方"
+    },
+    {
+      "id": "m4_c3",
+      "label": "七星石",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "七星石"
+    },
+    {
+      "id": "m4_c4",
+      "label": "敬畏天地",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "敬畏天地"
+    },
+    {
+      "id": "m5",
+      "label": "礼乐与古柏",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "礼乐与古柏"
+    },
+    {
+      "id": "m5_c1",
+      "label": "神乐署中和韶乐",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "神乐署中和韶乐"
+    },
+    {
+      "id": "m5_c2",
+      "label": "天坛博物馆",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "天坛博物馆"
+    },
+    {
+      "id": "m5_c3",
+      "label": "古柏3500株",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "古柏3500株"
+    },
+    {
+      "id": "m5_c4",
+      "label": "九龙柏",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "九龙柏"
+    }
+  ],
+  "edges": [
+    {
+      "source": "m1",
+      "target": "m1_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m1",
+      "target": "m1_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m1",
+      "target": "m1_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m1",
+      "target": "m1_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m2",
+      "target": "m2_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m2",
+      "target": "m2_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m2",
+      "target": "m2_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m2",
+      "target": "m2_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m3",
+      "target": "m3_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m3",
+      "target": "m3_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m3",
+      "target": "m3_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m3",
+      "target": "m3_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m4",
+      "target": "m4_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m4",
+      "target": "m4_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m4",
+      "target": "m4_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m4",
+      "target": "m4_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m5",
+      "target": "m5_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m5",
+      "target": "m5_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m5",
+      "target": "m5_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m5",
+      "target": "m5_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m1",
+      "target": "m2",
+      "relation": "然后看",
+      "relation_type": "sequential",
+      "weight": 0.4
+    },
+    {
+      "source": "m2",
+      "target": "m3",
+      "relation": "然后看",
+      "relation_type": "sequential",
+      "weight": 0.4
+    },
+    {
+      "source": "m3",
+      "target": "m4",
+      "relation": "然后看",
+      "relation_type": "sequential",
+      "weight": 0.4
+    },
+    {
+      "source": "m4",
+      "target": "m5",
+      "relation": "然后看",
+      "relation_type": "sequential",
+      "weight": 0.4
+    }
+  ],
+  "clusters": []
+}

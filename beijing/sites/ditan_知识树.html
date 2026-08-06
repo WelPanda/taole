@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地坛 · 知识树 | 北京研学手册</title>
+<style>
+:root{
+  --ink:#2b2620; --paper:#fffdf8; --line:#e4dccb; --accent:#c0392b;
+  --accent2:#2c6e9b; --soft:#f6f0e2; --tag:#fbeede;
+}
+*{box-sizing:border-box;}
+body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+  color:var(--ink);background:var(--paper);line-height:1.75;font-size:16px;}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px 60px;}
+.hero{background:linear-gradient(135deg,var(--accent),#9e2b1f);color:#fff;
+  padding:38px 20px 30px;margin-bottom:26px;}
+.hero .cat{display:inline-block;background:rgba(255,255,255,.18);padding:3px 12px;
+  border-radius:20px;font-size:13px;letter-spacing:1px;margin-bottom:10px;}
+.hero h1{margin:0;font-size:30px;font-weight:800;letter-spacing:1px;}
+.hero .sub{margin-top:8px;font-size:15px;opacity:.92;}
+.hero .q{margin-top:14px;background:rgba(255,255,255,.14);padding:10px 14px;
+  border-left:4px solid #ffd9b3;border-radius:6px;font-size:15px;}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0;}
+.fact{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;}
+.fact h4{margin:0 0 5px;font-size:13px;color:var(--accent);letter-spacing:.5px;}
+.fact p{margin:0;font-size:14px;}
+.section{margin:30px 0;}
+.section>h2{font-size:21px;border-left:5px solid var(--accent);padding-left:12px;margin:0 0 14px;}
+.kmap{text-align:center;background:var(--soft);border:1px solid var(--line);
+  border-radius:12px;padding:14px;margin:14px 0;}
+.kmap svg{max-width:100%;height:auto;}
+.kmap .cap{font-size:13px;color:#7a6f5c;margin-top:8px;}
+ul.tips{list-style:none;padding:0;margin:0;}
+ul.tips li{background:#fff;border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;margin-bottom:10px;position:relative;padding-left:46px;}
+ul.tips li .no{position:absolute;left:12px;top:12px;width:24px;height:24px;
+  background:var(--accent);color:#fff;border-radius:50%;text-align:center;
+  line-height:24px;font-size:13px;font-weight:700;}
+.deep h3{font-size:17px;color:var(--accent2);margin:18px 0 6px;
+  border-bottom:1px dashed var(--line);padding-bottom:4px;}
+.deep p{margin:8px 0;}
+.five-e{display:grid;grid-template-columns:1fr;gap:12px;}
+.e-card{border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+.e-card .head{background:var(--accent2);color:#fff;padding:8px 14px;font-weight:700;font-size:15px;}
+.e-card .body{padding:10px 14px;}
+.e-card .body .task{background:#fff;border:1px dashed var(--accent2);border-radius:8px;
+  padding:8px 12px;margin:6px 0;font-size:14px;}
+.blankspace{min-height:46px;border:1px solid var(--line);border-radius:8px;
+  background:repeating-linear-gradient(180deg,#fff,#fff 27px,#e9e2d2 28px);margin:6px 0;}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.pic{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--soft);}
+.pic .ph{aspect-ratio:4/3;background:repeating-linear-gradient(45deg,#efe7d6,#efe7d6 12px,#e7ddc8 12px,#e7ddc8 24px);
+  display:flex;align-items:center;justify-content:center;color:#9a8d74;font-size:13px;text-align:center;padding:10px;}
+.pic .cap{font-size:13px;padding:8px 10px;color:#5a5142;}
+.parent{background:#f3f8ee;border:1px solid #cfe0bf;border-radius:10px;padding:12px 14px;font-size:14px;}
+.parent b{color:#5b7c3a;}
+footer{text-align:center;margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
+  font-size:13px;color:#8a7d68;}
+.note{font-size:12px;color:#a08;background:#fdf0f7;border:1px solid #f3c9df;border-radius:8px;padding:8px 10px;margin:8px 0;}
+@media print{body{font-size:13px}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .fact,.kmap,.pic,.e-card .head{break-inside:avoid;}}
+@media(max-width:600px){.facts,.pics{grid-template-columns:1fr;}}
+</style></head>
+<body>
+<div class="hero">
+  <div class="cat">皇家祭地 · 公园</div>
+  <h1>地坛</h1>
+  <div class="sub">方泽坛 · 天圆地方</div>
+  <div class="q">🧭 主问题：和天坛做邻居，地坛怎么用『方』和『偶数』讲另一个故事？</div>
+</div>
+<div class="wrap">
+  <section class="section"><h2>① 速览卡（开放时间·门票·交通）</h2>
+    <div class="facts"><div class="fact"><h4>开放时间</h4><p>旺季 6:00–21:30；淡季 6:00–20:30。全年开放。</p></div><div class="fact"><h4>门票预约</h4><p>大门票 2 元；方泽坛+皇祇室联票 5 元。多为现场购票，团体研学提前联系公园管理处。</p></div><div class="fact"><h4>最新变化</h4><p>2026 春节第三十八届地坛庙会；方泽文博大讲堂、园艺驿站科普常态化；花植艺术节等。</p></div><div class="fact"><h4>位置交通</h4><p>东城区安定门外大街。地铁 2/5 号线『雍和宫站』步行即达。</p></div><div class="fact"><h4>关键数据</h4><p>约 37.4 公顷；明嘉靖九年（1530）建，与天坛配对；明清 15 位皇帝在此祭地约 381 年；方泽坛为方形（象地），用偶数（阴数）。</p></div></div>
+    <div class="note">⚠️ 票务/开放信息更新快，出发前 1–3 天请再以各官方小程序/公众号当日公告核对（标注待核实项尤需确认）。</div>
+  </section>
+
+  <section class="section"><h2>② 知识串联图（知识星图）</h2>
+    <div class="kmap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 820" font-family="-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">
+<rect width="1040" height="820" fill="#FFF9F0"/>
+<text x="520" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#2D1810">地坛 · 知识串联图</text>
+<line x1="520" y1="430" x2="520.0" y2="225.0" stroke="#9A5A33" stroke-width="2.5" opacity="0.7"/>
+<line x1="520" y1="430" x2="697.5" y2="532.5" stroke="#9A5A33" stroke-width="2.5" opacity="0.7"/>
+<line x1="520" y1="430" x2="342.5" y2="532.5" stroke="#9A5A33" stroke-width="2.5" opacity="0.7"/>
+<line x1="520.0" y1="225.0" x2="383.2" y2="146.0" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="520.0" y1="225.0" x2="466.0" y2="76.5" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="520.0" y1="225.0" x2="574.0" y2="76.5" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="520.0" y1="225.0" x2="656.8" y2="146.0" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="697.5" y1="532.5" x2="834.4" y2="453.5" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="697.5" y1="532.5" x2="853.1" y2="559.9" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="697.5" y1="532.5" x2="799.1" y2="653.5" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="697.5" y1="532.5" x2="697.5" y2="690.5" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="342.5" y1="532.5" x2="342.5" y2="690.5" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="342.5" y1="532.5" x2="240.9" y2="653.5" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="342.5" y1="532.5" x2="186.9" y2="559.9" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="342.5" y1="532.5" x2="205.6" y2="453.5" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<circle cx="383.2" cy="146.0" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="383.2" y="151.0" text-anchor="middle" font-size="13" fill="#2D1810">方泽坛(方形)</text>
+<circle cx="466.0" cy="76.5" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="466.0" y="81.5" text-anchor="middle" font-size="13" fill="#2D1810">皇祇室</text>
+<circle cx="574.0" cy="76.5" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="574.0" y="81.5" text-anchor="middle" font-size="13" fill="#2D1810">棂星门</text>
+<circle cx="656.8" cy="146.0" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="656.8" y="151.0" text-anchor="middle" font-size="13" fill="#2D1810">拜台</text>
+<circle cx="834.4" cy="453.5" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="834.4" y="458.5" text-anchor="middle" font-size="13" fill="#2D1810">南天北地</text>
+<circle cx="853.1" cy="559.9" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="853.1" y="564.9" text-anchor="middle" font-size="13" fill="#2D1810">方形象地</text>
+<circle cx="799.1" cy="653.5" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="799.1" y="658.5" text-anchor="middle" font-size="13" fill="#2D1810">偶数(阴数)</text>
+<circle cx="697.5" cy="690.5" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="697.5" y="695.5" text-anchor="middle" font-size="13" fill="#2D1810">天地对照</text>
+<circle cx="342.5" cy="690.5" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="342.5" y="695.5" text-anchor="middle" font-size="13" fill="#2D1810">将军柏</text>
+<circle cx="240.9" cy="653.5" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="240.9" y="658.5" text-anchor="middle" font-size="13" fill="#2D1810">春节庙会</text>
+<circle cx="186.9" cy="559.9" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="186.9" y="564.9" text-anchor="middle" font-size="13" fill="#2D1810">中医药文化园</text>
+<circle cx="205.6" cy="453.5" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="205.6" y="458.5" text-anchor="middle" font-size="13" fill="#2D1810">方泽南亩</text>
+<circle cx="520.0" cy="225.0" r="37" fill="#F2974B" stroke="#9A5A33" stroke-width="2"/>
+<text x="520.0" y="231.0" text-anchor="middle" font-size="15" font-weight="700" fill="#2D1810">祭地礼制</text>
+<circle cx="697.5" cy="532.5" r="37" fill="#F2974B" stroke="#9A5A33" stroke-width="2"/>
+<text x="697.5" y="538.5" text-anchor="middle" font-size="15" font-weight="700" fill="#2D1810">天圆地方</text>
+<circle cx="342.5" cy="532.5" r="37" fill="#F2974B" stroke="#9A5A33" stroke-width="2"/>
+<text x="342.5" y="538.5" text-anchor="middle" font-size="15" font-weight="700" fill="#2D1810">古柏与庙会</text>
+<circle cx="520" cy="430" r="52" fill="#E8552D" stroke="#9A5A33" stroke-width="3"/>
+<text x="520" y="436.0" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">地坛</text>
+</svg>
+      <div class="cap">根 = 站点主题；彩色块 = 研学方面；小圆 = 具体看点。建议按星图顺序参观。</div>
+    </div>
+  </section>
+
+  <section class="section"><h2>③ 必看清单（按年龄挑重点）</h2>
+    <ul class="tips"><li><span class="no">1</span><b>方泽坛</b>——方形汉白玉两层坛台，与圜丘『天圆』相对，象『地』。</li><li><span class="no">2</span><b>皇祇室</b>——存放土地神、五岳五镇神牌的殿宇。</li><li><span class="no">3</span><b>棂星门</b>——坛四面各一汉白玉石坊，『天门』象征。</li><li><span class="no">4</span><b>将军柏</b>——园内古柏成林，活的历史见证。</li><li><span class="no">5</span><b>中医药文化园</b>——地坛特色园区，结合本草与节气科普。</li><li><span class="no">6</span><b>春节庙会</b>——京城最著名庙会之一，非遗小吃游艺。</li></ul>
+  </section>
+
+  <section class="section deep"><h2>④ 深度叙述（展开看）</h2>
+    <h3>祭地的坛</h3><p>天坛祭天、地坛祭地，一南一北成对。方泽坛是方的（象征地），台阶、坛面用偶数（阴数）——正好和圜丘的『九』（阳数）相反。</p><h3>天圆地方</h3><p>天坛圆、地坛方；天坛在南、地坛在北。古人用『天圆地方』『天南地北』理解宇宙。把天坛和地坛放一起看，就像翻开了一本『中国宇宙观』的图画书。</p><h3>感恩土地</h3><p>祭地，是感恩土地、祈求丰收。农业社会里，土地就是生存之本。带孩子理解：我们吃的每一粒米，都来自脚下的土地。</p><h3>古柏与庙会</h3><p>地坛古柏成林，『将军柏』见证了数百年；春节庙会则是老北京最热闹的民俗现场——静的祭坛与动的人间，在同一座园里。</p>
+  </section>
+
+  <section class="section"><h2>⑤ 研学任务（5E · 现场填写）</h2>
+    <div class="five-e"><div class="e-card"><div class="head">Engage 引入疑问</div><div class="body"><div class="task">▸ 在地图上指：地坛在天坛的哪边？为什么一个圆一个方？</div><div class="blankspace"></div></div></div><div class="e-card"><div class="head">Explore 现场探索</div><div class="body"><div class="task">▸ 在方泽坛数一数：坛是几边形？台阶数是奇数还是偶数？和圜丘比一比。</div><div class="blankspace"></div></div></div><div class="e-card"><div class="head">Explain 解释</div><div class="body"><div class="task">▸ 用孩子的话讲：为什么地坛是方的、用偶数？『天圆地方』是什么意思？</div><div class="blankspace"></div></div></div><div class="e-card"><div class="head">Elaborate 迁移</div><div class="body"><div class="task">▸ 画一张『天地对照表』：天坛/圆/南/九(阳) vs 地坛/方/北/偶(阴)。</div><div class="blankspace"></div></div></div><div class="e-card"><div class="head">Evaluate 评价</div><div class="body"><div class="task">▸ 今天你读懂了古人的哪个『小秘密』？写下来。</div><div class="blankspace"></div></div></div></div>
+  </section>
+
+  <section class="section"><h2>⑥ 图片观察（联网图待补，先留框）</h2>
+    <div class="pics"><div class="pic"><img src="../images/ditan_1.jpg" alt="方泽坛" style="width:100%;display:block;aspect-ratio:4/3;object-fit:cover;"><div class="cap">方泽坛<br><span style="font-size:11px;color:#9a8d74;">来源：CC-BY-SA-3.0 / Paul Louis</span></div></div><div class="pic"><div class="ph">建议拍：粗壮树干特写</div><div class="cap">古柏将军柏</div></div></div>
+    <div class="note">🖼️ 本页图片框为占位，将在「联网抓公开图」步骤替换为真实公开授权照片（Wikimedia Commons 等），无法获取的保留说明框。</div>
+  </section>
+
+  <section class="section"><h2>⑦ 家长 / 老师指南</h2>
+    <div class="parent">👨👩👧 地坛门票极便宜、园区轻松，适合作为天坛之后的『对照研学』半日。古柏多、树荫好。春节庙会人多拥挤，低龄孩子慎重。可与雍和宫、孔庙国子监组『北中轴文化带』一日线。</div>
+  </section>
+
+  <footer>《北京研学手册》· 小学 4–6 年级适用 ｜ <a href="index.html">← 返回知识树索引页</a></footer>
+</div>
+</body></html>

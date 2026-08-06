@@ -1,0 +1,317 @@
+{
+  "meta": {
+    "topic": "清华大学",
+    "scene": "children",
+    "depth": 3,
+    "palette": "cool",
+    "title": "清华大学 · 知识串联图",
+    "node_count": 21,
+    "edge_count": 19
+  },
+  "nodes": [
+    {
+      "id": "root",
+      "label": "清华大学",
+      "type": "root",
+      "level": 1,
+      "importance": 1.0,
+      "description": "清华大学 研学知识串联"
+    },
+    {
+      "id": "m1",
+      "label": "校史源流",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "校史源流"
+    },
+    {
+      "id": "m1_c1",
+      "label": "1911清华学堂",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "1911清华学堂"
+    },
+    {
+      "id": "m1_c2",
+      "label": "庚款留美",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "庚款留美"
+    },
+    {
+      "id": "m1_c3",
+      "label": "国立清华",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "国立清华"
+    },
+    {
+      "id": "m1_c4",
+      "label": "西南联大",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "西南联大"
+    },
+    {
+      "id": "m2",
+      "label": "标志建筑",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "标志建筑"
+    },
+    {
+      "id": "m2_c1",
+      "label": "二校门",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "二校门"
+    },
+    {
+      "id": "m2_c2",
+      "label": "大礼堂",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "大礼堂"
+    },
+    {
+      "id": "m2_c3",
+      "label": "水木清华",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "水木清华"
+    },
+    {
+      "id": "m2_c4",
+      "label": "清华学堂",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "清华学堂"
+    },
+    {
+      "id": "m3",
+      "label": "精神校训",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "精神校训"
+    },
+    {
+      "id": "m3_c1",
+      "label": "自强不息·厚德载物",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "自强不息·厚德载物"
+    },
+    {
+      "id": "m3_c2",
+      "label": "行胜于言(日晷)",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "行胜于言(日晷)"
+    },
+    {
+      "id": "m3_c3",
+      "label": "为祖国健康工作50年",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "为祖国健康工作50年"
+    },
+    {
+      "id": "m3_c4",
+      "label": "严谨学风",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "严谨学风"
+    },
+    {
+      "id": "m4",
+      "label": "博物馆群",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "博物馆群"
+    },
+    {
+      "id": "m4_c1",
+      "label": "艺术博物馆",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "艺术博物馆"
+    },
+    {
+      "id": "m4_c2",
+      "label": "科学博物馆",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "科学博物馆"
+    },
+    {
+      "id": "m4_c3",
+      "label": "校史馆",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "校史馆"
+    },
+    {
+      "id": "m4_c4",
+      "label": "清华简",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "清华简"
+    }
+  ],
+  "edges": [
+    {
+      "source": "m1",
+      "target": "m1_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m1",
+      "target": "m1_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m1",
+      "target": "m1_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m1",
+      "target": "m1_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m2",
+      "target": "m2_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m2",
+      "target": "m2_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m2",
+      "target": "m2_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m2",
+      "target": "m2_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m3",
+      "target": "m3_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m3",
+      "target": "m3_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m3",
+      "target": "m3_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m3",
+      "target": "m3_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m4",
+      "target": "m4_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m4",
+      "target": "m4_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m4",
+      "target": "m4_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m4",
+      "target": "m4_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m1",
+      "target": "m2",
+      "relation": "然后看",
+      "relation_type": "sequential",
+      "weight": 0.4
+    },
+    {
+      "source": "m2",
+      "target": "m3",
+      "relation": "然后看",
+      "relation_type": "sequential",
+      "weight": 0.4
+    },
+    {
+      "source": "m3",
+      "target": "m4",
+      "relation": "然后看",
+      "relation_type": "sequential",
+      "weight": 0.4
+    }
+  ],
+  "clusters": []
+}

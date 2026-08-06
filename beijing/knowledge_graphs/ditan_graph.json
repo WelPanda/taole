@@ -1,0 +1,242 @@
+{
+  "meta": {
+    "topic": "地坛",
+    "scene": "children",
+    "depth": 3,
+    "palette": "earth",
+    "title": "地坛 · 知识串联图",
+    "node_count": 16,
+    "edge_count": 14
+  },
+  "nodes": [
+    {
+      "id": "root",
+      "label": "地坛",
+      "type": "root",
+      "level": 1,
+      "importance": 1.0,
+      "description": "地坛 研学知识串联"
+    },
+    {
+      "id": "m1",
+      "label": "祭地礼制",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "祭地礼制"
+    },
+    {
+      "id": "m1_c1",
+      "label": "方泽坛(方形)",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "方泽坛(方形)"
+    },
+    {
+      "id": "m1_c2",
+      "label": "皇祇室",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "皇祇室"
+    },
+    {
+      "id": "m1_c3",
+      "label": "棂星门",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "棂星门"
+    },
+    {
+      "id": "m1_c4",
+      "label": "拜台",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "拜台"
+    },
+    {
+      "id": "m2",
+      "label": "天圆地方",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "天圆地方"
+    },
+    {
+      "id": "m2_c1",
+      "label": "南天北地",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "南天北地"
+    },
+    {
+      "id": "m2_c2",
+      "label": "方形象地",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "方形象地"
+    },
+    {
+      "id": "m2_c3",
+      "label": "偶数(阴数)",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "偶数(阴数)"
+    },
+    {
+      "id": "m2_c4",
+      "label": "天地对照",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "天地对照"
+    },
+    {
+      "id": "m3",
+      "label": "古柏与庙会",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "古柏与庙会"
+    },
+    {
+      "id": "m3_c1",
+      "label": "将军柏",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "将军柏"
+    },
+    {
+      "id": "m3_c2",
+      "label": "春节庙会",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "春节庙会"
+    },
+    {
+      "id": "m3_c3",
+      "label": "中医药文化园",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "中医药文化园"
+    },
+    {
+      "id": "m3_c4",
+      "label": "方泽南亩",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "方泽南亩"
+    }
+  ],
+  "edges": [
+    {
+      "source": "m1",
+      "target": "m1_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m1",
+      "target": "m1_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m1",
+      "target": "m1_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m1",
+      "target": "m1_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m2",
+      "target": "m2_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m2",
+      "target": "m2_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m2",
+      "target": "m2_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m2",
+      "target": "m2_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m3",
+      "target": "m3_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m3",
+      "target": "m3_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m3",
+      "target": "m3_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m3",
+      "target": "m3_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m1",
+      "target": "m2",
+      "relation": "然后看",
+      "relation_type": "sequential",
+      "weight": 0.4
+    },
+    {
+      "source": "m2",
+      "target": "m3",
+      "relation": "然后看",
+      "relation_type": "sequential",
+      "weight": 0.4
+    }
+  ],
+  "clusters": []
+}

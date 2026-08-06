@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中国科学技术馆 · 知识树 | 北京研学手册</title>
+<style>
+:root{
+  --ink:#2b2620; --paper:#fffdf8; --line:#e4dccb; --accent:#c0392b;
+  --accent2:#2c6e9b; --soft:#f6f0e2; --tag:#fbeede;
+}
+*{box-sizing:border-box;}
+body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+  color:var(--ink);background:var(--paper);line-height:1.75;font-size:16px;}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px 60px;}
+.hero{background:linear-gradient(135deg,var(--accent),#9e2b1f);color:#fff;
+  padding:38px 20px 30px;margin-bottom:26px;}
+.hero .cat{display:inline-block;background:rgba(255,255,255,.18);padding:3px 12px;
+  border-radius:20px;font-size:13px;letter-spacing:1px;margin-bottom:10px;}
+.hero h1{margin:0;font-size:30px;font-weight:800;letter-spacing:1px;}
+.hero .sub{margin-top:8px;font-size:15px;opacity:.92;}
+.hero .q{margin-top:14px;background:rgba(255,255,255,.14);padding:10px 14px;
+  border-left:4px solid #ffd9b3;border-radius:6px;font-size:15px;}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0;}
+.fact{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;}
+.fact h4{margin:0 0 5px;font-size:13px;color:var(--accent);letter-spacing:.5px;}
+.fact p{margin:0;font-size:14px;}
+.section{margin:30px 0;}
+.section>h2{font-size:21px;border-left:5px solid var(--accent);padding-left:12px;margin:0 0 14px;}
+.kmap{text-align:center;background:var(--soft);border:1px solid var(--line);
+  border-radius:12px;padding:14px;margin:14px 0;}
+.kmap svg{max-width:100%;height:auto;}
+.kmap .cap{font-size:13px;color:#7a6f5c;margin-top:8px;}
+ul.tips{list-style:none;padding:0;margin:0;}
+ul.tips li{background:#fff;border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;margin-bottom:10px;position:relative;padding-left:46px;}
+ul.tips li .no{position:absolute;left:12px;top:12px;width:24px;height:24px;
+  background:var(--accent);color:#fff;border-radius:50%;text-align:center;
+  line-height:24px;font-size:13px;font-weight:700;}
+.deep h3{font-size:17px;color:var(--accent2);margin:18px 0 6px;
+  border-bottom:1px dashed var(--line);padding-bottom:4px;}
+.deep p{margin:8px 0;}
+.five-e{display:grid;grid-template-columns:1fr;gap:12px;}
+.e-card{border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+.e-card .head{background:var(--accent2);color:#fff;padding:8px 14px;font-weight:700;font-size:15px;}
+.e-card .body{padding:10px 14px;}
+.e-card .body .task{background:#fff;border:1px dashed var(--accent2);border-radius:8px;
+  padding:8px 12px;margin:6px 0;font-size:14px;}
+.blankspace{min-height:46px;border:1px solid var(--line);border-radius:8px;
+  background:repeating-linear-gradient(180deg,#fff,#fff 27px,#e9e2d2 28px);margin:6px 0;}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.pic{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--soft);}
+.pic .ph{aspect-ratio:4/3;background:repeating-linear-gradient(45deg,#efe7d6,#efe7d6 12px,#e7ddc8 12px,#e7ddc8 24px);
+  display:flex;align-items:center;justify-content:center;color:#9a8d74;font-size:13px;text-align:center;padding:10px;}
+.pic .cap{font-size:13px;padding:8px 10px;color:#5a5142;}
+.parent{background:#f3f8ee;border:1px solid #cfe0bf;border-radius:10px;padding:12px 14px;font-size:14px;}
+.parent b{color:#5b7c3a;}
+footer{text-align:center;margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
+  font-size:13px;color:#8a7d68;}
+.note{font-size:12px;color:#a08;background:#fdf0f7;border:1px solid #f3c9df;border-radius:8px;padding:8px 10px;margin:8px 0;}
+@media print{body{font-size:13px}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .fact,.kmap,.pic,.e-card .head{break-inside:avoid;}}
+@media(max-width:600px){.facts,.pics{grid-template-columns:1fr;}}
+</style></head>
+<body>
+<div class="hero">
+  <div class="cat">科学馆 · 国家级科普</div>
+  <h1>中国科学技术馆</h1>
+  <div class="sub">鸟巢旁 · 玩着学科学</div>
+  <div class="q">🧭 主问题：科学很高冷吗？来这里，亲手把『力、光、电』玩明白！</div>
+</div>
+<div class="wrap">
+  <section class="section"><h2>① 速览卡（开放时间·门票·交通）</h2>
+    <div class="facts"><div class="fact"><h4>开放时间</h4><p>周二至周日 9:30–17:00（16:30 停止入馆），周一闭馆；寒暑假/黄金周或延长并加夜场。</p></div><div class="fact"><h4>门票预约</h4><p>主展厅实行预约购票，微信小程序『中国数字科技馆』可约可购；儿童科学乐园、特效影院通常另收费。</p></div><div class="fact"><h4>最新变化</h4><p>2026 新展《肠子的小心思》《星辰足迹—月背之约》；原创科普剧《华夏之光·文明的烛火》公演；持续数字化升级。</p></div><div class="fact"><h4>位置交通</h4><p>朝阳区北辰东路 5 号。地铁 8 号线『奥林匹克公园站』B 口，紧邻鸟巢、水立方。</p></div><div class="fact"><h4>关键数据</h4><p>2009 年建成，建筑面积约 10.2 万㎡，主体造型取意『鲁班锁/魔方』；四大主题展厅 + 儿童科学乐园 + 特效影院群。</p></div></div>
+    <div class="note">⚠️ 票务/开放信息更新快，出发前 1–3 天请再以各官方小程序/公众号当日公告核对（标注待核实项尤需确认）。</div>
+  </section>
+
+  <section class="section"><h2>② 知识串联图（知识星图）</h2>
+    <div class="kmap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 820" font-family="-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">
+<rect width="1040" height="820" fill="#FFF9F0"/>
+<text x="520" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#2D1810">中国科学技术馆 · 知识串联图</text>
+<line x1="520" y1="430" x2="520.0" y2="225.0" stroke="#9A5A33" stroke-width="2.5" opacity="0.7"/>
+<line x1="520" y1="430" x2="715.0" y2="366.7" stroke="#9A5A33" stroke-width="2.5" opacity="0.7"/>
+<line x1="520" y1="430" x2="640.5" y2="595.8" stroke="#9A5A33" stroke-width="2.5" opacity="0.7"/>
+<line x1="520" y1="430" x2="399.5" y2="595.8" stroke="#9A5A33" stroke-width="2.5" opacity="0.7"/>
+<line x1="520" y1="430" x2="325.0" y2="366.7" stroke="#9A5A33" stroke-width="2.5" opacity="0.7"/>
+<line x1="520.0" y1="225.0" x2="383.2" y2="146.0" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="520.0" y1="225.0" x2="466.0" y2="76.5" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="520.0" y1="225.0" x2="574.0" y2="76.5" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="520.0" y1="225.0" x2="656.8" y2="146.0" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="715.0" y1="366.7" x2="747.8" y2="212.1" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="715.0" y1="366.7" x2="839.5" y2="269.4" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="715.0" y1="366.7" x2="872.9" y2="372.2" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="715.0" y1="366.7" x2="832.4" y2="472.4" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="640.5" y1="595.8" x2="797.6" y2="579.3" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="640.5" y1="595.8" x2="771.5" y2="684.2" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="640.5" y1="595.8" x2="684.0" y2="747.7" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="640.5" y1="595.8" x2="576.2" y2="740.2" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="399.5" y1="595.8" x2="463.8" y2="740.2" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="399.5" y1="595.8" x2="356.0" y2="747.7" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="399.5" y1="595.8" x2="268.5" y2="684.2" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="399.5" y1="595.8" x2="242.4" y2="579.3" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="325.0" y1="366.7" x2="207.6" y2="472.4" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="325.0" y1="366.7" x2="167.1" y2="372.2" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="325.0" y1="366.7" x2="200.5" y2="269.4" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="325.0" y1="366.7" x2="292.2" y2="212.1" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<circle cx="383.2" cy="146.0" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="383.2" y="151.0" text-anchor="middle" font-size="13" fill="#2D1810">水运仪象台</text>
+<circle cx="466.0" cy="76.5" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="466.0" y="81.5" text-anchor="middle" font-size="13" fill="#2D1810">指南车</text>
+<circle cx="574.0" cy="76.5" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="574.0" y="81.5" text-anchor="middle" font-size="13" fill="#2D1810">地动仪模型</text>
+<circle cx="656.8" cy="146.0" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="656.8" y="151.0" text-anchor="middle" font-size="13" fill="#2D1810">造纸印刷</text>
+<circle cx="747.8" cy="212.1" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="747.8" y="217.1" text-anchor="middle" font-size="13" fill="#2D1810">牛顿定律台</text>
+<circle cx="839.5" cy="269.4" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="839.5" y="274.4" text-anchor="middle" font-size="13" fill="#2D1810">电磁舞台</text>
+<circle cx="872.9" cy="372.2" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="872.9" y="377.2" text-anchor="middle" font-size="13" fill="#2D1810">光学迷宫</text>
+<circle cx="832.4" cy="472.4" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="832.4" y="477.4" text-anchor="middle" font-size="13" fill="#2D1810">高压放电</text>
+<circle cx="797.6" cy="579.3" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="797.6" y="584.3" text-anchor="middle" font-size="13" fill="#2D1810">机器人舞台</text>
+<circle cx="771.5" cy="684.2" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="771.5" y="689.2" text-anchor="middle" font-size="13" fill="#2D1810">智能家居</text>
+<circle cx="684.0" cy="747.7" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="684.0" y="752.7" text-anchor="middle" font-size="13" fill="#2D1810">信息技术</text>
+<circle cx="576.2" cy="740.2" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="576.2" y="745.2" text-anchor="middle" font-size="13" fill="#2D1810">生命奥秘</text>
+<circle cx="463.8" cy="740.2" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="463.8" y="745.2" text-anchor="middle" font-size="13" fill="#2D1810">神舟返回舱</text>
+<circle cx="356.0" cy="747.7" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="356.0" y="752.7" text-anchor="middle" font-size="13" fill="#2D1810">嫦娥月背</text>
+<circle cx="268.5" cy="684.2" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="268.5" y="689.2" text-anchor="middle" font-size="13" fill="#2D1810">能源世界</text>
+<circle cx="242.4" cy="579.3" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="242.4" y="584.3" text-anchor="middle" font-size="13" fill="#2D1810">海洋开发</text>
+<circle cx="207.6" cy="472.4" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="207.6" y="477.4" text-anchor="middle" font-size="13" fill="#2D1810">泡泡乐园</text>
+<circle cx="167.1" cy="372.2" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="167.1" y="377.2" text-anchor="middle" font-size="13" fill="#2D1810">水世界</text>
+<circle cx="200.5" cy="269.4" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="200.5" y="274.4" text-anchor="middle" font-size="13" fill="#2D1810">建构游戏</text>
+<circle cx="292.2" cy="212.1" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="292.2" y="217.1" text-anchor="middle" font-size="13" fill="#2D1810">欢乐农场</text>
+<circle cx="520.0" cy="225.0" r="37" fill="#F2974B" stroke="#9A5A33" stroke-width="2"/>
+<text x="520.0" y="231.0" text-anchor="middle" font-size="15" font-weight="700" fill="#2D1810">华夏之光·古代科技</text>
+<circle cx="715.0" cy="366.7" r="37" fill="#F2974B" stroke="#9A5A33" stroke-width="2"/>
+<text x="715.0" y="372.7" text-anchor="middle" font-size="15" font-weight="700" fill="#2D1810">探索与发现·基础科学</text>
+<circle cx="640.5" cy="595.8" r="37" fill="#F2974B" stroke="#9A5A33" stroke-width="2"/>
+<text x="640.5" y="601.8" text-anchor="middle" font-size="15" font-weight="700" fill="#2D1810">科技与生活</text>
+<circle cx="399.5" cy="595.8" r="37" fill="#F2974B" stroke="#9A5A33" stroke-width="2"/>
+<text x="399.5" y="601.8" text-anchor="middle" font-size="15" font-weight="700" fill="#2D1810">挑战与未来</text>
+<circle cx="325.0" cy="366.7" r="37" fill="#F2974B" stroke="#9A5A33" stroke-width="2"/>
+<text x="325.0" y="372.7" text-anchor="middle" font-size="15" font-weight="700" fill="#2D1810">儿童科学乐园</text>
+<circle cx="520" cy="430" r="52" fill="#E8552D" stroke="#9A5A33" stroke-width="3"/>
+<text x="520" y="426.0" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">中国科</text>
+<text x="520" y="445.0" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">学技术馆</text>
+</svg>
+      <div class="cap">根 = 站点主题；彩色块 = 研学方面；小圆 = 具体看点。建议按星图顺序参观。</div>
+    </div>
+  </section>
+
+  <section class="section"><h2>③ 必看清单（按年龄挑重点）</h2>
+    <ul class="tips"><li><span class="no">1</span><b>水运仪象台（模型）</b>——北宋的『天文钟』，集天文观测、天象演示、报时于一身。</li><li><span class="no">2</span><b>探索与发现·基础科学厅</b>——牛顿定律、电磁、光学互动装置，亲手『玩』懂物理。</li><li><span class="no">3</span><b>高压放电/特斯拉线圈</b>——定时演示『人造闪电』，最震撼的科学秀之一。</li><li><span class="no">4</span><b>神舟返回舱</b>——中国航天的太空信物，触摸星辰的实物。</li><li><span class="no">5</span><b>儿童科学乐园</b>——泡泡、水流、建构游戏，低龄段最爱。</li><li><span class="no">6</span><b>特效影院（球幕/巨幕/4D）</b>——躺看成片的星空与深海。</li></ul>
+  </section>
+
+  <section class="section deep"><h2>④ 深度叙述（展开看）</h2>
+    <h3>中国古代科技有多牛</h3><p>『华夏之光』展厅里，水运仪象台、指南车、地动仪告诉我们：千年前中国人在天文、机械上已是世界领先。科学不是外来的，我们的祖先就是『硬核工程师』。</p><h3>科学就在生活里</h3><p>为什么气球摩擦头发会吸纸？为什么按开关灯就亮？科技馆把『力、光、电、磁』变成能动手的玩具——科学不是公式，是看得见摸得着的现象。</p><h3>像科学家一样思考</h3><p>每场科学秀都演示『提出问题→做实验→看结果→下结论』。鼓励孩子回家也做个小实验：比如用镜子反射阳光、用吸管做笛子。</p><h3>航天强国怎么来的</h3><p>从神舟到嫦娥、从月背采样到空间站，科技馆把中国航天时间线串起来。看返回舱，理解『上太空』背后是多少人的计算与勇气。</p>
+  </section>
+
+  <section class="section"><h2>⑤ 研学任务（5E · 现场填写）</h2>
+    <div class="five-e"><div class="e-card"><div class="head">Engage 引入疑问</div><div class="body"><div class="task">▸ 进馆前写：你最想弄明白的一个『为什么』（比如：为什么天空是蓝的？）。</div><div class="blankspace"></div></div></div><div class="e-card"><div class="head">Explore 现场探索</div><div class="body"><div class="task">▸ 在基础科学厅找一个『按一下就有反应』的装置，记录它演示了什么现象；准时去看一场高压放电。</div><div class="blankspace"></div></div></div><div class="e-card"><div class="head">Explain 解释</div><div class="body"><div class="task">▸ 挑一个装置，用一句话讲清它背后的科学原理。</div><div class="blankspace"></div></div></div><div class="e-card"><div class="head">Elaborate 迁移</div><div class="body"><div class="task">▸ 回家用家里材料复刻一个小实验（如彩虹水杯/硬币浮水），拍给家人看。</div><div class="blankspace"></div></div></div><div class="e-card"><div class="head">Evaluate 评价</div><div class="body"><div class="task">▸ 今天哪个展项让你最想『再玩一次』？它让你懂了什么？</div><div class="blankspace"></div></div></div></div>
+  </section>
+
+  <section class="section"><h2>⑥ 图片观察（联网图待补，先留框）</h2>
+    <div class="pics"><div class="pic"><img src="../images/keji_1.jpg" alt="基础科学互动装置" style="width:100%;display:block;aspect-ratio:4/3;object-fit:cover;"><div class="cap">基础科学互动装置<br><span style="font-size:11px;color:#9a8d74;">来源：CC-BY-SA-4.0 / N509FZ</span></div></div><div class="pic"><div class="ph">建议拍：整体结构，看齿轮层叠</div><div class="cap">水运仪象台模型</div></div></div>
+    <div class="note">🖼️ 本页图片框为占位，将在「联网抓公开图」步骤替换为真实公开授权照片（Wikimedia Commons 等），无法获取的保留说明框。</div>
+  </section>
+
+  <section class="section"><h2>⑦ 家长 / 老师指南</h2>
+    <div class="parent">👨👩👧 科技馆互动多、孩子易兴奋，务必约定『集合时间与地点』（建议每厅门口）。特效电影需提前抢票。低龄段直奔儿童科学乐园。馆内餐饮贵，可自带简餐（指定区食用）。</div>
+  </section>
+
+  <footer>《北京研学手册》· 小学 4–6 年级适用 ｜ <a href="index.html">← 返回知识树索引页</a></footer>
+</div>
+</body></html>

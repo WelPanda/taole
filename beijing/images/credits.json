@@ -1,0 +1,115 @@
+{
+  "guobo": [
+    {
+      "file": "guobo_1.jpg",
+      "source": "Front of National Museum of China",
+      "artist": "Shujianyang",
+      "license": "CC0"
+    }
+  ],
+  "gugong": [
+    {
+      "file": "gugong_1.jpg",
+      "source": "ForbiddenCity-59f.JPG",
+      "artist": "Philipp Hienstorfer",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "junbo": [
+    {
+      "file": "junbo_1.jpg",
+      "source": "Military Museum of the Chinese People's Revolution 20170919",
+      "artist": "Tyg728",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "kaogu": [],
+  "keji": [
+    {
+      "file": "keji_1.jpg",
+      "source": "China Science and Technology Museum (20210403155720)",
+      "artist": "N509FZ",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "tiananmen": [
+    {
+      "file": "tiananmen_1.jpg",
+      "source": "Tiananmen_beijing_Panorama.jpg",
+      "artist": "张瑜 (Zhang Yu)",
+      "license": "CC0"
+    }
+  ],
+  "changcheng": [
+    {
+      "file": "changcheng_1.jpg",
+      "source": "Great_Wall_of_China_July_2006.JPG",
+      "artist": "Nicolas M. Perrault",
+      "license": "CC0"
+    }
+  ],
+  "qinghua": [
+    {
+      "file": "qinghua_1.jpg",
+      "source": "12_Tsinghua.jpg",
+      "artist": "Jon Parry",
+      "license": "CC-BY-2.0"
+    }
+  ],
+  "beida": [
+    {
+      "file": "beida_1.jpg",
+      "source": "PekingUniversityPic6.jpg",
+      "artist": "galaygobi",
+      "license": "CC-BY-2.0"
+    }
+  ],
+  "yiheyuan": [
+    {
+      "file": "yiheyuan_1.jpg",
+      "source": "Summer_Palace, Beijing, China",
+      "artist": "Brian Jeffery Beggerly",
+      "license": "CC-BY-2.0"
+    }
+  ],
+  "yuanmingyuan": [
+    {
+      "file": "yuanmingyuan_1.jpg",
+      "source": "Remains of the Old Summer Palace 02",
+      "artist": "PugJesus",
+      "license": "CC-BY-SA-3.0"
+    }
+  ],
+  "beihai": [
+    {
+      "file": "beihai_1.jpg",
+      "source": "Bai_Ta_(White_Pagoda)_(9869366993).jpg",
+      "artist": "Gary Todd",
+      "license": "CC0"
+    }
+  ],
+  "tiantan": [
+    {
+      "file": "tiantan_1.jpg",
+      "source": "Hall_of_Prayer_for_Good_Harvest.JPG",
+      "artist": "Charlie fong / Fong Chen",
+      "license": "CC0"
+    }
+  ],
+  "ditan": [
+    {
+      "file": "ditan_1.jpg",
+      "source": "Red_lanterns, Spring Festival, Ditan Park Beijing.JPG",
+      "artist": "Paul Louis",
+      "license": "CC-BY-SA-3.0"
+    }
+  ],
+  "yonghegong": [
+    {
+      "file": "yonghegong_1.jpg",
+      "source": "Yonghe_Temple3.jpg",
+      "artist": "Antoine Taveneaux",
+      "license": "CC-BY-SA-3.0"
+    }
+  ]
+}

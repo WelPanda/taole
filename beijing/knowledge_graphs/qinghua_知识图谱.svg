@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 820" font-family="-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">
+<rect width="1040" height="820" fill="#FFF9F0"/>
+<text x="520" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#2D1810">清华大学 · 知识串联图</text>
+<line x1="520" y1="430" x2="520.0" y2="225.0" stroke="#9A5A33" stroke-width="2.5" opacity="0.7"/>
+<line x1="520" y1="430" x2="725.0" y2="430.0" stroke="#9A5A33" stroke-width="2.5" opacity="0.7"/>
+<line x1="520" y1="430" x2="520.0" y2="635.0" stroke="#9A5A33" stroke-width="2.5" opacity="0.7"/>
+<line x1="520" y1="430" x2="315.0" y2="430.0" stroke="#9A5A33" stroke-width="2.5" opacity="0.7"/>
+<line x1="520.0" y1="225.0" x2="383.2" y2="146.0" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="520.0" y1="225.0" x2="466.0" y2="76.5" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="520.0" y1="225.0" x2="574.0" y2="76.5" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="520.0" y1="225.0" x2="656.8" y2="146.0" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="725.0" y1="430.0" x2="804.0" y2="293.2" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="725.0" y1="430.0" x2="873.5" y2="376.0" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="725.0" y1="430.0" x2="873.5" y2="484.0" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="725.0" y1="430.0" x2="804.0" y2="566.8" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="520.0" y1="635.0" x2="656.8" y2="714.0" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="520.0" y1="635.0" x2="574.0" y2="783.5" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="520.0" y1="635.0" x2="466.0" y2="783.5" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="520.0" y1="635.0" x2="383.2" y2="714.0" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="315.0" y1="430.0" x2="236.0" y2="566.8" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="315.0" y1="430.0" x2="166.5" y2="484.0" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="315.0" y1="430.0" x2="166.5" y2="376.0" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="315.0" y1="430.0" x2="236.0" y2="293.2" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<circle cx="383.2" cy="146.0" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="383.2" y="151.0" text-anchor="middle" font-size="13" fill="#2D1810">1911清华学堂</text>
+<circle cx="466.0" cy="76.5" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="466.0" y="81.5" text-anchor="middle" font-size="13" fill="#2D1810">庚款留美</text>
+<circle cx="574.0" cy="76.5" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="574.0" y="81.5" text-anchor="middle" font-size="13" fill="#2D1810">国立清华</text>
+<circle cx="656.8" cy="146.0" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="656.8" y="151.0" text-anchor="middle" font-size="13" fill="#2D1810">西南联大</text>
+<circle cx="804.0" cy="293.2" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="804.0" y="298.2" text-anchor="middle" font-size="13" fill="#2D1810">二校门</text>
+<circle cx="873.5" cy="376.0" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="873.5" y="381.0" text-anchor="middle" font-size="13" fill="#2D1810">大礼堂</text>
+<circle cx="873.5" cy="484.0" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="873.5" y="489.0" text-anchor="middle" font-size="13" fill="#2D1810">水木清华</text>
+<circle cx="804.0" cy="566.8" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="804.0" y="571.8" text-anchor="middle" font-size="13" fill="#2D1810">清华学堂</text>
+<circle cx="656.8" cy="714.0" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="656.8" y="719.0" text-anchor="middle" font-size="13" fill="#2D1810">自强不息·厚德载物</text>
+<circle cx="574.0" cy="783.5" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="574.0" y="788.5" text-anchor="middle" font-size="13" fill="#2D1810">行胜于言(日晷)</text>
+<circle cx="466.0" cy="783.5" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="466.0" y="788.5" text-anchor="middle" font-size="13" fill="#2D1810">为祖国健康工作50年</text>
+<circle cx="383.2" cy="714.0" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="383.2" y="719.0" text-anchor="middle" font-size="13" fill="#2D1810">严谨学风</text>
+<circle cx="236.0" cy="566.8" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="236.0" y="571.8" text-anchor="middle" font-size="13" fill="#2D1810">艺术博物馆</text>
+<circle cx="166.5" cy="484.0" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="166.5" y="489.0" text-anchor="middle" font-size="13" fill="#2D1810">科学博物馆</text>
+<circle cx="166.5" cy="376.0" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="166.5" y="381.0" text-anchor="middle" font-size="13" fill="#2D1810">校史馆</text>
+<circle cx="236.0" cy="293.2" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="236.0" y="298.2" text-anchor="middle" font-size="13" fill="#2D1810">清华简</text>
+<circle cx="520.0" cy="225.0" r="37" fill="#F2974B" stroke="#9A5A33" stroke-width="2"/>
+<text x="520.0" y="231.0" text-anchor="middle" font-size="15" font-weight="700" fill="#2D1810">校史源流</text>
+<circle cx="725.0" cy="430.0" r="37" fill="#F2974B" stroke="#9A5A33" stroke-width="2"/>
+<text x="725.0" y="436.0" text-anchor="middle" font-size="15" font-weight="700" fill="#2D1810">标志建筑</text>
+<circle cx="520.0" cy="635.0" r="37" fill="#F2974B" stroke="#9A5A33" stroke-width="2"/>
+<text x="520.0" y="641.0" text-anchor="middle" font-size="15" font-weight="700" fill="#2D1810">精神校训</text>
+<circle cx="315.0" cy="430.0" r="37" fill="#F2974B" stroke="#9A5A33" stroke-width="2"/>
+<text x="315.0" y="436.0" text-anchor="middle" font-size="15" font-weight="700" fill="#2D1810">博物馆群</text>
+<circle cx="520" cy="430" r="52" fill="#E8552D" stroke="#9A5A33" stroke-width="3"/>
+<text x="520" y="436.0" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">清华大学</text>
+</svg>

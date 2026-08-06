@@ -1,0 +1,452 @@
+{
+  "meta": {
+    "topic": "天安门广场·中轴核心",
+    "scene": "children",
+    "depth": 3,
+    "palette": "red",
+    "title": "天安门广场·中轴核心 · 知识串联图",
+    "node_count": 30,
+    "edge_count": 28
+  },
+  "nodes": [
+    {
+      "id": "root",
+      "label": "天安门广场·中轴核心",
+      "type": "root",
+      "level": 1,
+      "importance": 1.0,
+      "description": "天安门广场·中轴核心 研学知识串联"
+    },
+    {
+      "id": "m1",
+      "label": "广场与仪式",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "广场与仪式"
+    },
+    {
+      "id": "m1_c1",
+      "label": "人民英雄纪念碑",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "人民英雄纪念碑"
+    },
+    {
+      "id": "m1_c2",
+      "label": "每日升降旗",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "每日升降旗"
+    },
+    {
+      "id": "m1_c3",
+      "label": "国家博物馆(北)",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "国家博物馆(北)"
+    },
+    {
+      "id": "m1_c4",
+      "label": "正阳门(南)",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "正阳门(南)"
+    },
+    {
+      "id": "m2",
+      "label": "天安门城楼",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "天安门城楼"
+    },
+    {
+      "id": "m2_c1",
+      "label": "城楼本体",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "城楼本体"
+    },
+    {
+      "id": "m2_c2",
+      "label": "毛主席画像",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "毛主席画像"
+    },
+    {
+      "id": "m2_c3",
+      "label": "华表",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "华表"
+    },
+    {
+      "id": "m2_c4",
+      "label": "金水桥",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "金水桥"
+    },
+    {
+      "id": "m3",
+      "label": "人民大会堂",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "人民大会堂"
+    },
+    {
+      "id": "m3_c1",
+      "label": "万人大礼堂",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "万人大礼堂"
+    },
+    {
+      "id": "m3_c2",
+      "label": "《江山如此多娇》",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "《江山如此多娇》"
+    },
+    {
+      "id": "m3_c3",
+      "label": "宴会厅",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "宴会厅"
+    },
+    {
+      "id": "m3_c4",
+      "label": "各省厅",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "各省厅"
+    },
+    {
+      "id": "m4",
+      "label": "左祖·太庙",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "左祖·太庙"
+    },
+    {
+      "id": "m4_c1",
+      "label": "享殿金丝楠木",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "享殿金丝楠木"
+    },
+    {
+      "id": "m4_c2",
+      "label": "中华和钟",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "中华和钟"
+    },
+    {
+      "id": "m4_c3",
+      "label": "古柏园",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "古柏园"
+    },
+    {
+      "id": "m4_c4",
+      "label": "左祖右社",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "左祖右社"
+    },
+    {
+      "id": "m5",
+      "label": "前门·大栅栏老字号",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "前门·大栅栏老字号"
+    },
+    {
+      "id": "m5_c1",
+      "label": "同仁堂(1669)",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "同仁堂(1669)"
+    },
+    {
+      "id": "m5_c2",
+      "label": "广誉远",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "广誉远"
+    },
+    {
+      "id": "m5_c3",
+      "label": "内联升布鞋",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "内联升布鞋"
+    },
+    {
+      "id": "m5_c4",
+      "label": "六必居酱菜",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "六必居酱菜"
+    },
+    {
+      "id": "m6",
+      "label": "专题博物馆",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "专题博物馆"
+    },
+    {
+      "id": "m6_c1",
+      "label": "中国钱币博物馆",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "中国钱币博物馆"
+    },
+    {
+      "id": "m6_c2",
+      "label": "中国铁道博物馆(正阳门)",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "中国铁道博物馆(正阳门)"
+    },
+    {
+      "id": "m6_c3",
+      "label": "观音寺片区",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "观音寺片区"
+    }
+  ],
+  "edges": [
+    {
+      "source": "m1",
+      "target": "m1_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m1",
+      "target": "m1_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m1",
+      "target": "m1_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m1",
+      "target": "m1_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m2",
+      "target": "m2_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m2",
+      "target": "m2_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m2",
+      "target": "m2_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m2",
+      "target": "m2_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m3",
+      "target": "m3_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m3",
+      "target": "m3_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m3",
+      "target": "m3_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m3",
+      "target": "m3_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m4",
+      "target": "m4_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m4",
+      "target": "m4_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m4",
+      "target": "m4_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m4",
+      "target": "m4_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m5",
+      "target": "m5_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m5",
+      "target": "m5_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m5",
+      "target": "m5_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m5",
+      "target": "m5_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m6",
+      "target": "m6_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m6",
+      "target": "m6_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m6",
+      "target": "m6_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m1",
+      "target": "m2",
+      "relation": "然后看",
+      "relation_type": "sequential",
+      "weight": 0.4
+    },
+    {
+      "source": "m2",
+      "target": "m3",
+      "relation": "然后看",
+      "relation_type": "sequential",
+      "weight": 0.4
+    },
+    {
+      "source": "m3",
+      "target": "m4",
+      "relation": "然后看",
+      "relation_type": "sequential",
+      "weight": 0.4
+    },
+    {
+      "source": "m4",
+      "target": "m5",
+      "relation": "然后看",
+      "relation_type": "sequential",
+      "weight": 0.4
+    },
+    {
+      "source": "m5",
+      "target": "m6",
+      "relation": "然后看",
+      "relation_type": "sequential",
+      "weight": 0.4
+    }
+  ],
+  "clusters": []
+}

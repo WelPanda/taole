@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>清华大学 · 知识树 | 北京研学手册</title>
+<style>
+:root{
+  --ink:#2b2620; --paper:#fffdf8; --line:#e4dccb; --accent:#c0392b;
+  --accent2:#2c6e9b; --soft:#f6f0e2; --tag:#fbeede;
+}
+*{box-sizing:border-box;}
+body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+  color:var(--ink);background:var(--paper);line-height:1.75;font-size:16px;}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px 60px;}
+.hero{background:linear-gradient(135deg,var(--accent),#9e2b1f);color:#fff;
+  padding:38px 20px 30px;margin-bottom:26px;}
+.hero .cat{display:inline-block;background:rgba(255,255,255,.18);padding:3px 12px;
+  border-radius:20px;font-size:13px;letter-spacing:1px;margin-bottom:10px;}
+.hero h1{margin:0;font-size:30px;font-weight:800;letter-spacing:1px;}
+.hero .sub{margin-top:8px;font-size:15px;opacity:.92;}
+.hero .q{margin-top:14px;background:rgba(255,255,255,.14);padding:10px 14px;
+  border-left:4px solid #ffd9b3;border-radius:6px;font-size:15px;}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0;}
+.fact{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;}
+.fact h4{margin:0 0 5px;font-size:13px;color:var(--accent);letter-spacing:.5px;}
+.fact p{margin:0;font-size:14px;}
+.section{margin:30px 0;}
+.section>h2{font-size:21px;border-left:5px solid var(--accent);padding-left:12px;margin:0 0 14px;}
+.kmap{text-align:center;background:var(--soft);border:1px solid var(--line);
+  border-radius:12px;padding:14px;margin:14px 0;}
+.kmap svg{max-width:100%;height:auto;}
+.kmap .cap{font-size:13px;color:#7a6f5c;margin-top:8px;}
+ul.tips{list-style:none;padding:0;margin:0;}
+ul.tips li{background:#fff;border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;margin-bottom:10px;position:relative;padding-left:46px;}
+ul.tips li .no{position:absolute;left:12px;top:12px;width:24px;height:24px;
+  background:var(--accent);color:#fff;border-radius:50%;text-align:center;
+  line-height:24px;font-size:13px;font-weight:700;}
+.deep h3{font-size:17px;color:var(--accent2);margin:18px 0 6px;
+  border-bottom:1px dashed var(--line);padding-bottom:4px;}
+.deep p{margin:8px 0;}
+.five-e{display:grid;grid-template-columns:1fr;gap:12px;}
+.e-card{border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+.e-card .head{background:var(--accent2);color:#fff;padding:8px 14px;font-weight:700;font-size:15px;}
+.e-card .body{padding:10px 14px;}
+.e-card .body .task{background:#fff;border:1px dashed var(--accent2);border-radius:8px;
+  padding:8px 12px;margin:6px 0;font-size:14px;}
+.blankspace{min-height:46px;border:1px solid var(--line);border-radius:8px;
+  background:repeating-linear-gradient(180deg,#fff,#fff 27px,#e9e2d2 28px);margin:6px 0;}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.pic{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--soft);}
+.pic .ph{aspect-ratio:4/3;background:repeating-linear-gradient(45deg,#efe7d6,#efe7d6 12px,#e7ddc8 12px,#e7ddc8 24px);
+  display:flex;align-items:center;justify-content:center;color:#9a8d74;font-size:13px;text-align:center;padding:10px;}
+.pic .cap{font-size:13px;padding:8px 10px;color:#5a5142;}
+.parent{background:#f3f8ee;border:1px solid #cfe0bf;border-radius:10px;padding:12px 14px;font-size:14px;}
+.parent b{color:#5b7c3a;}
+footer{text-align:center;margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
+  font-size:13px;color:#8a7d68;}
+.note{font-size:12px;color:#a08;background:#fdf0f7;border:1px solid #f3c9df;border-radius:8px;padding:8px 10px;margin:8px 0;}
+@media print{body{font-size:13px}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .fact,.kmap,.pic,.e-card .head{break-inside:avoid;}}
+@media(max-width:600px){.facts,.pics{grid-template-columns:1fr;}}
+</style></head>
+<body>
+<div class="hero">
+  <div class="cat">顶尖学府 · 研学</div>
+  <h1>清华大学</h1>
+  <div class="sub">水木清华 · 行胜于言</div>
+  <div class="q">🧭 主问题：一所 1911 年的学校，怎么和国家命运连在了一起？</div>
+</div>
+<div class="wrap">
+  <section class="section"><h2>① 速览卡（开放时间·门票·交通）</h2>
+    <div class="facts"><div class="fact"><h4>开放时间</h4><p>校园参观（2026 暑假）7.4–8.11，周一休整；时段 8:00–11:00、13:00–16:00。艺术博物馆周二至周日 9:00–17:00。</p></div><div class="fact"><h4>门票预约</h4><p>校园免费但须预约，『清华大学』公众号『参观清华』抽签+即时双模式，每 180 天个人仅 1 次；个人西门入。博物馆需另购票。</p></div><div class="fact"><h4>最新变化</h4><p>2026 暑假开放周期明确；校史馆开放团体预约；科学博物馆暑期或闭馆（待核实）。</p></div><div class="fact"><h4>位置交通</h4><p>海淀区双清路 30 号。地铁 13 号线『五道口』或『清华东路西口』站。</p></div><div class="fact"><h4>关键数据</h4><p>1911 年建（清华学堂，初为庚款留美预备学校）；校园约 442 公顷；大礼堂高约 44 米；日晷刻『行胜于言』。</p></div></div>
+    <div class="note">⚠️ 票务/开放信息更新快，出发前 1–3 天请再以各官方小程序/公众号当日公告核对（标注待核实项尤需确认）。</div>
+  </section>
+
+  <section class="section"><h2>② 知识串联图（知识星图）</h2>
+    <div class="kmap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 820" font-family="-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">
+<rect width="1040" height="820" fill="#FFF9F0"/>
+<text x="520" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#2D1810">清华大学 · 知识串联图</text>
+<line x1="520" y1="430" x2="520.0" y2="225.0" stroke="#9A5A33" stroke-width="2.5" opacity="0.7"/>
+<line x1="520" y1="430" x2="725.0" y2="430.0" stroke="#9A5A33" stroke-width="2.5" opacity="0.7"/>
+<line x1="520" y1="430" x2="520.0" y2="635.0" stroke="#9A5A33" stroke-width="2.5" opacity="0.7"/>
+<line x1="520" y1="430" x2="315.0" y2="430.0" stroke="#9A5A33" stroke-width="2.5" opacity="0.7"/>
+<line x1="520.0" y1="225.0" x2="383.2" y2="146.0" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="520.0" y1="225.0" x2="466.0" y2="76.5" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="520.0" y1="225.0" x2="574.0" y2="76.5" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="520.0" y1="225.0" x2="656.8" y2="146.0" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="725.0" y1="430.0" x2="804.0" y2="293.2" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="725.0" y1="430.0" x2="873.5" y2="376.0" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="725.0" y1="430.0" x2="873.5" y2="484.0" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="725.0" y1="430.0" x2="804.0" y2="566.8" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="520.0" y1="635.0" x2="656.8" y2="714.0" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="520.0" y1="635.0" x2="574.0" y2="783.5" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="520.0" y1="635.0" x2="466.0" y2="783.5" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="520.0" y1="635.0" x2="383.2" y2="714.0" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="315.0" y1="430.0" x2="236.0" y2="566.8" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="315.0" y1="430.0" x2="166.5" y2="484.0" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="315.0" y1="430.0" x2="166.5" y2="376.0" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="315.0" y1="430.0" x2="236.0" y2="293.2" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<circle cx="383.2" cy="146.0" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="383.2" y="151.0" text-anchor="middle" font-size="13" fill="#2D1810">1911清华学堂</text>
+<circle cx="466.0" cy="76.5" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="466.0" y="81.5" text-anchor="middle" font-size="13" fill="#2D1810">庚款留美</text>
+<circle cx="574.0" cy="76.5" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="574.0" y="81.5" text-anchor="middle" font-size="13" fill="#2D1810">国立清华</text>
+<circle cx="656.8" cy="146.0" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="656.8" y="151.0" text-anchor="middle" font-size="13" fill="#2D1810">西南联大</text>
+<circle cx="804.0" cy="293.2" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="804.0" y="298.2" text-anchor="middle" font-size="13" fill="#2D1810">二校门</text>
+<circle cx="873.5" cy="376.0" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="873.5" y="381.0" text-anchor="middle" font-size="13" fill="#2D1810">大礼堂</text>
+<circle cx="873.5" cy="484.0" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="873.5" y="489.0" text-anchor="middle" font-size="13" fill="#2D1810">水木清华</text>
+<circle cx="804.0" cy="566.8" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="804.0" y="571.8" text-anchor="middle" font-size="13" fill="#2D1810">清华学堂</text>
+<circle cx="656.8" cy="714.0" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="656.8" y="719.0" text-anchor="middle" font-size="13" fill="#2D1810">自强不息·厚德载物</text>
+<circle cx="574.0" cy="783.5" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="574.0" y="788.5" text-anchor="middle" font-size="13" fill="#2D1810">行胜于言(日晷)</text>
+<circle cx="466.0" cy="783.5" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="466.0" y="788.5" text-anchor="middle" font-size="13" fill="#2D1810">为祖国健康工作50年</text>
+<circle cx="383.2" cy="714.0" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="383.2" y="719.0" text-anchor="middle" font-size="13" fill="#2D1810">严谨学风</text>
+<circle cx="236.0" cy="566.8" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="236.0" y="571.8" text-anchor="middle" font-size="13" fill="#2D1810">艺术博物馆</text>
+<circle cx="166.5" cy="484.0" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="166.5" y="489.0" text-anchor="middle" font-size="13" fill="#2D1810">科学博物馆</text>
+<circle cx="166.5" cy="376.0" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="166.5" y="381.0" text-anchor="middle" font-size="13" fill="#2D1810">校史馆</text>
+<circle cx="236.0" cy="293.2" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="236.0" y="298.2" text-anchor="middle" font-size="13" fill="#2D1810">清华简</text>
+<circle cx="520.0" cy="225.0" r="37" fill="#F2974B" stroke="#9A5A33" stroke-width="2"/>
+<text x="520.0" y="231.0" text-anchor="middle" font-size="15" font-weight="700" fill="#2D1810">校史源流</text>
+<circle cx="725.0" cy="430.0" r="37" fill="#F2974B" stroke="#9A5A33" stroke-width="2"/>
+<text x="725.0" y="436.0" text-anchor="middle" font-size="15" font-weight="700" fill="#2D1810">标志建筑</text>
+<circle cx="520.0" cy="635.0" r="37" fill="#F2974B" stroke="#9A5A33" stroke-width="2"/>
+<text x="520.0" y="641.0" text-anchor="middle" font-size="15" font-weight="700" fill="#2D1810">精神校训</text>
+<circle cx="315.0" cy="430.0" r="37" fill="#F2974B" stroke="#9A5A33" stroke-width="2"/>
+<text x="315.0" y="436.0" text-anchor="middle" font-size="15" font-weight="700" fill="#2D1810">博物馆群</text>
+<circle cx="520" cy="430" r="52" fill="#E8552D" stroke="#9A5A33" stroke-width="3"/>
+<text x="520" y="436.0" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">清华大学</text>
+</svg>
+      <div class="cap">根 = 站点主题；彩色块 = 研学方面；小圆 = 具体看点。建议按星图顺序参观。</div>
+    </div>
+  </section>
+
+  <section class="section"><h2>③ 必看清单（按年龄挑重点）</h2>
+    <ul class="tips"><li><span class="no">1</span><b>二校门</b>——1911 年建，那桐题『清华园』，最标志性的『门』。</li><li><span class="no">2</span><b>大礼堂</b>——1917–1920 建，罗马式穹顶，老清华『四大建筑』之一。</li><li><span class="no">3</span><b>水木清华</b>——工字厅后荷塘园林，朱自清《荷塘月色》灵感地。</li><li><span class="no">4</span><b>日晷</b>——1920 级赠，刻『行胜于言』，校风象征。</li><li><span class="no">5</span><b>清华学堂</b>——1911 年红砖洋楼，庚款留美预备学校旧址。</li><li><span class="no">6</span><b>艺术博物馆</b>——织绣、书画、青铜，含『清华简』相关展陈线索。</li></ul>
+  </section>
+
+  <section class="section deep"><h2>④ 深度叙述（展开看）</h2>
+    <h3>『清华』二字从哪来</h3><p>校名源自『水木清华』（工字厅旁荷塘）。学校 1911 年建，最初是用『庚子赔款』退款办的留美预备学校——一所学校的起点，竟连着一段国耻与自强。</p><h3>建筑里的西洋风</h3><p>早期清华爱用罗马穹顶、红砖洋楼（大礼堂、清华学堂），因为那时中国向西方学科学、学制度。建筑是『睁眼看世界』的痕迹。</p><h3>校训与日晷</h3><p>『自强不息，厚德载物』来自《周易》；日晷上刻『行胜于言』——清华人相信：少说多做，行动比口号重要。</p><h3>为祖国健康工作 50 年</h3><p>这句口号背后，是『读书人也要强壮』的理念。带孩子看看操场与体育馆，理解『体魄与学问同样重要』。</p>
+  </section>
+
+  <section class="section"><h2>⑤ 研学任务（5E · 现场填写）</h2>
+    <div class="five-e"><div class="e-card"><div class="head">Engage 引入疑问</div><div class="body"><div class="task">▸ 查一查：『庚款』是什么？为什么用它办了所学校？</div><div class="blankspace"></div></div></div><div class="e-card"><div class="head">Explore 现场探索</div><div class="body"><div class="task">▸ 在二校门前合影；找日晷，读一读上面的字；去水木清华看荷塘。</div><div class="blankspace"></div></div></div><div class="e-card"><div class="head">Explain 解释</div><div class="body"><div class="task">▸ 用孩子的话讲：『行胜于言』是什么意思？你打算怎么做到？</div><div class="blankspace"></div></div></div><div class="e-card"><div class="head">Elaborate 迁移</div><div class="body"><div class="task">▸ 采访一位同行的哥哥姐姐：『你为什么想考好大学？』记下来。</div><div class="blankspace"></div></div></div><div class="e-card"><div class="head">Evaluate 评价</div><div class="body"><div class="task">▸ 今天哪句话/哪个地方让你最想『努力读书』？写 3 句。</div><div class="blankspace"></div></div></div></div>
+  </section>
+
+  <section class="section"><h2>⑥ 图片观察（联网图待补，先留框）</h2>
+    <div class="pics"><div class="pic"><img src="../images/qinghua_1.jpg" alt="二校门" style="width:100%;display:block;aspect-ratio:4/3;object-fit:cover;"><div class="cap">二校门<br><span style="font-size:11px;color:#9a8d74;">来源：CC-BY-2.0 / Jon Parry</span></div></div><div class="pic"><div class="ph">建议拍：夏季荷塘全景</div><div class="cap">水木清华荷塘</div></div></div>
+    <div class="note">🖼️ 本页图片框为占位，将在「联网抓公开图」步骤替换为真实公开授权照片（Wikimedia Commons 等），无法获取的保留说明框。</div>
+  </section>
+
+  <section class="section"><h2>⑦ 家长 / 老师指南</h2>
+    <div class="parent">👨👩👧 清华校园极难约（每 180 天仅 1 次），务必提前 7–8 天抢号；校园预约≠博物馆门票，艺博需另购。校内大、步行多，带水与舒服鞋。低龄孩子以『建筑打卡 + 荷塘』为主，不必赶博物馆。</div>
+  </section>
+
+  <footer>《北京研学手册》· 小学 4–6 年级适用 ｜ <a href="index.html">← 返回知识树索引页</a></footer>
+</div>
+</body></html>

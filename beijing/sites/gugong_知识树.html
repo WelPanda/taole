@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>故宫博物院 · 知识树 | 北京研学手册</title>
+<style>
+:root{
+  --ink:#2b2620; --paper:#fffdf8; --line:#e4dccb; --accent:#c0392b;
+  --accent2:#2c6e9b; --soft:#f6f0e2; --tag:#fbeede;
+}
+*{box-sizing:border-box;}
+body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+  color:var(--ink);background:var(--paper);line-height:1.75;font-size:16px;}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px 60px;}
+.hero{background:linear-gradient(135deg,var(--accent),#9e2b1f);color:#fff;
+  padding:38px 20px 30px;margin-bottom:26px;}
+.hero .cat{display:inline-block;background:rgba(255,255,255,.18);padding:3px 12px;
+  border-radius:20px;font-size:13px;letter-spacing:1px;margin-bottom:10px;}
+.hero h1{margin:0;font-size:30px;font-weight:800;letter-spacing:1px;}
+.hero .sub{margin-top:8px;font-size:15px;opacity:.92;}
+.hero .q{margin-top:14px;background:rgba(255,255,255,.14);padding:10px 14px;
+  border-left:4px solid #ffd9b3;border-radius:6px;font-size:15px;}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0;}
+.fact{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;}
+.fact h4{margin:0 0 5px;font-size:13px;color:var(--accent);letter-spacing:.5px;}
+.fact p{margin:0;font-size:14px;}
+.section{margin:30px 0;}
+.section>h2{font-size:21px;border-left:5px solid var(--accent);padding-left:12px;margin:0 0 14px;}
+.kmap{text-align:center;background:var(--soft);border:1px solid var(--line);
+  border-radius:12px;padding:14px;margin:14px 0;}
+.kmap svg{max-width:100%;height:auto;}
+.kmap .cap{font-size:13px;color:#7a6f5c;margin-top:8px;}
+ul.tips{list-style:none;padding:0;margin:0;}
+ul.tips li{background:#fff;border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;margin-bottom:10px;position:relative;padding-left:46px;}
+ul.tips li .no{position:absolute;left:12px;top:12px;width:24px;height:24px;
+  background:var(--accent);color:#fff;border-radius:50%;text-align:center;
+  line-height:24px;font-size:13px;font-weight:700;}
+.deep h3{font-size:17px;color:var(--accent2);margin:18px 0 6px;
+  border-bottom:1px dashed var(--line);padding-bottom:4px;}
+.deep p{margin:8px 0;}
+.five-e{display:grid;grid-template-columns:1fr;gap:12px;}
+.e-card{border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+.e-card .head{background:var(--accent2);color:#fff;padding:8px 14px;font-weight:700;font-size:15px;}
+.e-card .body{padding:10px 14px;}
+.e-card .body .task{background:#fff;border:1px dashed var(--accent2);border-radius:8px;
+  padding:8px 12px;margin:6px 0;font-size:14px;}
+.blankspace{min-height:46px;border:1px solid var(--line);border-radius:8px;
+  background:repeating-linear-gradient(180deg,#fff,#fff 27px,#e9e2d2 28px);margin:6px 0;}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.pic{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--soft);}
+.pic .ph{aspect-ratio:4/3;background:repeating-linear-gradient(45deg,#efe7d6,#efe7d6 12px,#e7ddc8 12px,#e7ddc8 24px);
+  display:flex;align-items:center;justify-content:center;color:#9a8d74;font-size:13px;text-align:center;padding:10px;}
+.pic .cap{font-size:13px;padding:8px 10px;color:#5a5142;}
+.parent{background:#f3f8ee;border:1px solid #cfe0bf;border-radius:10px;padding:12px 14px;font-size:14px;}
+.parent b{color:#5b7c3a;}
+footer{text-align:center;margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
+  font-size:13px;color:#8a7d68;}
+.note{font-size:12px;color:#a08;background:#fdf0f7;border:1px solid #f3c9df;border-radius:8px;padding:8px 10px;margin:8px 0;}
+@media print{body{font-size:13px}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .fact,.kmap,.pic,.e-card .head{break-inside:avoid;}}
+@media(max-width:600px){.facts,.pics{grid-template-columns:1fr;}}
+</style></head>
+<body>
+<div class="hero">
+  <div class="cat">世界文化遗产 · 明清皇宫</div>
+  <h1>故宫博物院</h1>
+  <div class="sub">紫禁城 · 24 位皇帝的家</div>
+  <div class="q">🧭 主问题：一座住过 24 位皇帝的房子，藏着多少建筑与生活的秘密？</div>
+</div>
+<div class="wrap">
+  <section class="section"><h2>① 速览卡（开放时间·门票·交通）</h2>
+    <div class="facts"><div class="fact"><h4>开放时间</h4><p>旺季（4–10月）8:30–17:00（16:00 停止入馆）；淡季 8:30–16:30（15:30 停）。周一闭馆（法定节假日除外）。</p></div><div class="fact"><h4>门票预约</h4><p>旺季 60 元 / 淡季 40 元，均需实名预约。官方小程序『故宫博物院』提前 7 天晚 8 点放票，旺季极难抢，务必定闹钟。</p></div><div class="fact"><h4>最新变化</h4><p>『钟表馆』『珍宝馆』需另购联票；『数字故宫』体验馆、文物医院（修复过程展示）持续开放；午门、文华殿常设书画大展。</p></div><div class="fact"><h4>位置交通</h4><p>东城区景山前街 4 号。地铁 1 号线『天安门东站』，经天安门、端门步行至午门（唯一入口）。</p></div><div class="fact"><h4>关键数据</h4><p>占地约 72 万㎡，房屋 8700 余间，1406 年始建、1420 年建成，世界现存规模最大、保存最完整的木质宫殿群。</p></div></div>
+    <div class="note">⚠️ 票务/开放信息更新快，出发前 1–3 天请再以各官方小程序/公众号当日公告核对（标注待核实项尤需确认）。</div>
+  </section>
+
+  <section class="section"><h2>② 知识串联图（知识星图）</h2>
+    <div class="kmap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 820" font-family="-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">
+<rect width="1040" height="820" fill="#FFF9F0"/>
+<text x="520" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#2D1810">故宫博物院 · 知识串联图</text>
+<line x1="520" y1="430" x2="520.0" y2="225.0" stroke="#9A5A33" stroke-width="2.5" opacity="0.7"/>
+<line x1="520" y1="430" x2="715.0" y2="366.7" stroke="#9A5A33" stroke-width="2.5" opacity="0.7"/>
+<line x1="520" y1="430" x2="640.5" y2="595.8" stroke="#9A5A33" stroke-width="2.5" opacity="0.7"/>
+<line x1="520" y1="430" x2="399.5" y2="595.8" stroke="#9A5A33" stroke-width="2.5" opacity="0.7"/>
+<line x1="520" y1="430" x2="325.0" y2="366.7" stroke="#9A5A33" stroke-width="2.5" opacity="0.7"/>
+<line x1="520.0" y1="225.0" x2="383.2" y2="146.0" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="520.0" y1="225.0" x2="466.0" y2="76.5" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="520.0" y1="225.0" x2="574.0" y2="76.5" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="520.0" y1="225.0" x2="656.8" y2="146.0" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="715.0" y1="366.7" x2="747.8" y2="212.1" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="715.0" y1="366.7" x2="839.5" y2="269.4" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="715.0" y1="366.7" x2="872.9" y2="372.2" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="715.0" y1="366.7" x2="832.4" y2="472.4" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="640.5" y1="595.8" x2="797.6" y2="579.3" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="640.5" y1="595.8" x2="771.5" y2="684.2" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="640.5" y1="595.8" x2="684.0" y2="747.7" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="640.5" y1="595.8" x2="576.2" y2="740.2" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="399.5" y1="595.8" x2="463.8" y2="740.2" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="399.5" y1="595.8" x2="356.0" y2="747.7" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="399.5" y1="595.8" x2="268.5" y2="684.2" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="399.5" y1="595.8" x2="242.4" y2="579.3" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="325.0" y1="366.7" x2="207.6" y2="472.4" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="325.0" y1="366.7" x2="167.1" y2="372.2" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="325.0" y1="366.7" x2="200.5" y2="269.4" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<line x1="325.0" y1="366.7" x2="292.2" y2="212.1" stroke="#9A5A33" stroke-width="1.5" opacity="0.5"/>
+<circle cx="383.2" cy="146.0" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="383.2" y="151.0" text-anchor="middle" font-size="13" fill="#2D1810">午门</text>
+<circle cx="466.0" cy="76.5" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="466.0" y="81.5" text-anchor="middle" font-size="13" fill="#2D1810">太和殿</text>
+<circle cx="574.0" cy="76.5" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="574.0" y="81.5" text-anchor="middle" font-size="13" fill="#2D1810">乾清宫</text>
+<circle cx="656.8" cy="146.0" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="656.8" y="151.0" text-anchor="middle" font-size="13" fill="#2D1810">神武门</text>
+<circle cx="747.8" cy="212.1" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="747.8" y="217.1" text-anchor="middle" font-size="13" fill="#2D1810">皇帝上朝</text>
+<circle cx="839.5" cy="269.4" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="839.5" y="274.4" text-anchor="middle" font-size="13" fill="#2D1810">后宫起居</text>
+<circle cx="872.9" cy="372.2" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="872.9" y="377.2" text-anchor="middle" font-size="13" fill="#2D1810">御膳房</text>
+<circle cx="832.4" cy="472.4" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="832.4" y="477.4" text-anchor="middle" font-size="13" fill="#2D1810">皇子读书(上书房)</text>
+<circle cx="797.6" cy="579.3" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="797.6" y="584.3" text-anchor="middle" font-size="13" fill="#2D1810">斗拱与榫卯</text>
+<circle cx="771.5" cy="684.2" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="771.5" y="689.2" text-anchor="middle" font-size="13" fill="#2D1810">黄琉璃瓦</text>
+<circle cx="684.0" cy="747.7" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="684.0" y="752.7" text-anchor="middle" font-size="13" fill="#2D1810">螭首排水</text>
+<circle cx="576.2" cy="740.2" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="576.2" y="745.2" text-anchor="middle" font-size="13" fill="#2D1810">金砖墁地</text>
+<circle cx="463.8" cy="740.2" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="463.8" y="745.2" text-anchor="middle" font-size="13" fill="#2D1810">《清明上河图》</text>
+<circle cx="356.0" cy="747.7" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="356.0" y="752.7" text-anchor="middle" font-size="13" fill="#2D1810">各种釉彩大瓶</text>
+<circle cx="268.5" cy="684.2" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="268.5" y="689.2" text-anchor="middle" font-size="13" fill="#2D1810">钟表馆</text>
+<circle cx="242.4" cy="579.3" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="242.4" y="584.3" text-anchor="middle" font-size="13" fill="#2D1810">珍宝馆</text>
+<circle cx="207.6" cy="472.4" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="207.6" y="477.4" text-anchor="middle" font-size="13" fill="#2D1810">文物医院</text>
+<circle cx="167.1" cy="372.2" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="167.1" y="377.2" text-anchor="middle" font-size="13" fill="#2D1810">VR沉浸式</text>
+<circle cx="200.5" cy="269.4" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="200.5" y="274.4" text-anchor="middle" font-size="13" fill="#2D1810">数字多宝阁</text>
+<circle cx="292.2" cy="212.1" r="22" fill="#F7C66B" stroke="#9A5A33" stroke-width="1.3"/>
+<text x="292.2" y="217.1" text-anchor="middle" font-size="13" fill="#2D1810">智慧导览</text>
+<circle cx="520.0" cy="225.0" r="37" fill="#F2974B" stroke="#9A5A33" stroke-width="2"/>
+<text x="520.0" y="231.0" text-anchor="middle" font-size="15" font-weight="700" fill="#2D1810">中轴线·家国中心</text>
+<circle cx="715.0" cy="366.7" r="37" fill="#F2974B" stroke="#9A5A33" stroke-width="2"/>
+<text x="715.0" y="372.7" text-anchor="middle" font-size="15" font-weight="700" fill="#2D1810">宫廷生活</text>
+<circle cx="640.5" cy="595.8" r="37" fill="#F2974B" stroke="#9A5A33" stroke-width="2"/>
+<text x="640.5" y="601.8" text-anchor="middle" font-size="15" font-weight="700" fill="#2D1810">建筑智慧</text>
+<circle cx="399.5" cy="595.8" r="37" fill="#F2974B" stroke="#9A5A33" stroke-width="2"/>
+<text x="399.5" y="601.8" text-anchor="middle" font-size="15" font-weight="700" fill="#2D1810">文物珍藏</text>
+<circle cx="325.0" cy="366.7" r="37" fill="#F2974B" stroke="#9A5A33" stroke-width="2"/>
+<text x="325.0" y="372.7" text-anchor="middle" font-size="15" font-weight="700" fill="#2D1810">数字故宫</text>
+<circle cx="520" cy="430" r="52" fill="#E8552D" stroke="#9A5A33" stroke-width="3"/>
+<text x="520" y="426.0" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">故宫</text>
+<text x="520" y="445.0" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">博物院</text>
+</svg>
+      <div class="cap">根 = 站点主题；彩色块 = 研学方面；小圆 = 具体看点。建议按星图顺序参观。</div>
+    </div>
+  </section>
+
+  <section class="section"><h2>③ 必看清单（按年龄挑重点）</h2>
+    <ul class="tips"><li><span class="no">1</span><b>太和殿（金銮殿）</b>——紫禁城最核心的大殿，皇帝登基、大典在此举行；看屋脊上的『十只小兽』，地位越高兽越多。</li><li><span class="no">2</span><b>乾清宫『正大光明』匾</b>——皇帝寝宫，匾后曾藏立储密旨；体会『家国中心』的意味。</li><li><span class="no">3</span><b>九龙壁</b>——一面琉璃墙，九条龙翻腾，找一找哪条龙的肚子是用木头补的（历史趣闻）。</li><li><span class="no">4</span><b>珍宝馆·金银器</b>——各种宝石、玉器、礼器，看『皇家审美』有多壕。</li><li><span class="no">5</span><b>钟表馆·西洋钟</b>——乾隆收藏的自动机械钟，有的会写毛笔字、有的小人会敲钟。</li><li><span class="no">6</span><b>御花园</b>——皇帝的后花园，古柏、奇石、亭台，找一找『 retrograde 』的布局巧思。</li></ul>
+  </section>
+
+  <section class="section deep"><h2>④ 深度叙述（展开看）</h2>
+    <h3>中轴线上的『家国中心』</h3><p>故宫一切沿一条南北中轴线展开：午门→太和门→三大殿（国事）→后三宫（家事）→神武门。前朝后寝、左祖右社，这就是中国古代都城的『规矩』。</p><h3>黄瓦红墙有讲究</h3><p>只有皇家能用明黄色琉璃瓦；屋顶形式分等级，太和殿是最高级的『重檐庑殿顶』。屋脊小兽的数量，也是等级密码——太和殿独享 10 只。</p><h3>不用一根钉的木头魔法</h3><p>宫殿的梁架靠『斗拱』和『榫卯』咬合，不用钉子也能稳立六百年。下雨时，屋檐翘角让雨水抛得远远的，保护木柱——这就是『螭首排水』的智慧。</p><h3>宫里的人怎么过日子</h3><p>皇帝一天几次上朝？后宫妃嫔住哪儿？御膳房一天做多少道菜？用『角色扮演』的方式带孩子想象：如果你是住在 8700 间房子里的小朋友，会迷路吗？</p><h3>从皇宫到博物院</h3><p>1925 年，紫禁城正式对外开放，普通百姓第一次走进皇帝的家。今天我们用『数字故宫』还能看见文物被修复的过程（文物医院）。</p>
+  </section>
+
+  <section class="section"><h2>⑤ 研学任务（5E · 现场填写）</h2>
+    <div class="five-e"><div class="e-card"><div class="head">Engage 引入疑问</div><div class="body"><div class="task">▸ 出发前画一画你想象中的『皇帝的家』；到了午门，猜一猜：为什么门洞中间那道平时不开？</div><div class="blankspace"></div></div></div><div class="e-card"><div class="head">Explore 现场探索</div><div class="body"><div class="task">▸ 沿中轴线走：数一数太和殿屋脊上有几只小兽；在御花园找一棵最奇形怪状的古柏。</div><div class="blankspace"></div></div></div><div class="e-card"><div class="head">Explain 解释</div><div class="body"><div class="task">▸ 用孩子的话讲：什么是『前朝后寝』？为什么皇帝家的瓦是黄色的？</div><div class="blankspace"></div></div></div><div class="e-card"><div class="head">Elaborate 迁移</div><div class="body"><div class="task">▸ 找一找你学校或家附近，有没有『对称』『中轴线』的设计？画下来对比。</div><div class="blankspace"></div></div></div><div class="e-card"><div class="head">Evaluate 评价</div><div class="body"><div class="task">▸ 如果让你给故宫选一件『最想带回家研究』的宝贝，选哪件？为什么？</div><div class="blankspace"></div></div></div></div>
+  </section>
+
+  <section class="section"><h2>⑥ 图片观察（联网图待补，先留框）</h2>
+    <div class="pics"><div class="pic"><img src="../images/gugong_1.jpg" alt="太和殿正面" style="width:100%;display:block;aspect-ratio:4/3;object-fit:cover;"><div class="cap">太和殿正面<br><span style="font-size:11px;color:#9a8d74;">来源：CC-BY-4.0 / Philipp Hienstorfer</span></div></div><div class="pic"><div class="ph">建议拍：孩子与红墙的平视合影，记录色彩</div><div class="cap">故宫红墙与琉璃瓦</div></div></div>
+    <div class="note">🖼️ 本页图片框为占位，将在「联网抓公开图」步骤替换为真实公开授权照片（Wikimedia Commons 等），无法获取的保留说明框。</div>
+  </section>
+
+  <section class="section"><h2>⑦ 家长 / 老师指南</h2>
+    <div class="parent">👨👩👧 故宫极大，亲子务必规划路线（中轴线 + 一宫一园足够），穿舒适鞋。珍宝馆/钟表馆联票值得买。严禁触摸文物、禁止使用闪光灯与自拍杆。可提前在官网看『少儿版导览』做准备。夏天带水、冬天防寒。</div>
+  </section>
+
+  <footer>《北京研学手册》· 小学 4–6 年级适用 ｜ <a href="index.html">← 返回知识树索引页</a></footer>
+</div>
+</body></html>

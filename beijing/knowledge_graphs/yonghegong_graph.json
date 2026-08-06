@@ -1,0 +1,317 @@
+{
+  "meta": {
+    "topic": "雍和宫",
+    "scene": "children",
+    "depth": 3,
+    "palette": "red",
+    "title": "雍和宫 · 知识串联图",
+    "node_count": 21,
+    "edge_count": 19
+  },
+  "nodes": [
+    {
+      "id": "root",
+      "label": "雍和宫",
+      "type": "root",
+      "level": 1,
+      "importance": 1.0,
+      "description": "雍和宫 研学知识串联"
+    },
+    {
+      "id": "m1",
+      "label": "王府到寺院",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "王府到寺院"
+    },
+    {
+      "id": "m1_c1",
+      "label": "1694雍亲王府",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "1694雍亲王府"
+    },
+    {
+      "id": "m1_c2",
+      "label": "1744改喇嘛庙",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "1744改喇嘛庙"
+    },
+    {
+      "id": "m1_c3",
+      "label": "雍正潜邸",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "雍正潜邸"
+    },
+    {
+      "id": "m1_c4",
+      "label": "龙潜福地",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "龙潜福地"
+    },
+    {
+      "id": "m2",
+      "label": "建筑特色",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "建筑特色"
+    },
+    {
+      "id": "m2_c1",
+      "label": "黄琉璃瓦(皇家)",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "黄琉璃瓦(皇家)"
+    },
+    {
+      "id": "m2_c2",
+      "label": "汉藏风格",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "汉藏风格"
+    },
+    {
+      "id": "m2_c3",
+      "label": "法轮殿",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "法轮殿"
+    },
+    {
+      "id": "m2_c4",
+      "label": "昭泰门牌楼",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "昭泰门牌楼"
+    },
+    {
+      "id": "m3",
+      "label": "万福阁白檀佛",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "万福阁白檀佛"
+    },
+    {
+      "id": "m3_c1",
+      "label": "26米白檀木佛",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "26米白檀木佛"
+    },
+    {
+      "id": "m3_c2",
+      "label": "独木雕刻之最",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "独木雕刻之最"
+    },
+    {
+      "id": "m3_c3",
+      "label": "迈达拉木",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "迈达拉木"
+    },
+    {
+      "id": "m3_c4",
+      "label": "吉尼斯纪录",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "吉尼斯纪录"
+    },
+    {
+      "id": "m4",
+      "label": "多民族交融",
+      "type": "module",
+      "level": 2,
+      "importance": 0.8,
+      "description": "多民族交融"
+    },
+    {
+      "id": "m4_c1",
+      "label": "四体碑(满汉蒙藏)",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "四体碑(满汉蒙藏)"
+    },
+    {
+      "id": "m4_c2",
+      "label": "御制碑亭",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "御制碑亭"
+    },
+    {
+      "id": "m4_c3",
+      "label": "金瓶掣签",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "金瓶掣签"
+    },
+    {
+      "id": "m4_c4",
+      "label": "民族团结",
+      "type": "concept",
+      "level": 3,
+      "importance": 0.5,
+      "description": "民族团结"
+    }
+  ],
+  "edges": [
+    {
+      "source": "m1",
+      "target": "m1_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m1",
+      "target": "m1_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m1",
+      "target": "m1_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m1",
+      "target": "m1_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m2",
+      "target": "m2_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m2",
+      "target": "m2_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m2",
+      "target": "m2_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m2",
+      "target": "m2_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m3",
+      "target": "m3_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m3",
+      "target": "m3_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m3",
+      "target": "m3_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m3",
+      "target": "m3_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m4",
+      "target": "m4_c1",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m4",
+      "target": "m4_c2",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m4",
+      "target": "m4_c3",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m4",
+      "target": "m4_c4",
+      "relation": "包含",
+      "relation_type": "compositional",
+      "weight": 0.8
+    },
+    {
+      "source": "m1",
+      "target": "m2",
+      "relation": "然后看",
+      "relation_type": "sequential",
+      "weight": 0.4
+    },
+    {
+      "source": "m2",
+      "target": "m3",
+      "relation": "然后看",
+      "relation_type": "sequential",
+      "weight": 0.4
+    },
+    {
+      "source": "m3",
+      "target": "m4",
+      "relation": "然后看",
+      "relation_type": "sequential",
+      "weight": 0.4
+    }
+  ],
+  "clusters": []
+}
